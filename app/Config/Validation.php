@@ -38,6 +38,9 @@ class Validation extends BaseConfig
         'single' => 'CodeIgniter\Validation\Views\single',
     ];
 
+    public $pembelian_update = [
+        'kode_pembelian' => 'required|is_unique[pembelian.kode_pembelian,pembelian_id,{pembelian_id}]'
+    ];
     // --------------------------------------------------------------------
     // Rules
     // --------------------------------------------------------------------

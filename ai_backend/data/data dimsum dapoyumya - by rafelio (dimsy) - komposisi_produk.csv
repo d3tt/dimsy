@@ -1,0 +1,725 @@
+id_produk,kategori_produk,nama_produk,paket_produk,isi_produk,satuan_isi_produk,id_bahan,nama_bahan,kelompok_hpp,pemakaian_per_pcs,jumlah_pemakaian,satuan_pemakaian,keterangan,harga_per_satuan_pakai,biaya_bahan_per_paket
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",104,gram,26g x 4 pcs,Rp55,Rp5.720
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",4,pcs,1 pcs per item,Rp182,Rp727
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","13,04",gram,Adonan dasar,Rp30,Rp391
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,08",butir,Adonan dasar,Rp1.833,Rp147
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-015,Gula Pasir,Adonan,"0,50",2,gram,Bumbu dasar,Rp18,Rp36
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,2",gram,Bumbu dasar,Rp20,Rp4
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,64",gram,Bumbu dasar,Rp100,Rp64
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,24",gram,Bumbu dasar,Rp300,Rp72
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,6",gram,Bumbu dasar,Rp40,Rp64
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,6",ml,Bumbu dasar,Rp100,Rp160
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,8",ml,Bumbu dasar,Rp304,Rp243
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,28",gram,Bumbu dasar,Rp20,Rp26
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"1,25",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"5,00",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,25",1,pcs,Kemasan 4 pcs,Rp380,Rp380
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,25",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,25",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",1,pasang,Pelengkap,Rp86,Rp86
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",156,gram,26g x 6 pcs,Rp55,Rp8.580
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",6,pcs,1 pcs per item,Rp182,Rp1.091
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","19,56",gram,Adonan dasar,Rp30,Rp587
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,12",butir,Adonan dasar,Rp1.833,Rp220
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-015,Gula Pasir,Adonan,"0,50",3,gram,Bumbu dasar,Rp18,Rp54
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,3",gram,Bumbu dasar,Rp20,Rp6
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,96",gram,Bumbu dasar,Rp100,Rp96
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,36",gram,Bumbu dasar,Rp300,Rp108
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","2,4",gram,Bumbu dasar,Rp40,Rp96
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-013,Kecap Asin,Adonan,"0,40","2,4",ml,Bumbu dasar,Rp100,Rp240
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,2",ml,Bumbu dasar,Rp304,Rp365
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,92",gram,Bumbu dasar,Rp20,Rp38
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,83",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"3,33",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,17",1,pcs,Kemasan 6 pcs,Rp550,Rp550
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,17",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,17",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,33",2,pasang,Pelengkap,Rp86,Rp171
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",208,gram,26g x 8 pcs,Rp55,Rp11.440
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",8,pcs,1 pcs per item,Rp182,Rp1.455
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","26,08",gram,Adonan dasar,Rp30,Rp782
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,16",butir,Adonan dasar,Rp1.833,Rp293
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-015,Gula Pasir,Adonan,"0,50",4,gram,Bumbu dasar,Rp18,Rp72
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,4",gram,Bumbu dasar,Rp20,Rp8
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","1,28",gram,Bumbu dasar,Rp100,Rp128
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,48",gram,Bumbu dasar,Rp300,Rp144
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","3,2",gram,Bumbu dasar,Rp40,Rp128
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-013,Kecap Asin,Adonan,"0,40","3,2",ml,Bumbu dasar,Rp100,Rp320
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,6",ml,Bumbu dasar,Rp304,Rp487
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-028,Daun Bawang,Adonan,"0,32","2,56",gram,Bumbu dasar,Rp20,Rp51
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,13",1,pcs,Kemasan 8 pcs,Rp550,Rp550
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,13",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",2,pasang,Pelengkap,Rp86,Rp171
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",104,gram,26g x 4 pcs,Rp55,Rp5.720
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",4,pcs,1 pcs per item,Rp182,Rp727
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","13,04",gram,Adonan dasar,Rp30,Rp391
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,08",butir,Adonan dasar,Rp1.833,Rp147
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-015,Gula Pasir,Adonan,"0,50",2,gram,Bumbu dasar,Rp18,Rp36
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,2",gram,Bumbu dasar,Rp20,Rp4
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,64",gram,Bumbu dasar,Rp100,Rp64
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,24",gram,Bumbu dasar,Rp300,Rp72
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,6",gram,Bumbu dasar,Rp40,Rp64
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,6",ml,Bumbu dasar,Rp100,Rp160
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,8",ml,Bumbu dasar,Rp304,Rp243
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,28",gram,Bumbu dasar,Rp20,Rp26
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",20,gram,Saus Mentai,Rp70,Rp1.400
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",5,gram,Saus Mentai,Rp18,Rp90
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"1,25",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"5,00",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,25",1,pcs,Kemasan 4 pcs,Rp380,Rp380
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,25",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,25",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",1,pasang,Pelengkap,Rp86,Rp86
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",156,gram,26g x 6 pcs,Rp55,Rp8.580
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",6,pcs,1 pcs per item,Rp182,Rp1.091
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","19,56",gram,Adonan dasar,Rp30,Rp587
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,12",butir,Adonan dasar,Rp1.833,Rp220
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-015,Gula Pasir,Adonan,"0,50",3,gram,Bumbu dasar,Rp18,Rp54
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,3",gram,Bumbu dasar,Rp20,Rp6
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,96",gram,Bumbu dasar,Rp100,Rp96
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,36",gram,Bumbu dasar,Rp300,Rp108
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","2,4",gram,Bumbu dasar,Rp40,Rp96
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-013,Kecap Asin,Adonan,"0,40","2,4",ml,Bumbu dasar,Rp100,Rp240
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,2",ml,Bumbu dasar,Rp304,Rp365
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,92",gram,Bumbu dasar,Rp20,Rp38
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",30,gram,Saus Mentai,Rp70,Rp2.100
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25","7,5",gram,Saus Mentai,Rp18,Rp135
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,83",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"3,33",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,17",1,pcs,Kemasan 6 pcs,Rp550,Rp550
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,17",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,17",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,33",2,pasang,Pelengkap,Rp86,Rp171
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",208,gram,26g x 8 pcs,Rp55,Rp11.440
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",8,pcs,1 pcs per item,Rp182,Rp1.455
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","26,08",gram,Adonan dasar,Rp30,Rp782
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,16",butir,Adonan dasar,Rp1.833,Rp293
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-015,Gula Pasir,Adonan,"0,50",4,gram,Bumbu dasar,Rp18,Rp72
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,4",gram,Bumbu dasar,Rp20,Rp8
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","1,28",gram,Bumbu dasar,Rp100,Rp128
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,48",gram,Bumbu dasar,Rp300,Rp144
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","3,2",gram,Bumbu dasar,Rp40,Rp128
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-013,Kecap Asin,Adonan,"0,40","3,2",ml,Bumbu dasar,Rp100,Rp320
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,6",ml,Bumbu dasar,Rp304,Rp487
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-028,Daun Bawang,Adonan,"0,32","2,56",gram,Bumbu dasar,Rp20,Rp51
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",40,gram,Saus Mentai,Rp70,Rp2.800
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",10,gram,Saus Mentai,Rp18,Rp180
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,13",1,pcs,Kemasan 8 pcs,Rp550,Rp550
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,13",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",2,pasang,Pelengkap,Rp86,Rp171
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",104,gram,26g x 4 pcs,Rp55,Rp5.720
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",4,pcs,1 pcs per item,Rp182,Rp727
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","13,04",gram,Adonan dasar,Rp30,Rp391
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,08",butir,Adonan dasar,Rp1.833,Rp147
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-015,Gula Pasir,Adonan,"0,50",2,gram,Bumbu dasar,Rp18,Rp36
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,2",gram,Bumbu dasar,Rp20,Rp4
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,64",gram,Bumbu dasar,Rp100,Rp64
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,24",gram,Bumbu dasar,Rp300,Rp72
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,6",gram,Bumbu dasar,Rp40,Rp64
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,6",ml,Bumbu dasar,Rp100,Rp160
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,8",ml,Bumbu dasar,Rp304,Rp243
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,28",gram,Bumbu dasar,Rp20,Rp26
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",20,gram,Saus Mentai,Rp70,Rp1.400
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",5,gram,Saus Mentai,Rp18,Rp90
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"1,25",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"5,00",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",16,gram,Topping Keju,Rp90,Rp1.440
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",12,gram,Saus Keju,Rp30,Rp360
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,25",1,pcs,Kemasan 4 pcs,Rp380,Rp380
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,25",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,25",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",1,pasang,Pelengkap,Rp86,Rp86
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",156,gram,26g x 6 pcs,Rp55,Rp8.580
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",6,pcs,1 pcs per item,Rp182,Rp1.091
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","19,56",gram,Adonan dasar,Rp30,Rp587
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,12",butir,Adonan dasar,Rp1.833,Rp220
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-015,Gula Pasir,Adonan,"0,50",3,gram,Bumbu dasar,Rp18,Rp54
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,3",gram,Bumbu dasar,Rp20,Rp6
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,96",gram,Bumbu dasar,Rp100,Rp96
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,36",gram,Bumbu dasar,Rp300,Rp108
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","2,4",gram,Bumbu dasar,Rp40,Rp96
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-013,Kecap Asin,Adonan,"0,40","2,4",ml,Bumbu dasar,Rp100,Rp240
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,2",ml,Bumbu dasar,Rp304,Rp365
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,92",gram,Bumbu dasar,Rp20,Rp38
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",30,gram,Saus Mentai,Rp70,Rp2.100
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25","7,5",gram,Saus Mentai,Rp18,Rp135
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,83",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"3,33",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",24,gram,Topping Keju,Rp90,Rp2.160
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",18,gram,Saus Keju,Rp30,Rp540
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,17",1,pcs,Kemasan 6 pcs,Rp550,Rp550
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,17",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,17",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,33",2,pasang,Pelengkap,Rp86,Rp171
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",104,gram,26g x 4 pcs,Rp55,Rp5.720
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",4,pcs,1 pcs per item,Rp182,Rp727
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","13,04",gram,Adonan dasar,Rp30,Rp391
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,08",butir,Adonan dasar,Rp1.833,Rp147
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-015,Gula Pasir,Adonan,"0,50",2,gram,Bumbu dasar,Rp18,Rp36
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,2",gram,Bumbu dasar,Rp20,Rp4
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,64",gram,Bumbu dasar,Rp100,Rp64
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,24",gram,Bumbu dasar,Rp300,Rp72
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,6",gram,Bumbu dasar,Rp40,Rp64
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,6",ml,Bumbu dasar,Rp100,Rp160
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,8",ml,Bumbu dasar,Rp304,Rp243
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,28",gram,Bumbu dasar,Rp20,Rp26
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",20,gram,Saus Mentai Spicy,Rp70,Rp1.400
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",5,gram,Saus Mentai,Rp18,Rp90
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"1,25",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"5,00",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,25",1,pcs,Kemasan 4 pcs,Rp380,Rp380
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,25",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,25",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",1,pasang,Pelengkap,Rp86,Rp86
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",156,gram,26g x 6 pcs,Rp55,Rp8.580
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",6,pcs,1 pcs per item,Rp182,Rp1.091
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","19,56",gram,Adonan dasar,Rp30,Rp587
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,12",butir,Adonan dasar,Rp1.833,Rp220
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-015,Gula Pasir,Adonan,"0,50",3,gram,Bumbu dasar,Rp18,Rp54
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,3",gram,Bumbu dasar,Rp20,Rp6
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,96",gram,Bumbu dasar,Rp100,Rp96
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,36",gram,Bumbu dasar,Rp300,Rp108
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","2,4",gram,Bumbu dasar,Rp40,Rp96
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-013,Kecap Asin,Adonan,"0,40","2,4",ml,Bumbu dasar,Rp100,Rp240
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,2",ml,Bumbu dasar,Rp304,Rp365
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,92",gram,Bumbu dasar,Rp20,Rp38
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",30,gram,Saus Mentai Spicy,Rp70,Rp2.100
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25","7,5",gram,Saus Mentai,Rp18,Rp135
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,83",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"3,33",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,17",1,pcs,Kemasan 6 pcs,Rp550,Rp550
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,17",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,17",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,33",2,pasang,Pelengkap,Rp86,Rp171
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",208,gram,26g x 8 pcs,Rp55,Rp11.440
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",8,pcs,1 pcs per item,Rp182,Rp1.455
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","26,08",gram,Adonan dasar,Rp30,Rp782
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,16",butir,Adonan dasar,Rp1.833,Rp293
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-015,Gula Pasir,Adonan,"0,50",4,gram,Bumbu dasar,Rp18,Rp72
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,4",gram,Bumbu dasar,Rp20,Rp8
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","1,28",gram,Bumbu dasar,Rp100,Rp128
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,48",gram,Bumbu dasar,Rp300,Rp144
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","3,2",gram,Bumbu dasar,Rp40,Rp128
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-013,Kecap Asin,Adonan,"0,40","3,2",ml,Bumbu dasar,Rp100,Rp320
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,6",ml,Bumbu dasar,Rp304,Rp487
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-028,Daun Bawang,Adonan,"0,32","2,56",gram,Bumbu dasar,Rp20,Rp51
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",40,gram,Saus Mentai Spicy,Rp70,Rp2.800
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",10,gram,Saus Mentai,Rp18,Rp180
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,13",1,pcs,Kemasan 8 pcs,Rp550,Rp550
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,13",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",2,pasang,Pelengkap,Rp86,Rp171
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",104,gram,26g x 4 pcs,Rp55,Rp5.720
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",4,pcs,1 pcs per item,Rp182,Rp727
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","13,04",gram,Adonan dasar,Rp30,Rp391
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,08",butir,Adonan dasar,Rp1.833,Rp147
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-015,Gula Pasir,Adonan,"0,50",2,gram,Bumbu dasar,Rp18,Rp36
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,2",gram,Bumbu dasar,Rp20,Rp4
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,64",gram,Bumbu dasar,Rp100,Rp64
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,24",gram,Bumbu dasar,Rp300,Rp72
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,6",gram,Bumbu dasar,Rp40,Rp64
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,6",ml,Bumbu dasar,Rp100,Rp160
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,8",ml,Bumbu dasar,Rp304,Rp243
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,28",gram,Bumbu dasar,Rp20,Rp26
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",20,gram,Saus Mentai Spicy,Rp70,Rp1.400
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",5,gram,Saus Mentai,Rp18,Rp90
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"1,25",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"5,00",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",16,gram,Topping Keju,Rp90,Rp1.440
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",12,gram,Saus Keju,Rp30,Rp360
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,25",1,pcs,Kemasan 4 pcs,Rp380,Rp380
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,25",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,25",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",1,pasang,Pelengkap,Rp86,Rp86
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",156,gram,26g x 6 pcs,Rp55,Rp8.580
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",6,pcs,1 pcs per item,Rp182,Rp1.091
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","19,56",gram,Adonan dasar,Rp30,Rp587
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,12",butir,Adonan dasar,Rp1.833,Rp220
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-015,Gula Pasir,Adonan,"0,50",3,gram,Bumbu dasar,Rp18,Rp54
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,3",gram,Bumbu dasar,Rp20,Rp6
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,96",gram,Bumbu dasar,Rp100,Rp96
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,36",gram,Bumbu dasar,Rp300,Rp108
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","2,4",gram,Bumbu dasar,Rp40,Rp96
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-013,Kecap Asin,Adonan,"0,40","2,4",ml,Bumbu dasar,Rp100,Rp240
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,2",ml,Bumbu dasar,Rp304,Rp365
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,92",gram,Bumbu dasar,Rp20,Rp38
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",30,gram,Saus Mentai Spicy,Rp70,Rp2.100
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25","7,5",gram,Saus Mentai,Rp18,Rp135
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,83",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"3,33",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",24,gram,Topping Keju,Rp90,Rp2.160
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",18,gram,Saus Keju,Rp30,Rp540
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,17",1,pcs,Kemasan 6 pcs,Rp550,Rp550
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,17",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,17",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,33",2,pasang,Pelengkap,Rp86,Rp171
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",208,gram,26g x 8 pcs,Rp55,Rp11.440
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",8,pcs,1 pcs per item,Rp182,Rp1.455
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","26,08",gram,Adonan dasar,Rp30,Rp782
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,16",butir,Adonan dasar,Rp1.833,Rp293
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-015,Gula Pasir,Adonan,"0,50",4,gram,Bumbu dasar,Rp18,Rp72
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,4",gram,Bumbu dasar,Rp20,Rp8
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","1,28",gram,Bumbu dasar,Rp100,Rp128
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,48",gram,Bumbu dasar,Rp300,Rp144
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","3,2",gram,Bumbu dasar,Rp40,Rp128
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-013,Kecap Asin,Adonan,"0,40","3,2",ml,Bumbu dasar,Rp100,Rp320
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,6",ml,Bumbu dasar,Rp304,Rp487
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-028,Daun Bawang,Adonan,"0,32","2,56",gram,Bumbu dasar,Rp20,Rp51
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",40,gram,Saus Mentai Spicy,Rp70,Rp2.800
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",10,gram,Saus Mentai,Rp18,Rp180
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",32,gram,Topping Keju,Rp90,Rp2.880
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",24,gram,Saus Keju,Rp30,Rp720
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,13",1,pcs,Kemasan 8 pcs,Rp550,Rp550
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,13",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",2,pasang,Pelengkap,Rp86,Rp171
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-002,Daging Paha Giling (Reguler),Adonan,"26,00",130,gram,26g x 5 pcs,Rp55,Rp7.150
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",5,pcs,1 pcs per item,Rp167,Rp833
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","16,3",gram,Adonan dasar,Rp30,Rp489
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,1",butir,Adonan dasar,Rp1.833,Rp183
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-015,Gula Pasir,Adonan,"0,50","2,5",gram,Bumbu dasar,Rp18,Rp45
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,25",gram,Bumbu dasar,Rp20,Rp5
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,8",gram,Bumbu dasar,Rp100,Rp80
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,3",gram,Bumbu dasar,Rp300,Rp90
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40",2,gram,Bumbu dasar,Rp40,Rp80
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-013,Kecap Asin,Adonan,"0,40",2,ml,Bumbu dasar,Rp100,Rp200
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-014,Minyak Wijen,Adonan,"0,20",1,ml,Bumbu dasar,Rp304,Rp304
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,6",gram,Bumbu dasar,Rp20,Rp32
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"1,00",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"4,00",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,20",1,pcs,Kemasan 5 pcs,Rp380,Rp380
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,20",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,20",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,20",1,pasang,Pelengkap,Rp86,Rp86
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-002,Daging Paha Giling (Reguler),Adonan,"26,00",208,gram,26g x 8 pcs,Rp55,Rp11.440
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",8,pcs,1 pcs per item,Rp167,Rp1.333
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","26,08",gram,Adonan dasar,Rp30,Rp782
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,16",butir,Adonan dasar,Rp1.833,Rp293
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-015,Gula Pasir,Adonan,"0,50",4,gram,Bumbu dasar,Rp18,Rp72
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,4",gram,Bumbu dasar,Rp20,Rp8
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","1,28",gram,Bumbu dasar,Rp100,Rp128
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,48",gram,Bumbu dasar,Rp300,Rp144
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","3,2",gram,Bumbu dasar,Rp40,Rp128
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-013,Kecap Asin,Adonan,"0,40","3,2",ml,Bumbu dasar,Rp100,Rp320
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,6",ml,Bumbu dasar,Rp304,Rp487
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-028,Daun Bawang,Adonan,"0,32","2,56",gram,Bumbu dasar,Rp20,Rp51
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,13",1,pcs,Kemasan 8 pcs,Rp550,Rp550
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,13",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",2,pasang,Pelengkap,Rp86,Rp171
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-002,Daging Paha Giling (Reguler),Adonan,"26,00",130,gram,26g x 5 pcs,Rp55,Rp7.150
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",5,pcs,1 pcs per item,Rp167,Rp833
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","16,3",gram,Adonan dasar,Rp30,Rp489
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,1",butir,Adonan dasar,Rp1.833,Rp183
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-015,Gula Pasir,Adonan,"0,50","2,5",gram,Bumbu dasar,Rp18,Rp45
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,25",gram,Bumbu dasar,Rp20,Rp5
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,8",gram,Bumbu dasar,Rp100,Rp80
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,3",gram,Bumbu dasar,Rp300,Rp90
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40",2,gram,Bumbu dasar,Rp40,Rp80
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-013,Kecap Asin,Adonan,"0,40",2,ml,Bumbu dasar,Rp100,Rp200
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-014,Minyak Wijen,Adonan,"0,20",1,ml,Bumbu dasar,Rp304,Rp304
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,6",gram,Bumbu dasar,Rp20,Rp32
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-009,Mayonnaise Reguler,Saus & Topping,"5,00",25,gram,Saus Mentai,Rp26,Rp650
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25","6,25",gram,Saus Mentai,Rp18,Rp113
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"1,00",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"4,00",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,20",1,pcs,Kemasan 5 pcs,Rp380,Rp380
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,20",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,20",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,20",1,pasang,Pelengkap,Rp86,Rp86
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-002,Daging Paha Giling (Reguler),Adonan,"26,00",208,gram,26g x 8 pcs,Rp55,Rp11.440
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",8,pcs,1 pcs per item,Rp167,Rp1.333
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","26,08",gram,Adonan dasar,Rp30,Rp782
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,16",butir,Adonan dasar,Rp1.833,Rp293
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-015,Gula Pasir,Adonan,"0,50",4,gram,Bumbu dasar,Rp18,Rp72
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,4",gram,Bumbu dasar,Rp20,Rp8
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","1,28",gram,Bumbu dasar,Rp100,Rp128
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,48",gram,Bumbu dasar,Rp300,Rp144
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","3,2",gram,Bumbu dasar,Rp40,Rp128
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-013,Kecap Asin,Adonan,"0,40","3,2",ml,Bumbu dasar,Rp100,Rp320
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,6",ml,Bumbu dasar,Rp304,Rp487
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-028,Daun Bawang,Adonan,"0,32","2,56",gram,Bumbu dasar,Rp20,Rp51
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-009,Mayonnaise Reguler,Saus & Topping,"5,00",40,gram,Saus Mentai,Rp26,Rp1.040
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",10,gram,Saus Mentai,Rp18,Rp180
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,13",1,pcs,Kemasan 8 pcs,Rp550,Rp550
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,13",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",2,pasang,Pelengkap,Rp86,Rp171
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-002,Daging Paha Giling (Reguler),Adonan,"26,00",104,gram,26g x 4 pcs,Rp55,Rp5.720
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",4,pcs,1 pcs per item,Rp167,Rp667
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","13,04",gram,Adonan dasar,Rp30,Rp391
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,08",butir,Adonan dasar,Rp1.833,Rp147
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-015,Gula Pasir,Adonan,"0,50",2,gram,Bumbu dasar,Rp18,Rp36
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,2",gram,Bumbu dasar,Rp20,Rp4
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,64",gram,Bumbu dasar,Rp100,Rp64
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,24",gram,Bumbu dasar,Rp300,Rp72
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,6",gram,Bumbu dasar,Rp40,Rp64
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,6",ml,Bumbu dasar,Rp100,Rp160
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,8",ml,Bumbu dasar,Rp304,Rp243
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,28",gram,Bumbu dasar,Rp20,Rp26
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-009,Mayonnaise Reguler,Saus & Topping,"5,00",20,gram,Saus Mentai,Rp26,Rp520
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",5,gram,Saus Mentai,Rp18,Rp90
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"1,25",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"5,00",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",16,gram,Topping Keju,Rp90,Rp1.440
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",12,gram,Saus Keju,Rp30,Rp360
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,25",1,pcs,Kemasan 4 pcs,Rp380,Rp380
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,25",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,25",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",1,pasang,Pelengkap,Rp86,Rp86
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-002,Daging Paha Giling (Reguler),Adonan,"26,00",156,gram,26g x 6 pcs,Rp55,Rp8.580
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",6,pcs,1 pcs per item,Rp167,Rp1.000
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","19,56",gram,Adonan dasar,Rp30,Rp587
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,12",butir,Adonan dasar,Rp1.833,Rp220
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-015,Gula Pasir,Adonan,"0,50",3,gram,Bumbu dasar,Rp18,Rp54
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,3",gram,Bumbu dasar,Rp20,Rp6
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,96",gram,Bumbu dasar,Rp100,Rp96
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,36",gram,Bumbu dasar,Rp300,Rp108
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","2,4",gram,Bumbu dasar,Rp40,Rp96
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-013,Kecap Asin,Adonan,"0,40","2,4",ml,Bumbu dasar,Rp100,Rp240
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,2",ml,Bumbu dasar,Rp304,Rp365
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,92",gram,Bumbu dasar,Rp20,Rp38
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-009,Mayonnaise Reguler,Saus & Topping,"5,00",30,gram,Saus Mentai,Rp26,Rp780
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25","7,5",gram,Saus Mentai,Rp18,Rp135
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,83",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"3,33",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",24,gram,Topping Keju,Rp90,Rp2.160
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",18,gram,Saus Keju,Rp30,Rp540
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,17",1,pcs,Kemasan 6 pcs,Rp550,Rp550
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,17",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,17",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,33",2,pasang,Pelengkap,Rp86,Rp171
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-002,Daging Paha Giling (Reguler),Adonan,"26,00",104,gram,26g x 4 pcs,Rp55,Rp5.720
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",4,pcs,1 pcs per item,Rp167,Rp667
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","13,04",gram,Adonan dasar,Rp30,Rp391
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,08",butir,Adonan dasar,Rp1.833,Rp147
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-015,Gula Pasir,Adonan,"0,50",2,gram,Bumbu dasar,Rp18,Rp36
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,2",gram,Bumbu dasar,Rp20,Rp4
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,64",gram,Bumbu dasar,Rp100,Rp64
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,24",gram,Bumbu dasar,Rp300,Rp72
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,6",gram,Bumbu dasar,Rp40,Rp64
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,6",ml,Bumbu dasar,Rp100,Rp160
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,8",ml,Bumbu dasar,Rp304,Rp243
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,28",gram,Bumbu dasar,Rp20,Rp26
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-009,Mayonnaise Reguler,Saus & Topping,"5,00",20,gram,Saus Mentai Spicy,Rp26,Rp520
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",5,gram,Saus Mentai,Rp18,Rp90
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"1,25",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"5,00",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",16,gram,Topping Keju,Rp90,Rp1.440
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",12,gram,Saus Keju,Rp30,Rp360
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,25",1,pcs,Kemasan 4 pcs,Rp380,Rp380
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,25",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,25",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",1,pasang,Pelengkap,Rp86,Rp86
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-002,Daging Paha Giling (Reguler),Adonan,"26,00",156,gram,26g x 6 pcs,Rp55,Rp8.580
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",6,pcs,1 pcs per item,Rp167,Rp1.000
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","19,56",gram,Adonan dasar,Rp30,Rp587
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,12",butir,Adonan dasar,Rp1.833,Rp220
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-015,Gula Pasir,Adonan,"0,50",3,gram,Bumbu dasar,Rp18,Rp54
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,3",gram,Bumbu dasar,Rp20,Rp6
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,96",gram,Bumbu dasar,Rp100,Rp96
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,36",gram,Bumbu dasar,Rp300,Rp108
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","2,4",gram,Bumbu dasar,Rp40,Rp96
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-013,Kecap Asin,Adonan,"0,40","2,4",ml,Bumbu dasar,Rp100,Rp240
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,2",ml,Bumbu dasar,Rp304,Rp365
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,92",gram,Bumbu dasar,Rp20,Rp38
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-009,Mayonnaise Reguler,Saus & Topping,"5,00",30,gram,Saus Mentai Spicy,Rp26,Rp780
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25","7,5",gram,Saus Mentai,Rp18,Rp135
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,83",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"3,33",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",24,gram,Topping Keju,Rp90,Rp2.160
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",18,gram,Saus Keju,Rp30,Rp540
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,17",1,pcs,Kemasan 6 pcs,Rp550,Rp550
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,17",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,17",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,33",2,pasang,Pelengkap,Rp86,Rp171
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-002,Daging Paha Giling (Reguler),Adonan,"26,00",130,gram,26g x 5 pcs,Rp55,Rp7.150
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",5,pcs,1 pcs per item,Rp167,Rp833
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","16,3",gram,Adonan dasar,Rp30,Rp489
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,1",butir,Adonan dasar,Rp1.833,Rp183
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-015,Gula Pasir,Adonan,"0,50","2,5",gram,Bumbu dasar,Rp18,Rp45
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,25",gram,Bumbu dasar,Rp20,Rp5
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,8",gram,Bumbu dasar,Rp100,Rp80
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,3",gram,Bumbu dasar,Rp300,Rp90
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40",2,gram,Bumbu dasar,Rp40,Rp80
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-013,Kecap Asin,Adonan,"0,40",2,ml,Bumbu dasar,Rp100,Rp200
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-014,Minyak Wijen,Adonan,"0,20",1,ml,Bumbu dasar,Rp304,Rp304
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,6",gram,Bumbu dasar,Rp20,Rp32
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-009,Mayonnaise Reguler,Saus & Topping,"2,50","12,5",gram,Mix Saus Mentai (50% porsi),Rp26,Rp325
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"0,63","3,125",gram,Saus Mentai,Rp18,Rp56
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"1,00",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"4,00",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"2,00",10,gram,Mix Topping Keju (50% porsi),Rp90,Rp900
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-020,Saus Keju Special,Saus & Topping,"1,50","7,5",gram,Mix Saus Keju (50% porsi),Rp30,Rp225
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,20",1,pcs,Kemasan 5 pcs,Rp380,Rp380
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,20",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,20",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,20",1,pasang,Pelengkap,Rp86,Rp86
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-002,Daging Paha Giling (Reguler),Adonan,"26,00",208,gram,26g x 8 pcs,Rp55,Rp11.440
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",8,pcs,1 pcs per item,Rp167,Rp1.333
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","26,08",gram,Adonan dasar,Rp30,Rp782
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,16",butir,Adonan dasar,Rp1.833,Rp293
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-015,Gula Pasir,Adonan,"0,50",4,gram,Bumbu dasar,Rp18,Rp72
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,4",gram,Bumbu dasar,Rp20,Rp8
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","1,28",gram,Bumbu dasar,Rp100,Rp128
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,48",gram,Bumbu dasar,Rp300,Rp144
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","3,2",gram,Bumbu dasar,Rp40,Rp128
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-013,Kecap Asin,Adonan,"0,40","3,2",ml,Bumbu dasar,Rp100,Rp320
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,6",ml,Bumbu dasar,Rp304,Rp487
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-028,Daun Bawang,Adonan,"0,32","2,56",gram,Bumbu dasar,Rp20,Rp51
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-009,Mayonnaise Reguler,Saus & Topping,"2,50",20,gram,Mix Saus Mentai (50% porsi),Rp26,Rp520
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"0,63",5,gram,Saus Mentai,Rp18,Rp90
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"2,00",16,gram,Mix Topping Keju (50% porsi),Rp90,Rp1.440
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-020,Saus Keju Special,Saus & Topping,"1,50",12,gram,Mix Saus Keju (50% porsi),Rp30,Rp360
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,13",1,pcs,Kemasan 8 pcs,Rp550,Rp550
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,13",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",2,pasang,Pelengkap,Rp86,Rp171
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-002,Daging Paha Giling (Reguler),Adonan,"26,00",156,gram,26g x 6 pcs,Rp55,Rp8.580
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",6,pcs,1 pcs per item,Rp167,Rp1.000
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","19,56",gram,Adonan dasar,Rp30,Rp587
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,12",butir,Adonan dasar,Rp1.833,Rp220
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-015,Gula Pasir,Adonan,"0,50",3,gram,Bumbu dasar,Rp18,Rp54
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,3",gram,Bumbu dasar,Rp20,Rp6
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,96",gram,Bumbu dasar,Rp100,Rp96
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,36",gram,Bumbu dasar,Rp300,Rp108
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","2,4",gram,Bumbu dasar,Rp40,Rp96
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-013,Kecap Asin,Adonan,"0,40","2,4",ml,Bumbu dasar,Rp100,Rp240
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","1,2",ml,Bumbu dasar,Rp304,Rp365
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,92",gram,Bumbu dasar,Rp20,Rp38
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"6,00",36,gram,Topping Mozzarella Extra,Rp90,Rp3.240
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",18,gram,Saus Keju,Rp30,Rp540
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,83",5,gram,Isian Chili Oil,Rp80,Rp400
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"3,33",20,ml,Minyak Chili Oil,Rp25,Rp490
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,"0,17",1,pcs,Kemasan 6 pcs,Rp550,Rp550
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,17",1,pcs,Cup Saus Chili Oil,Rp240,Rp240
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,17",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,33",2,pasang,Pelengkap,Rp86,Rp171
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",416,gram,26g x 16 pcs,Rp55,Rp22.880
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",16,pcs,1 pcs per item,Rp182,Rp2.909
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","52,16",gram,Adonan dasar,Rp30,Rp1.565
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,32",butir,Adonan dasar,Rp1.833,Rp587
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-015,Gula Pasir,Adonan,"0,50",8,gram,Bumbu dasar,Rp18,Rp144
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,8",gram,Bumbu dasar,Rp20,Rp16
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","2,56",gram,Bumbu dasar,Rp100,Rp256
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,96",gram,Bumbu dasar,Rp300,Rp288
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","6,4",gram,Bumbu dasar,Rp40,Rp256
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-013,Kecap Asin,Adonan,"0,40","6,4",ml,Bumbu dasar,Rp100,Rp640
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","3,2",ml,Bumbu dasar,Rp304,Rp974
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-028,Daun Bawang,Adonan,"0,32","5,12",gram,Bumbu dasar,Rp20,Rp102
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"2,50",40,gram,Mix Saus Mentai (50% porsi),Rp70,Rp2.800
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"0,63",10,gram,Saus Mentai,Rp18,Rp180
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",10,gram,Isian Chili Oil,Rp80,Rp800
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",40,ml,Minyak Chili Oil,Rp25,Rp980
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"2,00",32,gram,Mix Topping Keju (50% porsi),Rp90,Rp2.880
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-020,Saus Keju Special,Saus & Topping,"1,50",24,gram,Mix Saus Keju (50% porsi),Rp30,Rp720
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-023,Aluminium Tray / Box L (Family 16 pcs),Kemasan,"0,06",1,pcs,Tray Family,Rp1.700,Rp1.700
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",2,pcs,Cup Saus Chili Oil,Rp240,Rp480
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,06",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",4,pasang,Pelengkap,Rp86,Rp343
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",416,gram,26g x 16 pcs,Rp55,Rp22.880
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",16,pcs,1 pcs per item,Rp182,Rp2.909
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","52,16",gram,Adonan dasar,Rp30,Rp1.565
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,32",butir,Adonan dasar,Rp1.833,Rp587
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-015,Gula Pasir,Adonan,"0,50",8,gram,Bumbu dasar,Rp18,Rp144
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,8",gram,Bumbu dasar,Rp20,Rp16
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","2,56",gram,Bumbu dasar,Rp100,Rp256
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,96",gram,Bumbu dasar,Rp300,Rp288
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","6,4",gram,Bumbu dasar,Rp40,Rp256
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-013,Kecap Asin,Adonan,"0,40","6,4",ml,Bumbu dasar,Rp100,Rp640
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","3,2",ml,Bumbu dasar,Rp304,Rp974
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-028,Daun Bawang,Adonan,"0,32","5,12",gram,Bumbu dasar,Rp20,Rp102
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",80,gram,Saus Mentai,Rp70,Rp5.600
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",20,gram,Saus Mentai,Rp18,Rp360
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",10,gram,Isian Chili Oil,Rp80,Rp800
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",40,ml,Minyak Chili Oil,Rp25,Rp980
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-023,Aluminium Tray / Box L (Family 16 pcs),Kemasan,"0,06",1,pcs,Tray Family,Rp1.700,Rp1.700
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",2,pcs,Cup Saus Chili Oil,Rp240,Rp480
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,06",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",4,pasang,Pelengkap,Rp86,Rp343
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",416,gram,26g x 16 pcs,Rp55,Rp22.880
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",16,pcs,1 pcs per item,Rp182,Rp2.909
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","52,16",gram,Adonan dasar,Rp30,Rp1.565
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,32",butir,Adonan dasar,Rp1.833,Rp587
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-015,Gula Pasir,Adonan,"0,50",8,gram,Bumbu dasar,Rp18,Rp144
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,8",gram,Bumbu dasar,Rp20,Rp16
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","2,56",gram,Bumbu dasar,Rp100,Rp256
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,96",gram,Bumbu dasar,Rp300,Rp288
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","6,4",gram,Bumbu dasar,Rp40,Rp256
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-013,Kecap Asin,Adonan,"0,40","6,4",ml,Bumbu dasar,Rp100,Rp640
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","3,2",ml,Bumbu dasar,Rp304,Rp974
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-028,Daun Bawang,Adonan,"0,32","5,12",gram,Bumbu dasar,Rp20,Rp102
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",10,gram,Isian Chili Oil,Rp80,Rp800
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",40,ml,Minyak Chili Oil,Rp25,Rp980
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-023,Aluminium Tray / Box L (Family 16 pcs),Kemasan,"0,06",1,pcs,Tray Family,Rp1.700,Rp1.700
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",2,pcs,Cup Saus Chili Oil,Rp240,Rp480
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,06",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",4,pasang,Pelengkap,Rp86,Rp343
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",416,gram,26g x 16 pcs,Rp55,Rp22.880
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",16,pcs,1 pcs per item,Rp182,Rp2.909
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","52,16",gram,Adonan dasar,Rp30,Rp1.565
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,32",butir,Adonan dasar,Rp1.833,Rp587
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-015,Gula Pasir,Adonan,"0,50",8,gram,Bumbu dasar,Rp18,Rp144
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,8",gram,Bumbu dasar,Rp20,Rp16
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","2,56",gram,Bumbu dasar,Rp100,Rp256
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,96",gram,Bumbu dasar,Rp300,Rp288
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","6,4",gram,Bumbu dasar,Rp40,Rp256
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-013,Kecap Asin,Adonan,"0,40","6,4",ml,Bumbu dasar,Rp100,Rp640
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","3,2",ml,Bumbu dasar,Rp304,Rp974
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-028,Daun Bawang,Adonan,"0,32","5,12",gram,Bumbu dasar,Rp20,Rp102
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"2,50",40,gram,Mix Saus Mentai (50% porsi),Rp70,Rp2.800
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"0,63",10,gram,Saus Mentai,Rp18,Rp180
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",10,gram,Isian Chili Oil,Rp80,Rp800
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",40,ml,Minyak Chili Oil,Rp25,Rp980
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"2,00",32,gram,Mix Topping Keju (50% porsi),Rp90,Rp2.880
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-020,Saus Keju Special,Saus & Topping,"1,50",24,gram,Mix Saus Keju (50% porsi),Rp30,Rp720
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-023,Aluminium Tray / Box L (Family 16 pcs),Kemasan,"0,06",1,pcs,Tray Family,Rp1.700,Rp1.700
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",2,pcs,Cup Saus Chili Oil,Rp240,Rp480
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,06",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",4,pasang,Pelengkap,Rp86,Rp343
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",416,gram,26g x 16 pcs,Rp55,Rp22.880
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",16,pcs,1 pcs per item,Rp182,Rp2.909
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","52,16",gram,Adonan dasar,Rp30,Rp1.565
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,32",butir,Adonan dasar,Rp1.833,Rp587
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-015,Gula Pasir,Adonan,"0,50",8,gram,Bumbu dasar,Rp18,Rp144
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,8",gram,Bumbu dasar,Rp20,Rp16
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","2,56",gram,Bumbu dasar,Rp100,Rp256
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,96",gram,Bumbu dasar,Rp300,Rp288
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","6,4",gram,Bumbu dasar,Rp40,Rp256
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-013,Kecap Asin,Adonan,"0,40","6,4",ml,Bumbu dasar,Rp100,Rp640
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","3,2",ml,Bumbu dasar,Rp304,Rp974
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-028,Daun Bawang,Adonan,"0,32","5,12",gram,Bumbu dasar,Rp20,Rp102
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",64,gram,Topping Keju,Rp90,Rp5.760
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",48,gram,Saus Keju,Rp30,Rp1.440
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",10,gram,Isian Chili Oil,Rp80,Rp800
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",40,ml,Minyak Chili Oil,Rp25,Rp980
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-023,Aluminium Tray / Box L (Family 16 pcs),Kemasan,"0,06",1,pcs,Tray Family,Rp1.700,Rp1.700
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",2,pcs,Cup Saus Chili Oil,Rp240,Rp480
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,06",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",4,pasang,Pelengkap,Rp86,Rp343
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",416,gram,26g x 16 pcs,Rp55,Rp22.880
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-005,Kulit Dimsum Premium (Isi 33),Kulit,"1,00",16,pcs,1 pcs per item,Rp182,Rp2.909
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","52,16",gram,Adonan dasar,Rp30,Rp1.565
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,32",butir,Adonan dasar,Rp1.833,Rp587
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-015,Gula Pasir,Adonan,"0,50",8,gram,Bumbu dasar,Rp18,Rp144
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,8",gram,Bumbu dasar,Rp20,Rp16
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","2,56",gram,Bumbu dasar,Rp100,Rp256
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,96",gram,Bumbu dasar,Rp300,Rp288
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","6,4",gram,Bumbu dasar,Rp40,Rp256
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-013,Kecap Asin,Adonan,"0,40","6,4",ml,Bumbu dasar,Rp100,Rp640
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","3,2",ml,Bumbu dasar,Rp304,Rp974
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-028,Daun Bawang,Adonan,"0,32","5,12",gram,Bumbu dasar,Rp20,Rp102
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",80,gram,Saus Mentai Spicy,Rp70,Rp5.600
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",20,gram,Saus Mentai,Rp18,Rp360
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-010,Cabe Kering Giling (Chili Oil),Saus & Topping,"0,63",10,gram,Isian Chili Oil,Rp80,Rp800
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-029,Minyak Goreng (Chili Oil),Saus & Topping,"2,50",40,ml,Minyak Chili Oil,Rp25,Rp980
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",64,gram,Topping Keju,Rp90,Rp5.760
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",48,gram,Saus Keju,Rp30,Rp1.440
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-023,Aluminium Tray / Box L (Family 16 pcs),Kemasan,"0,06",1,pcs,Tray Family,Rp1.700,Rp1.700
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,"0,13",2,pcs,Cup Saus Chili Oil,Rp240,Rp480
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,06",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",4,pasang,Pelengkap,Rp86,Rp343
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",78,gram,26g x 3 pcs,Rp55,Rp4.290
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",3,pcs,1 pcs per item,Rp167,Rp500
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-011,Minyak Goreng (Gorengan),Adonan,"15,00",45,ml,Serapan minyak goreng,Rp25,Rp1.103
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","9,78",gram,Adonan dasar,Rp30,Rp293
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,06",butir,Adonan dasar,Rp1.833,Rp110
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-015,Gula Pasir,Adonan,"0,50","1,5",gram,Bumbu dasar,Rp18,Rp27
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,15",gram,Bumbu dasar,Rp20,Rp3
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,48",gram,Bumbu dasar,Rp100,Rp48
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,18",gram,Bumbu dasar,Rp300,Rp54
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,2",gram,Bumbu dasar,Rp40,Rp48
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,2",ml,Bumbu dasar,Rp100,Rp120
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,6",ml,Bumbu dasar,Rp304,Rp183
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-028,Daun Bawang,Adonan,"0,32","0,96",gram,Bumbu dasar,Rp20,Rp19
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",12,gram,Topping Keju,Rp90,Rp1.080
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",9,gram,Saus Keju,Rp30,Rp270
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,33",1,pcs,Kemasan 3 pcs,Rp380,Rp380
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,33",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,33",1,pasang,Pelengkap,Rp86,Rp86
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",78,gram,26g x 3 pcs,Rp55,Rp4.290
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",3,pcs,1 pcs per item,Rp167,Rp500
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-011,Minyak Goreng (Gorengan),Adonan,"15,00",45,ml,Serapan minyak goreng,Rp25,Rp1.103
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","9,78",gram,Adonan dasar,Rp30,Rp293
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,06",butir,Adonan dasar,Rp1.833,Rp110
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-015,Gula Pasir,Adonan,"0,50","1,5",gram,Bumbu dasar,Rp18,Rp27
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,15",gram,Bumbu dasar,Rp20,Rp3
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,48",gram,Bumbu dasar,Rp100,Rp48
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,18",gram,Bumbu dasar,Rp300,Rp54
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,2",gram,Bumbu dasar,Rp40,Rp48
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,2",ml,Bumbu dasar,Rp100,Rp120
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,6",ml,Bumbu dasar,Rp304,Rp183
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-028,Daun Bawang,Adonan,"0,32","0,96",gram,Bumbu dasar,Rp20,Rp19
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",15,gram,Saus Mentai,Rp70,Rp1.050
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25","3,75",gram,Saus Mentai,Rp18,Rp68
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,33",1,pcs,Kemasan 3 pcs,Rp380,Rp380
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,33",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,33",1,pasang,Pelengkap,Rp86,Rp86
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-001,Daging Paha Giling (Premium),Adonan,"26,00",78,gram,26g x 3 pcs,Rp55,Rp4.290
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-006,Kulit Dimsum Reguler (Isi 150),Kulit,"1,00",3,pcs,1 pcs per item,Rp167,Rp500
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-011,Minyak Goreng (Gorengan),Adonan,"15,00",45,ml,Serapan minyak goreng,Rp25,Rp1.103
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","9,78",gram,Adonan dasar,Rp30,Rp293
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,06",butir,Adonan dasar,Rp1.833,Rp110
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-015,Gula Pasir,Adonan,"0,50","1,5",gram,Bumbu dasar,Rp18,Rp27
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,15",gram,Bumbu dasar,Rp20,Rp3
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,48",gram,Bumbu dasar,Rp100,Rp48
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,18",gram,Bumbu dasar,Rp300,Rp54
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,2",gram,Bumbu dasar,Rp40,Rp48
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,2",ml,Bumbu dasar,Rp100,Rp120
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,6",ml,Bumbu dasar,Rp304,Rp183
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-028,Daun Bawang,Adonan,"0,32","0,96",gram,Bumbu dasar,Rp20,Rp19
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-019,Keju Mozzarella,Saus & Topping,"4,00",12,gram,Topping Keju,Rp90,Rp1.080
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-020,Saus Keju Special,Saus & Topping,"3,00",9,gram,Saus Keju,Rp30,Rp270
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,33",1,pcs,Kemasan 3 pcs,Rp380,Rp380
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,33",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,33",1,pasang,Pelengkap,Rp86,Rp86
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-003,Daging Dada Ayam (Gyoza),Adonan,"26,00",104,gram,26g x 4 pcs,Rp45,Rp4.680
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-007,Kulit Gyoza Besar,Kulit,"1,00",4,pcs,1 pcs per item,Rp267,Rp1.067
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-011,Minyak Goreng (Gorengan),Adonan,"15,00",60,ml,Serapan minyak goreng,Rp25,Rp1.470
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","13,04",gram,Adonan dasar,Rp30,Rp391
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,08",butir,Adonan dasar,Rp1.833,Rp147
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-015,Gula Pasir,Adonan,"0,50",2,gram,Bumbu dasar,Rp18,Rp36
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,2",gram,Bumbu dasar,Rp20,Rp4
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,64",gram,Bumbu dasar,Rp100,Rp64
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,24",gram,Bumbu dasar,Rp300,Rp72
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,6",gram,Bumbu dasar,Rp40,Rp64
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,6",ml,Bumbu dasar,Rp100,Rp160
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,8",ml,Bumbu dasar,Rp304,Rp243
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,28",gram,Bumbu dasar,Rp20,Rp26
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,25",1,pcs,Kemasan 4 pcs,Rp380,Rp380
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,25",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",1,pasang,Pelengkap,Rp86,Rp86
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-003,Daging Dada Ayam (Gyoza),Adonan,"26,00",104,gram,26g x 4 pcs,Rp45,Rp4.680
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-007,Kulit Gyoza Besar,Kulit,"1,00",4,pcs,1 pcs per item,Rp267,Rp1.067
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-011,Minyak Goreng (Gorengan),Adonan,"15,00",60,ml,Serapan minyak goreng,Rp25,Rp1.470
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-004,Tepung Tapioka Pak Tani,Adonan,"3,26","13,04",gram,Adonan dasar,Rp30,Rp391
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-027,Telur Ayam,Adonan,"0,02","0,08",butir,Adonan dasar,Rp1.833,Rp147
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-015,Gula Pasir,Adonan,"0,50",2,gram,Bumbu dasar,Rp18,Rp36
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-016,Garam Halus,Adonan,"0,05","0,2",gram,Bumbu dasar,Rp20,Rp4
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-018,Penyedap Rasa (Kaldu/MSG),Adonan,"0,16","0,64",gram,Bumbu dasar,Rp100,Rp64
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-017,Lada Putih Bubuk,Adonan,"0,06","0,24",gram,Bumbu dasar,Rp300,Rp72
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-012,Bawang Putih Chopper,Adonan,"0,40","1,6",gram,Bumbu dasar,Rp40,Rp64
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-013,Kecap Asin,Adonan,"0,40","1,6",ml,Bumbu dasar,Rp100,Rp160
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-014,Minyak Wijen,Adonan,"0,20","0,8",ml,Bumbu dasar,Rp304,Rp243
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-028,Daun Bawang,Adonan,"0,32","1,28",gram,Bumbu dasar,Rp20,Rp26
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-008,Mayonnaise Kewpie (Premium),Saus & Topping,"5,00",20,gram,Saus Mentai,Rp70,Rp1.400
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-030,Saus Sambal (Campuran Mentai),Saus & Topping,"1,25",5,gram,Saus Mentai,Rp18,Rp90
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,"0,25",1,pcs,Kemasan 4 pcs,Rp380,Rp380
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,"0,25",1,lembar,Kantong Kemasan,Rp70,Rp70
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,BHN-026,Sumpit Bambu,Kemasan,"0,25",1,pasang,Pelengkap,Rp86,Rp86

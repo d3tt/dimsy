@@ -1,0 +1,322 @@
+bulan,minggu_ke-,tempat_penjualan,id_produk,nama_produk,paket_produk,kategori_produk,harga_produk,jumlah_terjual,total_penjualan
+Agustus,Minggu 1,SP,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,12 pcs,Rp216.000
+Agustus,Minggu 1,SP,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,8 pcs,Rp216.000
+Agustus,Minggu 1,SP,PROD-003,Dimsum Original Premium,-,Premium Series,Rp36.000,2 pcs,Rp72.000
+Agustus,Minggu 1,SP,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,23 pcs,Rp552.000
+Agustus,Minggu 1,SP,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,29 pcs,Rp928.000
+Agustus,Minggu 1,SP,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,11 pcs,Rp473.000
+Agustus,Minggu 1,SP,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,2 pcs,Rp54.000
+Agustus,Minggu 1,SP,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,7 pcs,Rp266.000
+Agustus,Minggu 1,SP,PROD-009,Dimsum Mentai Spicy,-,Premium Series,Rp28.000,4 pcs,Rp112.000
+Agustus,Minggu 1,SP,PROD-010,Dimsum Mentai Spicy,-,Premium Series,Rp38.000,3 pcs,Rp114.000
+Agustus,Minggu 1,SP,PROD-012,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp28.000,3 pcs,Rp84.000
+Agustus,Minggu 1,SP,PROD-013,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp38.000,5 pcs,Rp190.000
+Agustus,Minggu 1,SP,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,6 pcs,Rp120.000
+Agustus,Minggu 1,SP,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,2 pcs,Rp54.000
+Agustus,Minggu 1,SP,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,10 pcs,Rp250.000
+Agustus,Minggu 1,SP,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,15 pcs,Rp540.000
+Agustus,Minggu 1,SP,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,6 pcs,Rp198.000
+Agustus,Minggu 1,SP,PROD-021,Dimsum Mentai Spicy Cheese,A,Reguler Series,Rp28.000,1 pcs,Rp28.000
+Agustus,Minggu 1,SP,PROD-022,Dimsum Mentai Spicy Cheese,B,Reguler Series,Rp37.000,1 pcs,Rp37.000
+Agustus,Minggu 1,SP,PROD-023,Dimsum Mix,A,Reguler Series,Rp27.000,4 pcs,Rp108.000
+Agustus,Minggu 1,SP,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,2 pcs,Rp76.000
+Agustus,Minggu 1,SP,PROD-025,Dimsum Mozarella,B,Reguler Series,Rp33.000,2 pcs,Rp66.000
+Agustus,Minggu 1,SP,PROD-028,Dimsum Original Family,-,Family Series,Rp59.000,2 pcs,Rp118.000
+Agustus,Minggu 1,SP,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,56 pcs,Rp1.120.000
+Agustus,Minggu 1,SP,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,5 pcs,Rp115.000
+Agustus,Minggu 1,SP,PROD-034,Ayam Keju Lumer,-,Favorit Goreng,Rp17.000,1 pcs,Rp17.000
+Agustus,Minggu 3,Batu Aji,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,2 pcs,Rp36.000
+Agustus,Minggu 3,Batu Aji,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,2 pcs,Rp54.000
+Agustus,Minggu 3,Batu Aji,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,1 pcs,Rp24.000
+Agustus,Minggu 3,Batu Aji,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,2 pcs,Rp64.000
+Agustus,Minggu 3,Batu Aji,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,1 pcs,Rp43.000
+Agustus,Minggu 3,Batu Aji,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,1 pcs,Rp27.000
+Agustus,Minggu 3,Batu Aji,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+Agustus,Minggu 3,Batu Aji,PROD-013,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+Agustus,Minggu 3,Batu Aji,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,3 pcs,Rp60.000
+Agustus,Minggu 3,Batu Aji,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,2 pcs,Rp54.000
+Agustus,Minggu 3,Batu Aji,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,7 pcs,Rp175.000
+Agustus,Minggu 3,Batu Aji,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,5 pcs,Rp180.000
+Agustus,Minggu 3,Batu Aji,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,3 pcs,Rp72.000
+Agustus,Minggu 3,Batu Aji,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,4 pcs,Rp132.000
+Agustus,Minggu 3,Batu Aji,PROD-022,Dimsum Mentai Spicy Cheese,B,Reguler Series,Rp37.000,1 pcs,Rp37.000
+Agustus,Minggu 3,Batu Aji,PROD-023,Dimsum Mix,A,Reguler Series,Rp27.000,4 pcs,Rp108.000
+Agustus,Minggu 3,Batu Aji,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,2 pcs,Rp76.000
+Agustus,Minggu 3,Batu Aji,PROD-028,Dimsum Original Family,-,Family Series,Rp59.000,1 pcs,Rp59.000
+Agustus,Minggu 3,Batu Aji,PROD-029,Dimsum Mix Family,-,Family Series,Rp84.000,1 pcs,Rp84.000
+Agustus,Minggu 3,Batu Aji,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,9 pcs,Rp180.000
+Agustus,Minggu 3,Batu Aji,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,3 pcs,Rp69.000
+Agustus,Minggu 3,SP,PROD-003,Dimsum Original Premium,-,Premium Series,Rp36.000,1 pcs,Rp36.000
+Agustus,Minggu 3,SP,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,10 pcs,Rp240.000
+Agustus,Minggu 3,SP,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,8 pcs,Rp256.000
+Agustus,Minggu 3,SP,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,2 pcs,Rp86.000
+Agustus,Minggu 3,SP,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,2 pcs,Rp54.000
+Agustus,Minggu 3,SP,PROD-009,Dimsum Mentai Spicy,-,Premium Series,Rp28.000,2 pcs,Rp56.000
+Agustus,Minggu 3,SP,PROD-012,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp28.000,1 pcs,Rp28.000
+Agustus,Minggu 3,SP,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,4 pcs,Rp80.000
+Agustus,Minggu 3,SP,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,23 pcs,Rp575.000
+Agustus,Minggu 3,SP,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,7 pcs,Rp252.000
+Agustus,Minggu 3,SP,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,6 pcs,Rp144.000
+Agustus,Minggu 3,SP,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,2 pcs,Rp66.000
+Agustus,Minggu 3,SP,PROD-021,Dimsum Mentai Spicy Cheese,A,Reguler Series,Rp28.000,1 pcs,Rp28.000
+Agustus,Minggu 3,SP,PROD-023,Dimsum Mix,A,Reguler Series,Rp27.000,1 pcs,Rp27.000
+Agustus,Minggu 3,SP,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,1 pcs,Rp38.000
+Agustus,Minggu 3,SP,PROD-025,Dimsum Mozarella,B,Reguler Series,Rp33.000,1 pcs,Rp33.000
+Agustus,Minggu 3,SP,PROD-030,Dimsum Cheese Family,-,Family Series,Rp94.000,1 pcs,Rp94.000
+Agustus,Minggu 3,SP,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,23 pcs,Rp460.000
+Agustus,Minggu 3,SP,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,9 pcs,Rp207.000
+Agustus,Minggu 4,Batu Aji,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,13 pcs,Rp234.000
+Agustus,Minggu 4,Batu Aji,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,2 pcs,Rp54.000
+Agustus,Minggu 4,Batu Aji,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,3 pcs,Rp72.000
+Agustus,Minggu 4,Batu Aji,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,7 pcs,Rp224.000
+Agustus,Minggu 4,Batu Aji,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,2 pcs,Rp86.000
+Agustus,Minggu 4,Batu Aji,PROD-009,Dimsum Mentai Spicy,-,Premium Series,Rp28.000,1 pcs,Rp28.000
+Agustus,Minggu 4,Batu Aji,PROD-012,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp28.000,1 pcs,Rp28.000
+Agustus,Minggu 4,Batu Aji,PROD-013,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp38.000,2 pcs,Rp76.000
+Agustus,Minggu 4,Batu Aji,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,1 pcs,Rp27.000
+Agustus,Minggu 4,Batu Aji,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,2 pcs,Rp50.000
+Agustus,Minggu 4,Batu Aji,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,8 pcs,Rp288.000
+Agustus,Minggu 4,Batu Aji,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,1 pcs,Rp24.000
+Agustus,Minggu 4,Batu Aji,PROD-021,Dimsum Mentai Spicy Cheese,A,Reguler Series,Rp28.000,3 pcs,Rp84.000
+Agustus,Minggu 4,Batu Aji,PROD-022,Dimsum Mentai Spicy Cheese,B,Reguler Series,Rp37.000,1 pcs,Rp37.000
+Agustus,Minggu 4,Batu Aji,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,2 pcs,Rp76.000
+Agustus,Minggu 4,Batu Aji,PROD-026,Dimsum RELA Bagi 2 Special,-,Family Series,Rp92.000,1 pcs,Rp92.000
+Agustus,Minggu 4,Batu Aji,PROD-027,Dimsum Mentai Family,-,Family Series,Rp78.000,3 pcs,Rp234.000
+Agustus,Minggu 4,Batu Aji,PROD-030,Dimsum Cheese Family,-,Family Series,Rp94.000,1 pcs,Rp94.000
+Agustus,Minggu 4,Batu Aji,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,20 pcs,Rp400.000
+Agustus,Minggu 4,Batu Aji,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,5 pcs,Rp115.000
+Agustus,Minggu 4,Batu Aji,PROD-034,Ayam Keju Lumer,-,Favorit Goreng,Rp17.000,3 pcs,Rp51.000
+Agustus,Minggu 4,SP,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,18 pcs,Rp324.000
+Agustus,Minggu 4,SP,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,8 pcs,Rp216.000
+Agustus,Minggu 4,SP,PROD-003,Dimsum Original Premium,-,Premium Series,Rp36.000,2 pcs,Rp72.000
+Agustus,Minggu 4,SP,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,36 pcs,Rp864.000
+Agustus,Minggu 4,SP,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,31 pcs,Rp992.000
+Agustus,Minggu 4,SP,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,16 pcs,Rp688.000
+Agustus,Minggu 4,SP,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,11 pcs,Rp297.000
+Agustus,Minggu 4,SP,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,6 pcs,Rp228.000
+Agustus,Minggu 4,SP,PROD-009,Dimsum Mentai Spicy,-,Premium Series,Rp28.000,2 pcs,Rp56.000
+Agustus,Minggu 4,SP,PROD-010,Dimsum Mentai Spicy,-,Premium Series,Rp38.000,3 pcs,Rp114.000
+Agustus,Minggu 4,SP,PROD-012,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp28.000,5 pcs,Rp140.000
+Agustus,Minggu 4,SP,PROD-013,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp38.000,2 pcs,Rp76.000
+Agustus,Minggu 4,SP,PROD-014,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp51.000,2 pcs,Rp102.000
+Agustus,Minggu 4,SP,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,12 pcs,Rp240.000
+Agustus,Minggu 4,SP,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,5 pcs,Rp135.000
+Agustus,Minggu 4,SP,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,17 pcs,Rp425.000
+Agustus,Minggu 4,SP,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,12 pcs,Rp432.000
+Agustus,Minggu 4,SP,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,3 pcs,Rp72.000
+Agustus,Minggu 4,SP,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,4 pcs,Rp132.000
+Agustus,Minggu 4,SP,PROD-021,Dimsum Mentai Spicy Cheese,A,Reguler Series,Rp28.000,3 pcs,Rp84.000
+Agustus,Minggu 4,SP,PROD-023,Dimsum Mix,A,Reguler Series,Rp27.000,5 pcs,Rp135.000
+Agustus,Minggu 4,SP,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,3 pcs,Rp114.000
+Agustus,Minggu 4,SP,PROD-025,Dimsum Mozarella,B,Reguler Series,Rp33.000,9 pcs,Rp297.000
+Agustus,Minggu 4,SP,PROD-026,Dimsum RELA Bagi 2 Special,-,Family Series,Rp92.000,1 pcs,Rp92.000
+Agustus,Minggu 4,SP,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,56 pcs,Rp1.120.000
+Agustus,Minggu 4,SP,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,18 pcs,Rp414.000
+Agustus,Minggu 4,SP,PROD-034,Ayam Keju Lumer,-,Favorit Goreng,Rp17.000,8 pcs,Rp136.000
+Agustus,Minggu 5,Batu Aji,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,12 pcs,Rp216.000
+Agustus,Minggu 5,Batu Aji,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,1 pcs,Rp27.000
+Agustus,Minggu 5,Batu Aji,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,5 pcs,Rp160.000
+Agustus,Minggu 5,Batu Aji,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,6 pcs,Rp258.000
+Agustus,Minggu 5,Batu Aji,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,1 pcs,Rp27.000
+Agustus,Minggu 5,Batu Aji,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,3 pcs,Rp114.000
+Agustus,Minggu 5,Batu Aji,PROD-010,Dimsum Mentai Spicy,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+Agustus,Minggu 5,Batu Aji,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,1 pcs,Rp20.000
+Agustus,Minggu 5,Batu Aji,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,3 pcs,Rp75.000
+Agustus,Minggu 5,Batu Aji,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,1 pcs,Rp36.000
+Agustus,Minggu 5,Batu Aji,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,2 pcs,Rp48.000
+Agustus,Minggu 5,Batu Aji,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,3 pcs,Rp99.000
+Agustus,Minggu 5,Batu Aji,PROD-022,Dimsum Mentai Spicy Cheese,B,Reguler Series,Rp37.000,1 pcs,Rp37.000
+Agustus,Minggu 5,Batu Aji,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,1 pcs,Rp38.000
+Agustus,Minggu 5,Batu Aji,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,15 pcs,Rp300.000
+Agustus,Minggu 5,Batu Aji,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,9 pcs,Rp207.000
+Agustus,Minggu 5,SP,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,7 pcs,Rp126.000
+Agustus,Minggu 5,SP,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,1 pcs,Rp27.000
+Agustus,Minggu 5,SP,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,7 pcs,Rp224.000
+Agustus,Minggu 5,SP,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,1 pcs,Rp43.000
+Agustus,Minggu 5,SP,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,1 pcs,Rp27.000
+Agustus,Minggu 5,SP,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+Agustus,Minggu 5,SP,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,2 pcs,Rp40.000
+Agustus,Minggu 5,SP,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,1 pcs,Rp27.000
+Agustus,Minggu 5,SP,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,5 pcs,Rp125.000
+Agustus,Minggu 5,SP,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,4 pcs,Rp144.000
+Agustus,Minggu 5,SP,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,1 pcs,Rp33.000
+Agustus,Minggu 5,SP,PROD-023,Dimsum Mix,A,Reguler Series,Rp27.000,2 pcs,Rp54.000
+Agustus,Minggu 5,SP,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,16 pcs,Rp320.000
+Agustus,Minggu 5,SP,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,2 pcs,Rp46.000
+September,Minggu 1, Batu Aji,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,1 pcs,Rp18.000
+September,Minggu 1, Batu Aji,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,2 pcs,Rp48.000
+September,Minggu 1, Batu Aji,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,1 pcs,Rp32.000
+September,Minggu 1, Batu Aji,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 1, Batu Aji,PROD-013,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp38.000,2 pcs,Rp76.000
+September,Minggu 1, Batu Aji,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,1 pcs,Rp27.000
+September,Minggu 1, Batu Aji,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,5 pcs,Rp125.000
+September,Minggu 1, Batu Aji,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,6 pcs,Rp216.000
+September,Minggu 1, Batu Aji,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,2 pcs,Rp48.000
+September,Minggu 1, Batu Aji,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,1 pcs,Rp33.000
+September,Minggu 1, Batu Aji,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,13 pcs,Rp260.000
+September,Minggu 1, Batu Aji,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,2 pcs,Rp46.000
+September,Minggu 1,SP,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,17 pcs,Rp306.000
+September,Minggu 1,SP,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,7 pcs,Rp189.000
+September,Minggu 1,SP,PROD-003,Dimsum Original Premium,-,Premium Series,Rp36.000,1 pcs,Rp36.000
+September,Minggu 1,SP,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,30 pcs,Rp720.000
+September,Minggu 1,SP,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,25 pcs,Rp800.000
+September,Minggu 1,SP,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,3 pcs,Rp129.000
+September,Minggu 1,SP,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,7 pcs,Rp189.000
+September,Minggu 1,SP,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,17 pcs,Rp646.000
+September,Minggu 1,SP,PROD-009,Dimsum Mentai Spicy,-,Premium Series,Rp28.000,2 pcs,Rp56.000
+September,Minggu 1,SP,PROD-010,Dimsum Mentai Spicy,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 1,SP,PROD-012,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp28.000,1 pcs,Rp28.000
+September,Minggu 1,SP,PROD-013,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp38.000,8 pcs,Rp304.000
+September,Minggu 1,SP,PROD-014,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp51.000,2 pcs,Rp102.000
+September,Minggu 1,SP,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,5 pcs,Rp100.000
+September,Minggu 1,SP,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,2 pcs,Rp54.000
+September,Minggu 1,SP,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,37 pcs,Rp925.000
+September,Minggu 1,SP,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,14 pcs,Rp504.000
+September,Minggu 1,SP,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,3 pcs,Rp72.000
+September,Minggu 1,SP,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,10 pcs,Rp330.000
+September,Minggu 1,SP,PROD-021,Dimsum Mentai Spicy Cheese,A,Reguler Series,Rp28.000,3 pcs,Rp84.000
+September,Minggu 1,SP,PROD-023,Dimsum Mix,A,Reguler Series,Rp27.000,2 pcs,Rp54.000
+September,Minggu 1,SP,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,2 pcs,Rp76.000
+September,Minggu 1,SP,PROD-025,Dimsum Mozarella,B,Reguler Series,Rp33.000,1 pcs,Rp33.000
+September,Minggu 1,SP,PROD-026,Dimsum RELA Bagi 2 Special,-,Family Series,Rp92.000,1 pcs,Rp92.000
+September,Minggu 1,SP,PROD-027,Dimsum Mentai Family,-,Family Series,Rp78.000,1 pcs,Rp78.000
+September,Minggu 1,SP,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,69 pcs,Rp1.380.000
+September,Minggu 1,SP,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,7 pcs,Rp161.000
+September,Minggu 1,SP,PROD-034,Ayam Keju Lumer,-,Favorit Goreng,Rp17.000,5 pcs,Rp85.000
+September,Minggu 1,SP,PROD-035,Gyoza Original,-,Favorit Goreng,Rp20.000,2 pcs,Rp40.000
+September,Minggu 2,Batu Aji,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,7 pcs,Rp126.000
+September,Minggu 2,Batu Aji,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,5 pcs,Rp135.000
+September,Minggu 2,Batu Aji,PROD-003,Dimsum Original Premium,-,Premium Series,Rp36.000,1 pcs,Rp36.000
+September,Minggu 2,Batu Aji,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,15 pcs,Rp360.000
+September,Minggu 2,Batu Aji,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,16 pcs,Rp512.000
+September,Minggu 2,Batu Aji,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,1 pcs,Rp43.000
+September,Minggu 2,Batu Aji,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,1 pcs,Rp27.000
+September,Minggu 2,Batu Aji,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,2 pcs,Rp76.000
+September,Minggu 2,Batu Aji,PROD-010,Dimsum Mentai Spicy,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 2,Batu Aji,PROD-012,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp28.000,4 pcs,Rp112.000
+September,Minggu 2,Batu Aji,PROD-013,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 2,Batu Aji,PROD-014,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp51.000,2 pcs,Rp102.000
+September,Minggu 2,Batu Aji,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,4 pcs,Rp80.000
+September,Minggu 2,Batu Aji,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,3 pcs,Rp81.000
+September,Minggu 2,Batu Aji,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,13 pcs,Rp325.000
+September,Minggu 2,Batu Aji,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,13 pcs,Rp468.000
+September,Minggu 2,Batu Aji,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,3 pcs,Rp72.000
+September,Minggu 2,Batu Aji,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,5 pcs,Rp165.000
+September,Minggu 2,Batu Aji,PROD-021,Dimsum Mentai Spicy Cheese,A,Reguler Series,Rp28.000,1 pcs,Rp28.000
+September,Minggu 2,Batu Aji,PROD-022,Dimsum Mentai Spicy Cheese,B,Reguler Series,Rp37.000,1 pcs,Rp37.000
+September,Minggu 2,Batu Aji,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 2,Batu Aji,PROD-025,Dimsum Mozarella,B,Reguler Series,Rp33.000,6 pcs,Rp198.000
+September,Minggu 2,Batu Aji,PROD-027,Dimsum Mentai Family,-,Family Series,Rp78.000,2 pcs,Rp156.000
+September,Minggu 2,Batu Aji,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,45 pcs,Rp900.000
+September,Minggu 2,Batu Aji,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,4 pcs,Rp92.000
+September,Minggu 2,SP,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,5 pcs,Rp90.000
+September,Minggu 2,SP,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,2 pcs,Rp54.000
+September,Minggu 2,SP,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,6 pcs,Rp144.000
+September,Minggu 2,SP,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,9 pcs,Rp288.000
+September,Minggu 2,SP,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,1 pcs,Rp27.000
+September,Minggu 2,SP,PROD-010,Dimsum Mentai Spicy,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 2,SP,PROD-012,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp28.000,2 pcs,Rp56.000
+September,Minggu 2,SP,PROD-013,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 2,SP,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,3 pcs,Rp60.000
+September,Minggu 2,SP,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,2 pcs,Rp54.000
+September,Minggu 2,SP,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,10 pcs,Rp250.000
+September,Minggu 2,SP,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,7 pcs,Rp252.000
+September,Minggu 2,SP,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,3 pcs,Rp72.000
+September,Minggu 2,SP,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,1 pcs,Rp33.000
+September,Minggu 2,SP,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 2,SP,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,17 pcs,Rp340.000
+September,Minggu 2,SP,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,2 pcs,Rp46.000
+September,Minggu 3,Batu Aji,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,3 pcs,Rp54.000
+September,Minggu 3,Batu Aji,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,1 pcs,Rp27.000
+September,Minggu 3,Batu Aji,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,12 pcs,Rp288.000
+September,Minggu 3,Batu Aji,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,4 pcs,Rp128.000
+September,Minggu 3,Batu Aji,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,1 pcs,Rp43.000
+September,Minggu 3,Batu Aji,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,3 pcs,Rp81.000
+September,Minggu 3,Batu Aji,PROD-009,Dimsum Mentai Spicy,-,Premium Series,Rp28.000,3 pcs,Rp84.000
+September,Minggu 3,Batu Aji,PROD-010,Dimsum Mentai Spicy,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 3,Batu Aji,PROD-014,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp51.000,1 pcs,Rp51.000
+September,Minggu 3,Batu Aji,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,3 pcs,Rp60.000
+September,Minggu 3,Batu Aji,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,3 pcs,Rp81.000
+September,Minggu 3,Batu Aji,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,4 pcs,Rp100.000
+September,Minggu 3,Batu Aji,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,3 pcs,Rp108.000
+September,Minggu 3,Batu Aji,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,2 pcs,Rp66.000
+September,Minggu 3,Batu Aji,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 3,Batu Aji,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,17 pcs,Rp340.000
+September,Minggu 3,Batu Aji,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,1 pcs,Rp23.000
+September,Minggu 3,Batu Aji,PROD-034,Ayam Keju Lumer,-,Favorit Goreng,Rp17.000,1 pcs,Rp17.000
+September,Minggu 3,SP,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,5 pcs,Rp90.000
+September,Minggu 3,SP,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,3 pcs,Rp81.000
+September,Minggu 3,SP,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,17 pcs,Rp408.000
+September,Minggu 3,SP,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,42 pcs,Rp1.344.000
+September,Minggu 3,SP,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,1 pcs,Rp43.000
+September,Minggu 3,SP,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,6 pcs,Rp162.000
+September,Minggu 3,SP,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,9 pcs,Rp342.000
+September,Minggu 3,SP,PROD-010,Dimsum Mentai Spicy,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 3,SP,PROD-012,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp28.000,1 pcs,Rp28.000
+September,Minggu 3,SP,PROD-013,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp38.000,2 pcs,Rp76.000
+September,Minggu 3,SP,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,6 pcs,Rp120.000
+September,Minggu 3,SP,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,5 pcs,Rp135.000
+September,Minggu 3,SP,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,29 pcs,Rp725.000
+September,Minggu 3,SP,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,19 pcs,Rp684.000
+September,Minggu 3,SP,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,7 pcs,Rp168.000
+September,Minggu 3,SP,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,7 pcs,Rp231.000
+September,Minggu 3,SP,PROD-021,Dimsum Mentai Spicy Cheese,A,Reguler Series,Rp28.000,1 pcs,Rp28.000
+September,Minggu 3,SP,PROD-022,Dimsum Mentai Spicy Cheese,B,Reguler Series,Rp37.000,1 pcs,Rp37.000
+September,Minggu 3,SP,PROD-023,Dimsum Mix,A,Reguler Series,Rp27.000,3 pcs,Rp81.000
+September,Minggu 3,SP,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,2 pcs,Rp76.000
+September,Minggu 3,SP,PROD-025,Dimsum Mozarella,B,Reguler Series,Rp33.000,3 pcs,Rp99.000
+September,Minggu 3,SP,PROD-027,Dimsum Mentai Family,-,Family Series,Rp78.000,1 pcs,Rp78.000
+September,Minggu 3,SP,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,49 pcs,Rp980.000
+September,Minggu 3,SP,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,12 pcs,Rp276.000
+September,Minggu 4,Batu Aji,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,1 pcs,Rp27.000
+September,Minggu 4,Batu Aji,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,4 pcs,Rp96.000
+September,Minggu 4,Batu Aji,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,3 pcs,Rp96.000
+September,Minggu 4,Batu Aji,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,1 pcs,Rp38.000
+September,Minggu 4,Batu Aji,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,7 pcs,Rp140.000
+September,Minggu 4,Batu Aji,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,6 pcs,Rp150.000
+September,Minggu 4,Batu Aji,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,6 pcs,Rp216.000
+September,Minggu 4,Batu Aji,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,2 pcs,Rp48.000
+September,Minggu 4,Batu Aji,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,3 pcs,Rp99.000
+September,Minggu 4,Batu Aji,PROD-022,Dimsum Mentai Spicy Cheese,B,Reguler Series,Rp37.000,1 pcs,Rp37.000
+September,Minggu 4,Batu Aji,PROD-023,Dimsum Mix,A,Reguler Series,Rp27.000,3 pcs,Rp81.000
+September,Minggu 4,Batu Aji,PROD-025,Dimsum Mozarella,B,Reguler Series,Rp33.000,3 pcs,Rp99.000
+September,Minggu 4,Batu Aji,PROD-026,Dimsum RELA Bagi 2 Special,-,Family Series,Rp92.000,1 pcs,Rp92.000
+September,Minggu 4,Batu Aji,PROD-027,Dimsum Mentai Family,-,Family Series,Rp78.000,1 pcs,Rp78.000
+September,Minggu 4,Batu Aji,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,18 pcs,Rp360.000
+September,Minggu 4,Batu Aji,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,1 pcs,Rp23.000
+September,Minggu 4,SP,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,11 pcs,Rp198.000
+September,Minggu 4,SP,PROD-002,Dimsum Original Premium,-,Premium Series,Rp27.000,10 pcs,Rp270.000
+September,Minggu 4,SP,PROD-003,Dimsum Original Premium,-,Premium Series,Rp36.000,1 pcs,Rp36.000
+September,Minggu 4,SP,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,14 pcs,Rp336.000
+September,Minggu 4,SP,PROD-005,Dimsum Mentai Original,-,Premium Series,Rp32.000,29 pcs,Rp928.000
+September,Minggu 4,SP,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,2 pcs,Rp86.000
+September,Minggu 4,SP,PROD-007,Dimsum Mentai Cheese,-,Premium Series,Rp27.000,3 pcs,Rp81.000
+September,Minggu 4,SP,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,4 pcs,Rp152.000
+September,Minggu 4,SP,PROD-010,Dimsum Mentai Spicy,-,Premium Series,Rp38.000,2 pcs,Rp76.000
+September,Minggu 4,SP,PROD-012,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp28.000,1 pcs,Rp28.000
+September,Minggu 4,SP,PROD-013,Dimsum Mix Mentai Spicy Cheese,-,Premium Series,Rp38.000,8 pcs,Rp304.000
+September,Minggu 4,SP,PROD-015,Dimsum Original Reguler,A,Reguler Series,Rp20.000,6 pcs,Rp120.000
+September,Minggu 4,SP,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,1 pcs,Rp27.000
+September,Minggu 4,SP,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,20 pcs,Rp500.000
+September,Minggu 4,SP,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,9 pcs,Rp324.000
+September,Minggu 4,SP,PROD-019,Dimsum Mentai Cheese,A,Reguler Series,Rp24.000,2 pcs,Rp48.000
+September,Minggu 4,SP,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,1 pcs,Rp33.000
+September,Minggu 4,SP,PROD-021,Dimsum Mentai Spicy Cheese,A,Reguler Series,Rp28.000,3 pcs,Rp84.000
+September,Minggu 4,SP,PROD-022,Dimsum Mentai Spicy Cheese,B,Reguler Series,Rp37.000,2 pcs,Rp74.000
+September,Minggu 4,SP,PROD-024,Dimsum Mix,B,Reguler Series,Rp38.000,2 pcs,Rp76.000
+September,Minggu 4,SP,PROD-025,Dimsum Mozarella,B,Reguler Series,Rp33.000,1 pcs,Rp33.000
+September,Minggu 4,SP,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,24 pcs,Rp480.000
+September,Minggu 4,SP,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,11 pcs,Rp253.000
+September,Minggu 5,Batu Aji,PROD-001,Dimsum Original Premium,-,Premium Series,Rp18.000,2 pcs,Rp36.000
+September,Minggu 5,Batu Aji,PROD-003,Dimsum Original Premium,-,Premium Series,Rp36.000,4 pcs,Rp144.000
+September,Minggu 5,Batu Aji,PROD-004,Dimsum Mentai Original,-,Premium Series,Rp24.000,2 pcs,Rp48.000
+September,Minggu 5,Batu Aji,PROD-006,Dimsum Mentai Original,-,Premium Series,Rp43.000,2 pcs,Rp86.000
+September,Minggu 5,Batu Aji,PROD-008,Dimsum Mentai Cheese,-,Premium Series,Rp38.000,2 pcs,Rp76.000
+September,Minggu 5,Batu Aji,PROD-016,Dimsum Original Reguler,B,Reguler Series,Rp27.000,1 pcs,Rp27.000
+September,Minggu 5,Batu Aji,PROD-017,Dimsum Mentai Reguler,A,Reguler Series,Rp25.000,1 pcs,Rp25.000
+September,Minggu 5,Batu Aji,PROD-018,Dimsum Mentai Reguler,B,Reguler Series,Rp36.000,12 pcs,Rp432.000
+September,Minggu 5,Batu Aji,PROD-020,Dimsum Mentai Cheese,B,Reguler Series,Rp33.000,2 pcs,Rp66.000
+September,Minggu 5,Batu Aji,PROD-025,Dimsum Mozarella,B,Reguler Series,Rp33.000,3 pcs,Rp99.000
+September,Minggu 5,Batu Aji,PROD-028,Dimsum Original Family,-,Family Series,Rp59.000,2 pcs,Rp118.000
+September,Minggu 5,Batu Aji,PROD-032,Dimsum Goreng Keju,-,Favorit Goreng,Rp20.000,17 pcs,Rp340.000
+September,Minggu 5,Batu Aji,PROD-033,Dimsum Goreng Mentai,-,Favorit Goreng,Rp23.000,6 pcs,Rp138.000

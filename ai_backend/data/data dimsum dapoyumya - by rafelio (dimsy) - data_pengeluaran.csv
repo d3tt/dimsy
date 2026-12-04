@@ -1,0 +1,23 @@
+,,,,,,,,
+id_pengeluaran,tanggal_pengeluaran,bulan,minggu_ke-,tempat_penjualan,waktu_penjualan,jenis_pengeluaran,kategori_biaya,biaya_pengeluaran
+EXP-001,1/8/2026,Agustus,Minggu 1,Pusat,Fleksibel,Listrik & Air (Pusat/Rumah),Utilitas,Rp200.000
+EXP-002,1/8/2026,Agustus,Minggu 1,Pusat,Fleksibel,Biaya Promosi & Cetak Brosur,Pemasaran,Rp100.000
+EXP-003,1/8/2026,Agustus,Minggu 1,Pusat,Fleksibel,Gaji 1 Karyawan (Rangkap Pekerjaan),SDM,Rp1.200.000
+EXP-004,1/8/2026,Agustus,Minggu 1,SP,Pagi,Sewa Stand SP,Operasional,Rp1.000.000
+EXP-005,1/8/2026,Agustus,Minggu 1,SP,Pagi,Gaji 2 Karyawan Stand SP,SDM,Rp1.200.000
+EXP-006,1/8/2026,Agustus,Minggu 1,SP,Pagi,Bensin & Transportasi SP,Logistik,Rp150.000
+EXP-007,1/8/2026,Agustus,Minggu 1,SP,Pagi,Gas LPG SP,Operasional,Rp120.000
+EXP-008,1/8/2026,Agustus,Minggu 1,Batu Aji,Sore,Sewa Stand Batu Aji,Operasional,Rp1.000.000
+EXP-009,1/8/2026,Agustus,Minggu 1,Batu Aji,Sore,Gaji 2 Karyawan Stand Batu Aji,SDM,Rp1.200.000
+EXP-010,1/8/2026,Agustus,Minggu 1,Batu Aji,Sore,Bensin & Transportasi Batu Aji,Logistik,Rp150.000
+EXP-011,1/8/2026,Agustus,Minggu 1,Batu Aji,Sore,Gas LPG Batu Aji,Operasional,Rp120.000
+EXP-012,1/9/2026,September,Minggu 1,Pusat,Fleksibel,Listrik & Air (Pusat/Rumah),Utilitas,Rp200.000
+EXP-013,1/9/2026,September,Minggu 1,Pusat,Fleksibel,Gaji 1 Karyawan (Rangkap Pekerjaan),SDM,Rp1.200.000
+EXP-014,1/9/2026,September,Minggu 1,SP,Pagi,Sewa Stand SP,Operasional,Rp1.000.000
+EXP-015,1/9/2026,September,Minggu 1,SP,Pagi,Gaji 2 Karyawan Stand SP,SDM,Rp1.200.000
+EXP-016,1/9/2026,September,Minggu 1,SP,Pagi,Bensin & Transportasi SP,Logistik,Rp150.000
+EXP-017,1/9/2026,September,Minggu 1,SP,Pagi,Gas LPG SP,Operasional,Rp120.000
+EXP-018,1/9/2026,September,Minggu 1,Batu Aji,Sore,Sewa Stand Batu Aji,Operasional,Rp1.000.000
+EXP-019,1/9/2026,September,Minggu 1,Batu Aji,Sore,Gaji 2 Karyawan Stand Batu Aji,SDM,Rp1.200.000
+EXP-020,1/9/2026,September,Minggu 1,Batu Aji,Sore,Bensin & Transportasi Batu Aji,Logistik,Rp150.000
+EXP-021,1/9/2026,September,Minggu 1,Batu Aji,Sore,Gas LPG Batu Aji,Operasional,Rp120.000

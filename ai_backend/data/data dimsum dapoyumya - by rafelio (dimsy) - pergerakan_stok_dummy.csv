@@ -1,0 +1,511 @@
+tanggal,tempat_penjualan,id_produk,kategori_produk,nama_produk,paket_produk,isi_produk,stok_awal,produksi,terjual,sisa_stok,stok_minimum,status_stok
+02/08/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,20,0,7,13,5,Aman
+02/08/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,14,0,6,8,5,Aman
+02/08/2026,SP,PROD-003,Premium Series,Dimsum Original Premium,-,8,15,0,1,14,5,Aman
+02/08/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,30,0,19,11,5,Aman
+02/08/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,25,0,14,11,5,Aman
+02/08/2026,SP,PROD-006,Premium Series,Dimsum Mentai Original,-,8,16,0,10,6,5,Aman
+02/08/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,9,0,1,8,5,Aman
+02/08/2026,SP,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,10,0,4,6,5,Aman
+02/08/2026,SP,PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,13,0,4,9,5,Aman
+02/08/2026,SP,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,10,0,1,9,5,Aman
+02/08/2026,SP,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,15,0,1,14,5,Aman
+02/08/2026,SP,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,19,0,5,14,5,Aman
+02/08/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,9,0,4,5,5,Stok Menipis
+02/08/2026,SP,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,11,0,2,9,5,Aman
+02/08/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,14,0,7,7,5,Aman
+02/08/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,26,0,12,14,5,Aman
+02/08/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,14,0,6,8,5,Aman
+02/08/2026,SP,PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,13,0,1,12,5,Aman
+02/08/2026,SP,PROD-023,Reguler Series,Dimsum Mix,A,5,11,0,3,8,5,Aman
+02/08/2026,SP,PROD-024,Reguler Series,Dimsum Mix,B,8,10,0,1,9,5,Aman
+02/08/2026,SP,PROD-025,Reguler Series,Dimsum Mozarella,B,6,13,0,1,12,5,Aman
+02/08/2026,SP,PROD-028,Family Series,Dimsum Original Family,-,16,9,0,2,7,5,Aman
+02/08/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,56,0,44,12,5,Aman
+02/08/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,15,0,4,11,5,Aman
+04/08/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,13,0,5,8,5,Aman
+04/08/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,8,0,2,6,5,Aman
+04/08/2026,SP,PROD-003,Premium Series,Dimsum Original Premium,-,8,14,0,1,13,5,Aman
+04/08/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,11,0,4,7,5,Aman
+04/08/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,11,22,15,18,5,Aman
+04/08/2026,SP,PROD-006,Premium Series,Dimsum Mentai Original,-,8,6,0,1,5,5,Stok Menipis
+04/08/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,8,0,1,7,5,Aman
+04/08/2026,SP,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,6,11,3,14,5,Aman
+04/08/2026,SP,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,9,0,2,7,5,Aman
+04/08/2026,SP,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,14,0,2,12,5,Aman
+04/08/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,5,11,2,14,5,Aman
+04/08/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,7,9,3,13,5,Aman
+04/08/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,14,0,3,11,5,Aman
+04/08/2026,SP,PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,10,0,1,9,5,Aman
+04/08/2026,SP,PROD-023,Reguler Series,Dimsum Mix,A,5,8,0,1,7,5,Aman
+04/08/2026,SP,PROD-024,Reguler Series,Dimsum Mix,B,8,9,0,1,8,5,Aman
+04/08/2026,SP,PROD-025,Reguler Series,Dimsum Mozarella,B,6,12,0,1,11,5,Aman
+04/08/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,12,18,12,18,5,Aman
+04/08/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,11,0,1,10,5,Aman
+04/08/2026,SP,PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,8,0,1,7,5,Aman
+16/08/2026,SP,PROD-003,Premium Series,Dimsum Original Premium,-,8,13,0,1,12,5,Aman
+16/08/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,23,0,10,13,5,Aman
+16/08/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,17,0,8,9,5,Aman
+16/08/2026,SP,PROD-006,Premium Series,Dimsum Mentai Original,-,8,10,0,2,8,5,Aman
+16/08/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,12,0,2,10,5,Aman
+16/08/2026,SP,PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,9,0,2,7,5,Aman
+16/08/2026,SP,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,9,0,1,8,5,Aman
+16/08/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,15,0,4,11,5,Aman
+16/08/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,37,0,23,14,5,Aman
+16/08/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,12,0,7,5,5,Stok Menipis
+16/08/2026,SP,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,20,0,6,14,5,Aman
+16/08/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,14,0,2,12,5,Aman
+16/08/2026,SP,PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,7,0,1,6,5,Aman
+16/08/2026,SP,PROD-023,Reguler Series,Dimsum Mix,A,5,12,0,1,11,5,Aman
+16/08/2026,SP,PROD-024,Reguler Series,Dimsum Mix,B,8,15,0,1,14,5,Aman
+16/08/2026,SP,PROD-025,Reguler Series,Dimsum Mozarella,B,6,9,0,1,8,5,Aman
+16/08/2026,SP,PROD-030,Family Series,Dimsum Cheese Family,-,16,14,0,1,13,5,Aman
+16/08/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,31,0,23,8,5,Aman
+16/08/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,18,0,9,9,5,Aman
+17/08/2026,Batu Aji,PROD-001,Premium Series,Dimsum Original Premium,-,4,13,0,2,11,5,Aman
+17/08/2026,Batu Aji,PROD-002,Premium Series,Dimsum Original Premium,-,6,9,0,2,7,5,Aman
+17/08/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,14,0,1,13,5,Aman
+17/08/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,15,0,2,13,5,Aman
+17/08/2026,Batu Aji,PROD-006,Premium Series,Dimsum Mentai Original,-,8,14,0,1,13,5,Aman
+17/08/2026,Batu Aji,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,7,0,1,6,5,Aman
+17/08/2026,Batu Aji,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,13,0,1,12,5,Aman
+17/08/2026,Batu Aji,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,10,0,1,9,5,Aman
+17/08/2026,Batu Aji,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,16,0,3,13,5,Aman
+17/08/2026,Batu Aji,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,12,0,2,10,5,Aman
+17/08/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,17,0,7,10,5,Aman
+17/08/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,13,0,5,8,5,Aman
+17/08/2026,Batu Aji,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,8,0,3,5,5,Stok Menipis
+17/08/2026,Batu Aji,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,13,0,4,9,5,Aman
+17/08/2026,Batu Aji,PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,11,0,1,10,5,Aman
+17/08/2026,Batu Aji,PROD-023,Reguler Series,Dimsum Mix,A,5,11,0,4,7,5,Aman
+17/08/2026,Batu Aji,PROD-024,Reguler Series,Dimsum Mix,B,8,13,0,2,11,5,Aman
+17/08/2026,Batu Aji,PROD-028,Family Series,Dimsum Original Family,-,16,11,0,1,10,5,Aman
+17/08/2026,Batu Aji,PROD-029,Family Series,Dimsum Mix Family,-,16,11,0,1,10,5,Aman
+17/08/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,18,0,9,9,5,Aman
+17/08/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,9,0,3,6,5,Aman
+22/08/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,23,0,9,14,5,Aman
+22/08/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,8,0,2,6,5,Aman
+22/08/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,13,20,15,18,5,Aman
+22/08/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,9,20,6,23,5,Aman
+22/08/2026,SP,PROD-006,Premium Series,Dimsum Mentai Original,-,8,8,11,8,11,5,Aman
+22/08/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,10,0,5,5,5,Stok Menipis
+22/08/2026,SP,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,14,0,2,12,5,Aman
+22/08/2026,SP,PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,7,0,1,6,5,Aman
+22/08/2026,SP,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,8,0,1,7,5,Aman
+22/08/2026,SP,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,8,0,3,5,5,Stok Menipis
+22/08/2026,SP,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,7,0,2,5,5,Stok Menipis
+22/08/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,11,0,1,10,5,Aman
+22/08/2026,SP,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,10,0,2,8,5,Aman
+22/08/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,14,0,4,10,5,Aman
+22/08/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,5,11,3,13,5,Aman
+22/08/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,12,0,3,9,5,Aman
+22/08/2026,SP,PROD-023,Reguler Series,Dimsum Mix,A,5,11,0,2,9,5,Aman
+22/08/2026,SP,PROD-024,Reguler Series,Dimsum Mix,B,8,14,0,3,11,5,Aman
+22/08/2026,SP,PROD-025,Reguler Series,Dimsum Mozarella,B,6,8,20,6,22,5,Aman
+22/08/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,8,27,20,15,5,Aman
+22/08/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,9,16,9,16,5,Aman
+22/08/2026,SP,PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,18,0,4,14,5,Aman
+22/08/2026,SP,PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,-,4,11,0,3,8,5,Aman
+23/08/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,14,0,4,10,5,Aman
+23/08/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,6,11,4,13,5,Aman
+23/08/2026,SP,PROD-003,Premium Series,Dimsum Original Premium,-,8,12,0,2,10,5,Aman
+23/08/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,18,13,14,17,5,Aman
+23/08/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,23,0,17,6,5,Aman
+23/08/2026,SP,PROD-006,Premium Series,Dimsum Mentai Original,-,8,11,0,4,7,5,Aman
+23/08/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,5,17,6,16,5,Aman
+23/08/2026,SP,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,12,0,4,8,5,Aman
+23/08/2026,SP,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,7,0,1,6,5,Aman
+23/08/2026,SP,PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,10,0,2,8,5,Aman
+23/08/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,10,0,5,5,5,Stok Menipis
+23/08/2026,SP,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,8,0,1,7,5,Aman
+23/08/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,10,21,10,21,5,Aman
+23/08/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,13,0,7,6,5,Aman
+23/08/2026,SP,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,14,0,3,11,5,Aman
+23/08/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,9,0,1,8,5,Aman
+23/08/2026,SP,PROD-023,Reguler Series,Dimsum Mix,A,5,9,0,2,7,5,Aman
+23/08/2026,SP,PROD-025,Reguler Series,Dimsum Mozarella,B,6,22,0,3,19,5,Aman
+23/08/2026,SP,PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,6,0,1,5,5,Stok Menipis
+23/08/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,15,20,24,11,5,Aman
+23/08/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,16,0,8,8,5,Aman
+23/08/2026,SP,PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,14,0,2,12,5,Aman
+25/08/2026,Batu Aji,PROD-001,Premium Series,Dimsum Original Premium,-,4,11,0,3,8,5,Aman
+25/08/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,13,0,2,11,5,Aman
+25/08/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,13,0,3,10,5,Aman
+25/08/2026,Batu Aji,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,11,0,1,10,5,Aman
+25/08/2026,Batu Aji,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,9,0,1,8,5,Aman
+25/08/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,8,0,3,5,5,Stok Menipis
+25/08/2026,Batu Aji,PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,10,0,1,9,5,Aman
+25/08/2026,Batu Aji,PROD-027,Family Series,Dimsum Mentai Family,-,16,9,0,1,8,5,Aman
+25/08/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,9,0,4,5,5,Stok Menipis
+25/08/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,6,0,1,5,5,Stok Menipis
+25/08/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,10,0,5,5,5,Stok Menipis
+25/08/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,13,0,2,11,5,Aman
+25/08/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,17,0,7,10,5,Aman
+25/08/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,6,13,8,11,5,Aman
+25/08/2026,SP,PROD-006,Premium Series,Dimsum Mentai Original,-,8,7,14,4,17,5,Aman
+25/08/2026,SP,PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,6,0,1,5,5,Stok Menipis
+25/08/2026,SP,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,6,0,1,5,5,Stok Menipis
+25/08/2026,SP,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,5,20,2,23,5,Aman
+25/08/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,5,25,6,24,5,Aman
+25/08/2026,SP,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,7,0,2,5,5,Stok Menipis
+25/08/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,21,0,3,18,5,Aman
+25/08/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,6,20,2,24,5,Aman
+25/08/2026,SP,PROD-023,Reguler Series,Dimsum Mix,A,5,7,0,1,6,5,Aman
+25/08/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,11,21,12,20,5,Aman
+25/08/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,8,0,1,7,5,Aman
+25/08/2026,SP,PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,12,0,2,10,5,Aman
+26/08/2026,Batu Aji,PROD-001,Premium Series,Dimsum Original Premium,-,4,8,12,7,13,5,Aman
+26/08/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,10,0,1,9,5,Aman
+26/08/2026,Batu Aji,PROD-006,Premium Series,Dimsum Mentai Original,-,8,13,0,2,11,5,Aman
+26/08/2026,Batu Aji,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,8,0,1,7,5,Aman
+26/08/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,5,16,2,19,5,Aman
+26/08/2026,Batu Aji,PROD-027,Family Series,Dimsum Mentai Family,-,16,8,0,1,7,5,Aman
+26/08/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,5,21,7,19,5,Aman
+26/08/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,5,12,1,16,5,Aman
+27/08/2026,Batu Aji,PROD-001,Premium Series,Dimsum Original Premium,-,4,13,0,2,11,5,Aman
+27/08/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,9,0,3,6,5,Aman
+27/08/2026,Batu Aji,PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,12,0,1,11,5,Aman
+27/08/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,10,0,1,9,5,Aman
+27/08/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,19,0,3,16,5,Aman
+27/08/2026,Batu Aji,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,5,9,1,13,5,Aman
+27/08/2026,Batu Aji,PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,15,0,2,13,5,Aman
+27/08/2026,Batu Aji,PROD-027,Family Series,Dimsum Mentai Family,-,16,7,0,1,6,5,Aman
+27/08/2026,Batu Aji,PROD-030,Family Series,Dimsum Cheese Family,-,16,12,0,1,11,5,Aman
+27/08/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,19,0,5,14,5,Aman
+27/08/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,16,0,1,15,5,Aman
+28/08/2026,Batu Aji,PROD-001,Premium Series,Dimsum Original Premium,-,4,11,0,1,10,5,Aman
+28/08/2026,Batu Aji,PROD-002,Premium Series,Dimsum Original Premium,-,6,7,0,2,5,5,Stok Menipis
+28/08/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,11,0,1,10,5,Aman
+28/08/2026,Batu Aji,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,10,0,1,9,5,Aman
+28/08/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,9,0,1,8,5,Aman
+28/08/2026,Batu Aji,PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,13,0,1,12,5,Aman
+28/08/2026,Batu Aji,PROD-024,Reguler Series,Dimsum Mix,B,8,11,0,2,9,5,Aman
+28/08/2026,Batu Aji,PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,13,0,1,12,5,Aman
+28/08/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,14,0,4,10,5,Aman
+28/08/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,15,0,2,13,5,Aman
+28/08/2026,Batu Aji,PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,15,0,3,12,5,Aman
+29/08/2026,Batu Aji,PROD-001,Premium Series,Dimsum Original Premium,-,4,10,26,12,24,5,Aman
+29/08/2026,Batu Aji,PROD-002,Premium Series,Dimsum Original Premium,-,6,5,18,1,22,5,Aman
+29/08/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,6,9,5,10,5,Aman
+29/08/2026,Batu Aji,PROD-006,Premium Series,Dimsum Mentai Original,-,8,11,0,6,5,5,Stok Menipis
+29/08/2026,Batu Aji,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,6,0,1,5,5,Stok Menipis
+29/08/2026,Batu Aji,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,12,0,3,9,5,Aman
+29/08/2026,Batu Aji,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,7,0,1,6,5,Aman
+29/08/2026,Batu Aji,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,13,0,1,12,5,Aman
+29/08/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,8,0,3,5,5,Stok Menipis
+29/08/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,16,0,1,15,5,Aman
+29/08/2026,Batu Aji,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,13,0,2,11,5,Aman
+29/08/2026,Batu Aji,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,9,0,3,6,5,Aman
+29/08/2026,Batu Aji,PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,9,0,1,8,5,Aman
+29/08/2026,Batu Aji,PROD-024,Reguler Series,Dimsum Mix,B,8,9,0,1,8,5,Aman
+29/08/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,10,26,15,21,5,Aman
+29/08/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,13,11,9,15,5,Aman
+30/08/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,5,26,7,24,5,Aman
+30/08/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,11,0,1,10,5,Aman
+30/08/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,11,15,7,19,5,Aman
+30/08/2026,SP,PROD-006,Premium Series,Dimsum Mentai Original,-,8,17,0,1,16,5,Aman
+30/08/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,16,0,1,15,5,Aman
+30/08/2026,SP,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,8,0,1,7,5,Aman
+30/08/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,24,0,2,22,5,Aman
+30/08/2026,SP,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,5,11,1,15,5,Aman
+30/08/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,18,0,5,13,5,Aman
+30/08/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,24,0,4,20,5,Aman
+30/08/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,8,0,1,7,5,Aman
+30/08/2026,SP,PROD-023,Reguler Series,Dimsum Mix,A,5,6,7,2,11,5,Aman
+30/08/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,20,16,16,20,5,Aman
+01/09/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,7,0,2,5,5,Stok Menipis
+01/09/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,10,0,1,9,5,Aman
+01/09/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,10,0,1,9,5,Aman
+01/09/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,15,0,2,13,5,Aman
+01/09/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,13,0,1,12,5,Aman
+01/09/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,20,0,3,17,5,Aman
+01/09/2026,SP,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,11,0,1,10,5,Aman
+01/09/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,7,0,2,5,5,Stok Menipis
+01/09/2026,SP,PROD-027,Family Series,Dimsum Mentai Family,-,16,7,0,1,6,5,Aman
+01/09/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,20,0,3,17,5,Aman
+01/09/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,5,12,1,16,5,Aman
+03/09/2026,Batu Aji,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,8,0,1,7,5,Aman
+03/09/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,11,0,1,10,5,Aman
+03/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,8,0,3,5,5,Stok Menipis
+03/09/2026,Batu Aji,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,7,0,1,6,5,Aman
+03/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,16,0,4,12,5,Aman
+04/09/2026,Batu Aji,PROD-001,Premium Series,Dimsum Original Premium,-,4,9,0,1,8,5,Aman
+04/09/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,11,0,2,9,5,Aman
+04/09/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,8,0,1,7,5,Aman
+04/09/2026,Batu Aji,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,14,0,2,12,5,Aman
+04/09/2026,Batu Aji,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,15,0,1,14,5,Aman
+04/09/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,10,0,4,6,5,Aman
+04/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,5,20,3,22,5,Aman
+04/09/2026,Batu Aji,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,12,0,2,10,5,Aman
+04/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,12,12,9,15,5,Aman
+04/09/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,16,0,2,14,5,Aman
+05/09/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,24,0,2,22,5,Aman
+05/09/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,9,0,1,8,5,Aman
+05/09/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,9,0,1,8,5,Aman
+05/09/2026,SP,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,5,19,1,23,5,Aman
+05/09/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,22,0,1,21,5,Aman
+05/09/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,17,0,3,14,5,Aman
+05/09/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,5,11,2,14,5,Aman
+05/09/2026,SP,PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,5,16,1,20,5,Aman
+05/09/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,17,0,4,13,5,Aman
+05/09/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,16,0,1,15,5,Aman
+06/09/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,22,0,5,17,5,Aman
+06/09/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,8,0,3,5,5,Stok Menipis
+06/09/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,8,25,11,22,5,Aman
+06/09/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,19,17,25,11,5,Aman
+06/09/2026,SP,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,7,0,2,5,5,Stok Menipis
+06/09/2026,SP,PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,5,17,1,21,5,Aman
+06/09/2026,SP,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,5,12,1,16,5,Aman
+06/09/2026,SP,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,23,0,2,21,5,Aman
+06/09/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,21,0,3,18,5,Aman
+06/09/2026,SP,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,15,0,2,13,5,Aman
+06/09/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,12,20,16,16,5,Aman
+06/09/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,14,0,4,10,5,Aman
+06/09/2026,SP,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,10,0,1,9,5,Aman
+06/09/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,14,0,5,9,5,Aman
+06/09/2026,SP,PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,6,15,3,18,5,Aman
+06/09/2026,SP,PROD-023,Reguler Series,Dimsum Mix,A,5,11,0,2,9,5,Aman
+06/09/2026,SP,PROD-024,Reguler Series,Dimsum Mix,B,8,11,0,2,9,5,Aman
+06/09/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,13,45,34,24,5,Aman
+06/09/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,15,0,3,12,5,Aman
+06/09/2026,SP,PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,10,0,2,8,5,Aman
+07/09/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,17,0,10,7,5,Aman
+07/09/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,5,19,2,22,5,Aman
+07/09/2026,SP,PROD-003,Premium Series,Dimsum Original Premium,-,8,10,0,1,9,5,Aman
+07/09/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,22,0,17,5,5,Stok Menipis
+07/09/2026,SP,PROD-006,Premium Series,Dimsum Mentai Original,-,8,16,0,3,13,5,Aman
+07/09/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,13,0,5,8,5,Aman
+07/09/2026,SP,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,5,33,15,23,5,Aman
+07/09/2026,SP,PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,21,0,1,20,5,Aman
+07/09/2026,SP,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,23,0,1,22,5,Aman
+07/09/2026,SP,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,21,0,5,16,5,Aman
+07/09/2026,SP,PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,8,0,2,6,5,Aman
+07/09/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,18,0,1,17,5,Aman
+07/09/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,16,17,20,13,5,Aman
+07/09/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,10,0,4,6,5,Aman
+07/09/2026,SP,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,9,0,1,8,5,Aman
+07/09/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,9,0,1,8,5,Aman
+07/09/2026,SP,PROD-025,Reguler Series,Dimsum Mozarella,B,6,19,0,1,18,5,Aman
+07/09/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,24,25,28,21,5,Aman
+07/09/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,12,0,2,10,5,Aman
+07/09/2026,SP,PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,8,0,3,5,5,Stok Menipis
+07/09/2026,SP,PROD-035,Favorit Goreng,Gyoza Original,-,4,14,0,2,12,5,Aman
+08/09/2026,Batu Aji,PROD-001,Premium Series,Dimsum Original Premium,-,4,24,0,1,23,5,Aman
+08/09/2026,Batu Aji,PROD-002,Premium Series,Dimsum Original Premium,-,6,22,0,1,21,5,Aman
+08/09/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,10,0,2,8,5,Aman
+08/09/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,10,0,3,7,5,Aman
+08/09/2026,Batu Aji,PROD-006,Premium Series,Dimsum Mentai Original,-,8,5,17,1,21,5,Aman
+08/09/2026,Batu Aji,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,5,13,1,17,5,Aman
+08/09/2026,Batu Aji,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,9,0,1,8,5,Aman
+08/09/2026,Batu Aji,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,10,0,1,9,5,Aman
+08/09/2026,Batu Aji,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,12,0,1,11,5,Aman
+08/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,15,0,2,13,5,Aman
+08/09/2026,Batu Aji,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,6,0,1,5,5,Stok Menipis
+08/09/2026,Batu Aji,PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,12,0,1,11,5,Aman
+08/09/2026,Batu Aji,PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,8,0,1,7,5,Aman
+08/09/2026,Batu Aji,PROD-024,Reguler Series,Dimsum Mix,B,8,8,0,1,7,5,Aman
+08/09/2026,Batu Aji,PROD-025,Reguler Series,Dimsum Mozarella,B,6,16,0,2,14,5,Aman
+08/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,21,0,7,14,5,Aman
+08/09/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,15,0,1,14,5,Aman
+09/09/2026,Batu Aji,PROD-001,Premium Series,Dimsum Original Premium,-,4,23,0,6,17,5,Aman
+09/09/2026,Batu Aji,PROD-002,Premium Series,Dimsum Original Premium,-,6,21,0,4,17,5,Aman
+09/09/2026,Batu Aji,PROD-003,Premium Series,Dimsum Original Premium,-,8,6,0,1,5,5,Stok Menipis
+09/09/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,8,20,11,17,5,Aman
+09/09/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,7,27,12,22,5,Aman
+09/09/2026,Batu Aji,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,8,0,1,7,5,Aman
+09/09/2026,Batu Aji,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,6,0,1,5,5,Stok Menipis
+09/09/2026,Batu Aji,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,9,0,3,6,5,Aman
+09/09/2026,Batu Aji,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,7,0,1,6,5,Aman
+09/09/2026,Batu Aji,PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,15,0,2,13,5,Aman
+09/09/2026,Batu Aji,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,11,0,3,8,5,Aman
+09/09/2026,Batu Aji,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,9,0,2,7,5,Aman
+09/09/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,5,20,13,12,5,Aman
+09/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,13,11,9,15,5,Aman
+09/09/2026,Batu Aji,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,11,0,3,8,5,Aman
+09/09/2026,Batu Aji,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,5,16,3,18,5,Aman
+09/09/2026,Batu Aji,PROD-025,Reguler Series,Dimsum Mozarella,B,6,14,0,3,11,5,Aman
+09/09/2026,Batu Aji,PROD-027,Family Series,Dimsum Mentai Family,-,16,6,0,1,5,5,Stok Menipis
+09/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,14,40,31,23,5,Aman
+09/09/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,14,0,2,12,5,Aman
+10/09/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,17,0,2,15,5,Aman
+10/09/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,22,0,1,21,5,Aman
+10/09/2026,Batu Aji,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,7,0,1,6,5,Aman
+10/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,15,0,2,13,5,Aman
+10/09/2026,Batu Aji,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,18,0,1,17,5,Aman
+10/09/2026,Batu Aji,PROD-025,Reguler Series,Dimsum Mozarella,B,6,11,0,1,10,5,Aman
+10/09/2026,Batu Aji,PROD-027,Family Series,Dimsum Mentai Family,-,16,5,8,1,12,5,Aman
+10/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,23,0,7,16,5,Aman
+10/09/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,12,0,1,11,5,Aman
+12/09/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,7,20,5,22,5,Aman
+12/09/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,22,0,2,20,5,Aman
+12/09/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,5,25,6,24,5,Aman
+12/09/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,11,22,9,24,5,Aman
+12/09/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,8,0,1,7,5,Aman
+12/09/2026,SP,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,16,0,1,15,5,Aman
+12/09/2026,SP,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,22,0,2,20,5,Aman
+12/09/2026,SP,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,16,0,1,15,5,Aman
+12/09/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,17,0,3,14,5,Aman
+12/09/2026,SP,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,13,0,2,11,5,Aman
+12/09/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,13,19,10,22,5,Aman
+12/09/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,6,18,7,17,5,Aman
+12/09/2026,SP,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,8,0,3,5,5,Stok Menipis
+12/09/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,8,0,1,7,5,Aman
+12/09/2026,SP,PROD-024,Reguler Series,Dimsum Mix,B,8,9,0,1,8,5,Aman
+12/09/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,21,6,17,10,5,Aman
+12/09/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,10,0,2,8,5,Aman
+15/09/2026,Batu Aji,PROD-001,Premium Series,Dimsum Original Premium,-,4,17,0,3,14,5,Aman
+15/09/2026,Batu Aji,PROD-002,Premium Series,Dimsum Original Premium,-,6,17,0,1,16,5,Aman
+15/09/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,15,0,2,13,5,Aman
+15/09/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,21,0,2,19,5,Aman
+15/09/2026,Batu Aji,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,17,0,1,16,5,Aman
+15/09/2026,Batu Aji,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,17,0,1,16,5,Aman
+15/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,16,0,4,12,5,Aman
+16/09/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,13,0,4,9,5,Aman
+16/09/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,19,0,1,18,5,Aman
+16/09/2026,Batu Aji,PROD-006,Premium Series,Dimsum Mentai Original,-,8,21,0,1,20,5,Aman
+16/09/2026,Batu Aji,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,6,15,2,19,5,Aman
+16/09/2026,Batu Aji,PROD-024,Reguler Series,Dimsum Mix,B,8,7,0,1,6,5,Aman
+16/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,12,0,4,8,5,Aman
+17/09/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,9,16,6,19,5,Aman
+17/09/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,18,0,1,17,5,Aman
+17/09/2026,Batu Aji,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,16,0,2,14,5,Aman
+17/09/2026,Batu Aji,PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,11,0,3,8,5,Aman
+17/09/2026,Batu Aji,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,5,18,1,22,5,Aman
+17/09/2026,Batu Aji,PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,13,0,1,12,5,Aman
+17/09/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,12,0,1,11,5,Aman
+17/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,8,0,2,6,5,Aman
+17/09/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,11,0,1,10,5,Aman
+17/09/2026,Batu Aji,PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,12,0,1,11,5,Aman
+19/09/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,22,0,4,18,5,Aman
+19/09/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,20,0,1,19,5,Aman
+19/09/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,24,0,9,15,5,Aman
+19/09/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,24,0,18,6,5,Aman
+19/09/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,7,0,1,6,5,Aman
+19/09/2026,SP,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,23,0,3,20,5,Aman
+19/09/2026,SP,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,15,0,1,14,5,Aman
+19/09/2026,SP,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,20,0,1,19,5,Aman
+19/09/2026,SP,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,15,0,1,14,5,Aman
+19/09/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,14,0,1,13,5,Aman
+19/09/2026,SP,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,11,0,2,9,5,Aman
+19/09/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,22,0,5,17,5,Aman
+19/09/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,17,0,3,14,5,Aman
+19/09/2026,SP,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,5,19,2,22,5,Aman
+19/09/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,7,0,1,6,5,Aman
+19/09/2026,SP,PROD-023,Reguler Series,Dimsum Mix,A,5,9,0,1,8,5,Aman
+19/09/2026,SP,PROD-024,Reguler Series,Dimsum Mix,B,8,8,0,1,7,5,Aman
+19/09/2026,SP,PROD-025,Reguler Series,Dimsum Mozarella,B,6,18,0,2,16,5,Aman
+19/09/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,10,26,19,17,5,Aman
+19/09/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,8,22,7,23,5,Aman
+20/09/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,18,0,1,17,5,Aman
+20/09/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,19,0,2,17,5,Aman
+20/09/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,15,0,8,7,5,Aman
+20/09/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,6,42,24,24,5,Aman
+20/09/2026,SP,PROD-006,Premium Series,Dimsum Mentai Original,-,8,13,0,1,12,5,Aman
+20/09/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,6,23,5,24,5,Aman
+20/09/2026,SP,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,20,0,6,14,5,Aman
+20/09/2026,SP,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,14,0,1,13,5,Aman
+20/09/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,13,0,5,8,5,Aman
+20/09/2026,SP,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,9,0,3,6,5,Aman
+20/09/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,17,30,24,23,5,Aman
+20/09/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,14,25,16,23,5,Aman
+20/09/2026,SP,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,22,0,5,17,5,Aman
+20/09/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,6,21,6,21,5,Aman
+20/09/2026,SP,PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,18,0,1,17,5,Aman
+20/09/2026,SP,PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,10,0,1,9,5,Aman
+20/09/2026,SP,PROD-023,Reguler Series,Dimsum Mix,A,5,8,0,2,6,5,Aman
+20/09/2026,SP,PROD-024,Reguler Series,Dimsum Mix,B,8,7,0,1,6,5,Aman
+20/09/2026,SP,PROD-025,Reguler Series,Dimsum Mozarella,B,6,16,0,1,15,5,Aman
+20/09/2026,SP,PROD-027,Family Series,Dimsum Mentai Family,-,16,6,0,1,5,5,Stok Menipis
+20/09/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,17,25,30,12,5,Aman
+20/09/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,23,0,5,18,5,Aman
+21/09/2026,Batu Aji,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,8,0,3,5,5,Stok Menipis
+21/09/2026,Batu Aji,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,19,0,1,18,5,Aman
+21/09/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,11,0,3,8,5,Aman
+21/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,13,0,3,10,5,Aman
+21/09/2026,Batu Aji,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,16,0,1,15,5,Aman
+21/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,6,14,7,13,5,Aman
+23/09/2026,Batu Aji,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,5,21,4,22,5,Aman
+23/09/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,8,0,2,6,5,Aman
+23/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,10,0,2,8,5,Aman
+23/09/2026,Batu Aji,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,8,0,1,7,5,Aman
+23/09/2026,Batu Aji,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,15,0,2,13,5,Aman
+23/09/2026,Batu Aji,PROD-023,Reguler Series,Dimsum Mix,A,5,7,0,1,6,5,Aman
+23/09/2026,Batu Aji,PROD-025,Reguler Series,Dimsum Mozarella,B,6,10,0,1,9,5,Aman
+23/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,13,0,6,7,5,Aman
+23/09/2026,Batu Aji,PROD-002,Premium Series,Dimsum Original Premium,-,6,16,0,1,15,5,Aman
+23/09/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,19,0,1,18,5,Aman
+23/09/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,17,0,1,16,5,Aman
+23/09/2026,Batu Aji,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,22,0,1,21,5,Aman
+23/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,8,0,1,7,5,Aman
+23/09/2026,Batu Aji,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,7,0,1,6,5,Aman
+23/09/2026,Batu Aji,PROD-023,Reguler Series,Dimsum Mix,A,5,6,0,1,5,5,Stok Menipis
+23/09/2026,Batu Aji,PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,12,0,1,11,5,Aman
+23/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,7,12,3,16,5,Aman
+24/09/2026,Batu Aji,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,7,0,1,6,5,Aman
+24/09/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,6,7,3,10,5,Aman
+24/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,7,0,2,5,5,Stok Menipis
+24/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,16,0,6,10,5,Aman
+25/09/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,18,0,3,15,5,Aman
+25/09/2026,Batu Aji,PROD-005,Premium Series,Dimsum Mentai Original,-,6,16,0,2,14,5,Aman
+25/09/2026,Batu Aji,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,21,0,2,19,5,Aman
+25/09/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,10,0,1,9,5,Aman
+25/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,5,11,1,15,5,Aman
+25/09/2026,Batu Aji,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,13,0,1,12,5,Aman
+25/09/2026,Batu Aji,PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,7,0,1,6,5,Aman
+25/09/2026,Batu Aji,PROD-023,Reguler Series,Dimsum Mix,A,5,5,7,1,11,5,Aman
+25/09/2026,Batu Aji,PROD-025,Reguler Series,Dimsum Mozarella,B,6,9,0,2,7,5,Aman
+25/09/2026,Batu Aji,PROD-027,Family Series,Dimsum Mentai Family,-,16,12,0,1,11,5,Aman
+25/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,10,0,3,7,5,Aman
+25/09/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,10,0,1,9,5,Aman
+26/09/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,17,0,5,12,5,Aman
+26/09/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,17,0,3,14,5,Aman
+26/09/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,7,22,7,22,5,Aman
+26/09/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,24,0,8,16,5,Aman
+26/09/2026,SP,PROD-006,Premium Series,Dimsum Mentai Original,-,8,12,0,2,10,5,Aman
+26/09/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,24,0,1,23,5,Aman
+26/09/2026,SP,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,14,0,1,13,5,Aman
+26/09/2026,SP,PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,14,0,2,12,5,Aman
+26/09/2026,SP,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,13,0,1,12,5,Aman
+26/09/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,8,14,4,18,5,Aman
+26/09/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,23,0,10,13,5,Aman
+26/09/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,23,0,7,16,5,Aman
+26/09/2026,SP,PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,17,0,2,15,5,Aman
+26/09/2026,SP,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,21,0,1,20,5,Aman
+26/09/2026,SP,PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,17,0,3,14,5,Aman
+26/09/2026,SP,PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,9,0,2,7,5,Aman
+26/09/2026,SP,PROD-024,Reguler Series,Dimsum Mix,B,8,6,0,1,5,5,Stok Menipis
+26/09/2026,SP,PROD-025,Reguler Series,Dimsum Mozarella,B,6,15,0,1,14,5,Aman
+26/09/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,12,21,14,19,5,Aman
+26/09/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,18,0,6,12,5,Aman
+27/09/2026,SP,PROD-001,Premium Series,Dimsum Original Premium,-,4,12,0,6,6,5,Aman
+27/09/2026,SP,PROD-002,Premium Series,Dimsum Original Premium,-,6,14,0,7,7,5,Aman
+27/09/2026,SP,PROD-003,Premium Series,Dimsum Original Premium,-,8,9,0,1,8,5,Aman
+27/09/2026,SP,PROD-004,Premium Series,Dimsum Mentai Original,-,4,22,0,7,15,5,Aman
+27/09/2026,SP,PROD-005,Premium Series,Dimsum Mentai Original,-,6,16,27,21,22,5,Aman
+27/09/2026,SP,PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,23,0,2,21,5,Aman
+27/09/2026,SP,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,13,0,3,10,5,Aman
+27/09/2026,SP,PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,19,0,1,18,5,Aman
+27/09/2026,SP,PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,12,0,7,5,5,Stok Menipis
+27/09/2026,SP,PROD-015,Reguler Series,Dimsum Original Reguler,A,5,18,0,2,16,5,Aman
+27/09/2026,SP,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,6,0,1,5,5,Stok Menipis
+27/09/2026,SP,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,13,13,10,16,5,Aman
+27/09/2026,SP,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,16,0,2,14,5,Aman
+27/09/2026,SP,PROD-024,Reguler Series,Dimsum Mix,B,8,5,7,1,11,5,Aman
+27/09/2026,SP,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,19,0,10,9,5,Aman
+27/09/2026,SP,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,12,0,5,7,5,Aman
+29/09/2026,Batu Aji,PROD-001,Premium Series,Dimsum Original Premium,-,4,14,0,2,12,5,Aman
+29/09/2026,Batu Aji,PROD-003,Premium Series,Dimsum Original Premium,-,8,5,17,4,18,5,Aman
+29/09/2026,Batu Aji,PROD-004,Premium Series,Dimsum Mentai Original,-,4,15,0,2,13,5,Aman
+29/09/2026,Batu Aji,PROD-006,Premium Series,Dimsum Mentai Original,-,8,20,0,2,18,5,Aman
+29/09/2026,Batu Aji,PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,6,19,2,23,5,Aman
+29/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,15,0,8,7,5,Aman
+29/09/2026,Batu Aji,PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,12,0,2,10,5,Aman
+29/09/2026,Batu Aji,PROD-025,Reguler Series,Dimsum Mozarella,B,6,7,0,2,5,5,Stok Menipis
+29/09/2026,Batu Aji,PROD-028,Family Series,Dimsum Original Family,-,16,10,0,2,8,5,Aman
+29/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,7,20,10,17,5,Aman
+29/09/2026,Batu Aji,PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,9,13,6,16,5,Aman
+30/09/2026,Batu Aji,PROD-016,Reguler Series,Dimsum Original Reguler,B,8,18,0,1,17,5,Aman
+30/09/2026,Batu Aji,PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,9,0,1,8,5,Aman
+30/09/2026,Batu Aji,PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,7,21,4,24,5,Aman
+30/09/2026,Batu Aji,PROD-025,Reguler Series,Dimsum Mozarella,B,6,5,8,1,12,5,Aman
+30/09/2026,Batu Aji,PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,17,0,7,10,5,Aman

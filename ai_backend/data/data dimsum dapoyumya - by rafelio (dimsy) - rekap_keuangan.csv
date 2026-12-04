@@ -1,0 +1,7 @@
+id_metrik,kategori_rekap_keuangan,keterangan_rekap_keuangan,agustus_rekap_keuangan,september_rekap_keuangan,total_rekap_keuangan
+FIN-001,Pendapatan,Omzet (Total Penjualan),Rp23.839.000,Rp30.522.000,Rp54.361.000
+FIN-002,Beban,Biaya Bahan Baku (HPP aktual dari resep),Rp11.846.377,Rp15.262.821,Rp27.109.197
+FIN-003,Laba,Laba Kotor,Rp11.992.623,Rp15.259.179,Rp27.251.803
+FIN-004,Beban,Biaya Tetap (Operasional),Rp6.440.000,Rp6.340.000,Rp12.780.000
+FIN-005,Laba,Keuntungan Bersih,Rp5.552.623,Rp8.919.179,Rp14.471.803
+FIN-006,Rasio,Margin Keuntungan Bersih,"23,29%","29,22%","26,62%"

@@ -1,0 +1,32 @@
+,,,,,,,,,,,
+id_bahan,kategori_bahan,nama_bahan,harga_beli,qty_beli,isi,satuan_beli,satuan,qty_pakai,satuan_pakai,harga_per_satuan_pakai,total_biaya_bahanbaku
+BHN-001,Bahan Utama,Daging Paha Giling (Premium),Rp55.000,1,kg,1000,gram,6000,gram,Rp55,Rp330.000
+BHN-002,Bahan Utama,Daging Paha Giling (Reguler),Rp55.000,1,kg,1000,gram,6000,gram,Rp55,Rp330.000
+BHN-003,Bahan Utama,Daging Dada Ayam (Gyoza),Rp45.000,1,kg,1000,gram,2000,gram,Rp45,Rp90.000
+BHN-004,Bahan Utama,Tepung Tapioka Pak Tani,Rp15.000,1,pack,500,gram,2000,gram,Rp30,Rp60.000
+BHN-005,Bahan Utama,Kulit Dimsum Premium (Isi 33),Rp6.000,1,pack,33,pcs,330,pcs,Rp182,Rp60.000
+BHN-006,Bahan Utama,Kulit Dimsum Reguler (Isi 150),Rp25.000,1,pack,150,pcs,600,pcs,Rp167,Rp100.000
+BHN-007,Bahan Utama,Kulit Gyoza Besar,Rp8.000,1,pack,30,pcs,120,pcs,Rp267,Rp32.000
+BHN-008,Bumbu & Saus,Mayonnaise Kewpie (Premium),Rp70.000,1,kg,1000,gram,3000,gram,Rp70,Rp210.000
+BHN-009,Bumbu & Saus,Mayonnaise Reguler,Rp26.000,1,kg,1000,gram,1000,gram,Rp26,Rp26.000
+BHN-010,Bumbu & Saus,Cabe Kering Giling (Chili Oil),Rp80.000,1,kg,1000,gram,500,gram,Rp80,Rp40.000
+BHN-011,Bumbu & Saus,Minyak Goreng (Gorengan),Rp24.500,1,liter,1000,ml,200,ml,Rp25,Rp4.900
+BHN-012,Bumbu & Saus,Bawang Putih Chopper,Rp40.000,1,kg,1000,gram,500,gram,Rp40,Rp20.000
+BHN-013,Bumbu & Saus,Kecap Asin,Rp15.000,1,botol,150,ml,50,ml,Rp100,Rp5.000
+BHN-014,Bumbu & Saus,Minyak Wijen,Rp35.000,1,botol,115,ml,50,ml,Rp304,Rp15.217
+BHN-015,Bumbu & Saus,Gula Pasir,Rp18.000,1,bungkus,1000,gram,200,gram,Rp18,Rp3.600
+BHN-016,Bumbu & Saus,Garam Halus,Rp5.000,1,bungkus,250,gram,50,gram,Rp20,Rp1.000
+BHN-017,Bumbu & Saus,Lada Putih Bubuk,Rp15.000,1,botol,50,gram,20,gram,Rp300,Rp6.000
+BHN-018,Bumbu & Saus,Penyedap Rasa (Kaldu/MSG),Rp10.000,1,bungkus,100,gram,50,gram,Rp100,Rp5.000
+BHN-019,Topping & Isian,Keju Mozzarella,Rp45.000,1,pack,500,gram,1000,gram,Rp90,Rp90.000
+BHN-020,Topping & Isian,Saus Keju Special,Rp30.000,1,kg,1000,gram,1000,gram,Rp30,Rp30.000
+BHN-021,Kemasan,Box Packaging Size S (Isi 3-5 pcs),Rp38.000,1,pack,100,pcs,50,pcs,Rp380,Rp19.000
+BHN-022,Kemasan,Box Packaging Size M (Isi 6-8 pcs),Rp55.000,1,pack,100,pcs,150,pcs,Rp550,Rp82.500
+BHN-023,Kemasan,Aluminium Tray / Box L (Family 16 pcs),Rp85.000,1,pack,50,pcs,20,pcs,Rp1.700,Rp34.000
+BHN-024,Kemasan,Cup Plastik Chili Oil (Kecil),Rp12.000,1,pack,50,pcs,150,pcs,Rp240,Rp36.000
+BHN-025,Kemasan,Plastik Kemasan (Kantong) 1/2 kg,Rp14.000,1,pack,200,lembar,100,lembar,Rp70,Rp7.000
+BHN-026,Pelengkap,Sumpit Bambu,Rp6.000,1,pack,70,pasang,140,pasang,Rp86,Rp12.000
+BHN-027,Bahan Utama,Telur Ayam,Rp55.000,1,papan,30,butir,15,butir,Rp1.833,Rp27.500
+BHN-028,Bumbu & Saus,Daun Bawang,Rp5.000,1,ikat,250,gram,75,gram,Rp20,Rp1.500
+BHN-029,Bumbu & Saus,Minyak Goreng (Chili Oil),Rp49.000,2,liter,1000,ml,2000,ml,Rp25,Rp49.000
+BHN-030,Bumbu & Saus,Saus Sambal (Campuran Mentai),Rp18.000,1,kg,1000,gram,1000,gram,Rp18,Rp18.000

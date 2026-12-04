@@ -29,7 +29,7 @@ class Database extends Config
         'hostname'     => 'localhost',
         'username'     => 'SFFS',
         'password'     => 'SQL.patinuy28',
-        'database'     => 'db_umkm',
+        'database'     => 'reseller',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',
         'pConnect'     => false,

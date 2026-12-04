@@ -1,89 +1,118 @@
 <!doctype html>
-<html lang="en">
-
+<html lang="id">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dapoyumya | Dimsy AI</title>
 
-    <title>Dapoyumya | Dashboard</title>
-    <meta name="title" content="AdminLTE v4 | Dashboard" />
-    <meta name="author" content="ColorlibHQ" />
-    <meta name="supported-color-schemes" content="light dark" />
+    <!-- Ikon Tab Browser Menggunakan Maskot Dimsy -->
+    <link rel="icon" type="image/png" href="/img/dimsy_mascot.png">
 
-    <link rel="preload" href="<?= base_url('adminlte/dist/css/adminlte.min.css') ?>" as="style" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css"
-        integrity="sha256-tXJfXfp6Ewt1ilPzLDtQnJV4hclT9XuaZUKyUvmyr+Q=" crossorigin="anonymous" media="print"
-        onload="this.media='all'" />
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css"
-        crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-        crossorigin="anonymous" />
-    <link rel="stylesheet" href="<?= base_url('adminlte/dist/css/adminlte.min.css') ?>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
 
-    <link rel="stylesheet" href="<?= base_url('adminlte/dist/css/custom.css') ?>">
-</head>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
 
-<body class="layout-fixed sidebar-expand-lg sidebar-open bg-body-tertiary">
-    <div class="app-wrapper">
+        .saas-window {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            background: #ffffff;
+        }
 
-        <?= $this->include('layout/header') ?>
-        <?= $this->include('layout/sidebar') ?>
-        <main class="app-main">
-            <?= $this->renderSection('content') ?>
-        </main>
+        .saas-sidebar {
+            width: 250px;
+            background: #f8fafc;
+            border-right: 1px solid #f1f5f9;
+            padding: 18px 12px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-x: hidden;
+            white-space: nowrap;
+        }
 
-        <?= $this->include('layout/footer') ?>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"
-        crossorigin="anonymous"></script>
-    <script src="<?= base_url('adminlte/dist/js/adminlte.js') ?>"></script>
+        body.sidebar-collapsed .saas-sidebar {
+            width: 68px;
+        }
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
-        const Default = {
-            scrollbarTheme: 'os-theme-light',
-            scrollbarAutoHide: 'leave',
-            scrollbarClickScroll: true,
-        };
-        document.addEventListener('DOMContentLoaded', function() {
-            const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
-            if (sidebarWrapper && OverlayScrollbarsGlobal?.OverlayScrollbars !== undefined) {
-                OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
-                    scrollbars: {
-                        theme: Default.scrollbarTheme,
-                        autoHide: Default.scrollbarAutoHide,
-                        clickScroll: Default.scrollbarClickScroll,
-                    },
-                });
+        body.sidebar-collapsed .hide-on-collapse {
+            opacity: 0;
+            width: 0;
+            display: none !important;
+        }
+
+        .saas-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            background:
+                radial-gradient(circle at 50% 46%,
+                    rgba(255, 204, 51, 0.20) 0%,
+                    rgba(246, 115, 28, 0.10) 26%,
+                    rgba(185, 28, 28, 0.03) 48%,
+                    #ffffff 70%);
+        }
+
+        .saas-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 12px 32px 28px 32px;
+        }
+
+        @media (max-width: 767.98px) {
+            .saas-sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                z-index: 1050;
             }
-        });
+            body.sidebar-collapsed .saas-sidebar {
+                transform: translateX(-100%);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="saas-window">
+        <?= $this->include('layout/sidebar') ?>
+
+        <div class="saas-main">
+            <?= $this->include('layout/header') ?>
+
+            <div class="saas-content">
+                <?= $this->renderSection('content') ?>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleSidebar() {
+            document.body.classList.toggle('sidebar-collapsed');
+        }
     </script>
-    
     <?= $this->renderSection('page_scripts') ?>
-
-    <?php 
-    // Cek apakah ada "tanda" flashdata 'login_success'
-    if (session()->getFlashdata('login_success')): 
-    ?>
-        <script>
-            // Tampilkan pop-up SweetAlert
-            Swal.fire({
-                title: 'Login Berhasil!',
-                // Ambil nama dari session utama
-                text: 'Hello, <?= esc(session()->get('name')) ?>', 
-                icon: 'success',
-                confirmButtonText: 'OK'
-            });
-        </script>
-    <?php endif; ?>
-    </body>
-
+</body>
 </html>

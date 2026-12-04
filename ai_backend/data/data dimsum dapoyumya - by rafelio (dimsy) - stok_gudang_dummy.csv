@@ -1,0 +1,31 @@
+id_bahan,nama_bahan_baku,kategori,stok_aktual,satuan,stok_minimum,status_stok,update_terakhir
+BHN-001,Daging Paha Giling (Premium),Bahan Utama,"24240,000",gram,10000,Aman,30/9/2026
+BHN-002,Daging Paha Giling (Reguler),Bahan Utama,8000,gram,10000,Batas Kritis,30/9/2026
+BHN-003,Daging Dada Ayam (Gyoza),Bahan Utama,14158,gram,10000,Aman,30/9/2026
+BHN-004,Tepung Tapioka Pak Tani,Bahan Utama,12233,gram,5000,Aman,30/9/2026
+BHN-005,Kulit Dimsum Premium (Isi 33),Bahan Utama,860,pcs,500,Aman,30/9/2026
+BHN-006,Kulit Dimsum Reguler (Isi 150),Bahan Utama,836,pcs,500,Aman,30/9/2026
+BHN-007,Kulit Gyoza Besar,Bahan Utama,1247,pcs,500,Aman,30/9/2026
+BHN-008,Mayonnaise Kewpie (Premium),Bumbu & Saus,2529,gram,2000,Aman,30/9/2026
+BHN-009,Mayonnaise Reguler,Bumbu & Saus,7488,gram,2000,Aman,30/9/2026
+BHN-010,Cabe Kering Giling (Chili Oil),Bumbu & Saus,1561,gram,1000,Aman,30/9/2026
+BHN-011,Minyak Goreng (Gorengan),Bumbu & Saus,13400,ml,5000,Aman,30/9/2026
+BHN-012,Bawang Putih Chopper,Bumbu & Saus,1409,gram,1000,Aman,30/9/2026
+BHN-013,Kecap Asin,Bumbu & Saus,2145,ml,1000,Aman,30/9/2026
+BHN-014,Minyak Wijen,Bumbu & Saus,2538,ml,1000,Aman,30/9/2026
+BHN-015,Gula Pasir,Bumbu & Saus,2357,gram,1000,Aman,30/9/2026
+BHN-016,Garam Halus,Bumbu & Saus,1276,gram,1000,Aman,30/9/2026
+BHN-017,Lada Putih Bubuk,Bumbu & Saus,1857,gram,1000,Aman,30/9/2026
+BHN-018,Penyedap Rasa (Kaldu/MSG),Bumbu & Saus,2788,gram,1000,Aman,30/9/2026
+BHN-019,Keju Mozzarella,Topping & Isian,6298,gram,2000,Aman,30/9/2026
+BHN-020,Saus Keju Special,Topping & Isian,1600,gram,2000,Batas Kritis,30/9/2026
+BHN-021,Box Packaging Size S (Isi 3-5 pcs),Kemasan,612,pcs,500,Aman,30/9/2026
+BHN-022,Box Packaging Size M (Isi 6-8 pcs),Kemasan,400,pcs,500,Batas Kritis,30/9/2026
+BHN-023,Aluminium Tray / Box L (Family 16 pcs),Kemasan,1351,pcs,500,Aman,30/9/2026
+BHN-024,Cup Plastik Chili Oil (Kecil),Kemasan,1489,pcs,500,Aman,30/9/2026
+BHN-025,Plastik Kemasan (Kantong) 1/2 kg,Kemasan,1549,lembar,500,Aman,30/9/2026
+BHN-026,Sumpit Bambu,Pelengkap,1560,pasang,500,Aman,30/9/2026
+BHN-027,Telur Ayam,Bahan Utama,70,butir,30,Aman,30/9/2026
+BHN-028,Daun Bawang,Bumbu & Saus,800,gram,1000,Batas Kritis,30/9/2026
+BHN-029,Minyak Goreng (Chili Oil),Bumbu & Saus,4000,ml,2000,Aman,26/9/2026
+BHN-030,Saus Sambal (Campuran Mentai),Bumbu & Saus,1500,gram,1000,Aman,30/9/2026

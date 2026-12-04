@@ -13,11 +13,8 @@ use CodeIgniter\Filters\PageCache;
 use CodeIgniter\Filters\PerformanceMetrics;
 use CodeIgniter\Filters\SecureHeaders;
 
-// --- TAMBAHAN DI SINI ---
-// Impor filter kustom Anda
 use App\Filters\AuthFilter;
 use App\Filters\OwnerFilter;
-// --- AKHIR TAMBAHAN ---
 
 class Filters extends BaseFilters
 {

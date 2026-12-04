@@ -1,0 +1,37 @@
+id_produk,kategori_produk,nama_produk,paket_produk,isi_produk,satuan_isi_produk,harga_produk,harga_produk_per_pcs
+PROD-001,Premium Series,Dimsum Original Premium,-,4,pcs,Rp18.000,Rp4.500
+PROD-002,Premium Series,Dimsum Original Premium,-,6,pcs,Rp27.000,Rp4.500
+PROD-003,Premium Series,Dimsum Original Premium,-,8,pcs,Rp36.000,Rp4.500
+PROD-004,Premium Series,Dimsum Mentai Original,-,4,pcs,Rp24.000,Rp6.000
+PROD-005,Premium Series,Dimsum Mentai Original,-,6,pcs,Rp32.000,Rp5.334
+PROD-006,Premium Series,Dimsum Mentai Original,-,8,pcs,Rp43.000,Rp5.375
+PROD-007,Premium Series,Dimsum Mentai Cheese,-,4,pcs,Rp27.000,Rp6.750
+PROD-008,Premium Series,Dimsum Mentai Cheese,-,6,pcs,Rp38.000,Rp6.334
+PROD-009,Premium Series,Dimsum Mentai Spicy,-,4,pcs,Rp28.000,Rp7.000
+PROD-010,Premium Series,Dimsum Mentai Spicy,-,6,pcs,Rp38.000,Rp6.334
+PROD-011,Premium Series,Dimsum Mentai Spicy,-,8,pcs,Rp51.000,Rp6.375
+PROD-012,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,4,pcs,Rp28.000,Rp7.000
+PROD-013,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,6,pcs,Rp38.000,Rp6.334
+PROD-014,Premium Series,Dimsum Mix Mentai Spicy Cheese,-,8,pcs,Rp51.000,Rp6.375
+PROD-015,Reguler Series,Dimsum Original Reguler,A,5,pcs,Rp20.000,Rp4.000
+PROD-016,Reguler Series,Dimsum Original Reguler,B,8,pcs,Rp27.000,Rp3.375
+PROD-017,Reguler Series,Dimsum Mentai Reguler,A,5,pcs,Rp25.000,Rp5.000
+PROD-018,Reguler Series,Dimsum Mentai Reguler,B,8,pcs,Rp36.000,Rp4.500
+PROD-019,Reguler Series,Dimsum Mentai Cheese,A,4,pcs,Rp24.000,Rp6.000
+PROD-020,Reguler Series,Dimsum Mentai Cheese,B,6,pcs,Rp33.000,Rp5.500
+PROD-021,Reguler Series,Dimsum Mentai Spicy Cheese,A,4,pcs,Rp28.000,Rp7.000
+PROD-022,Reguler Series,Dimsum Mentai Spicy Cheese,B,6,pcs,Rp37.000,Rp6.167
+PROD-023,Reguler Series,Dimsum Mix,A,5,pcs,Rp27.000,Rp5.400
+PROD-024,Reguler Series,Dimsum Mix,B,8,pcs,Rp38.000,Rp4.750
+PROD-025,Reguler Series,Dimsum Mozarella,B,6,pcs,Rp33.000,Rp5.500
+PROD-026,Family Series,Dimsum RELA Bagi 2 Special,-,16,pcs,Rp92.000,Rp5.750
+PROD-027,Family Series,Dimsum Mentai Family,-,16,pcs,Rp78.000,Rp4.875
+PROD-028,Family Series,Dimsum Original Family,-,16,pcs,Rp59.000,Rp3.688
+PROD-029,Family Series,Dimsum Mix Family,-,16,pcs,Rp84.000,Rp5.250
+PROD-030,Family Series,Dimsum Cheese Family,-,16,pcs,Rp94.000,Rp5.875
+PROD-031,Family Series,Dimsum Spicy Cheese Family,-,16,pcs,Rp110.000,Rp6.875
+PROD-032,Favorit Goreng,Dimsum Goreng Keju,-,3,pcs,Rp20.000,Rp6.667
+PROD-033,Favorit Goreng,Dimsum Goreng Mentai,-,3,pcs,Rp23.000,Rp7.667
+PROD-034,Favorit Goreng,Ayam Keju Lumer,-,3,pcs,Rp17.000,Rp5.667
+PROD-035,Favorit Goreng,Gyoza Original,-,4,pcs,Rp20.000,Rp5.000
+PROD-036,Favorit Goreng,Gyoza Mentai,-,4,pcs,Rp26.000,Rp6.500
