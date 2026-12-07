@@ -42,7 +42,7 @@ def dfs_telusuri_katalog(
         elif isinstance(node, list):
             kat_node, nama_node = path[0], path[1]
             for v in node:
-                if kata_kunci and kata_kunci.lower() not in f"{kat_node} {nama_node}".lower():
+                if kata_kunci and kata_kunci.lower() not in f"{kat_node} {nama_node} {v['id_produk']}".lower():
                     continue
                 if max_harga is not None and v["harga"] > max_harga:
                     continue

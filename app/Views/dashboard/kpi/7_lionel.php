@@ -9,8 +9,15 @@ return [
     'desc' => 'Perbandingan persentase pendapatan cabang Stand SP dan Batu Aji.',
     'layout' => 'tabs',
     'tableau' => [
-        ['label' => 'Versi 1', 'path' => 'shared/QQXJR6PK6', 'img' => 'QQ/QQXJR6PK6', 'open' => 'https://public.tableau.com/shared/QQXJR6PK6', 'filter' => 'publish=yes', 'lang' => 'en-GB', 'ratio' => 0.75, 'min' => 600, 'max' => 720],
-        ['label' => 'Versi 2', 'name' => 'KPIOnelsz/Dashboard3', 'filter' => 'publish=yes', 'lang' => 'en-GB', 'ratio' => 0.75, 'min' => 600, 'max' => 720],
+        [
+            'label'  => 'Distribusi Penjualan per Lokasi',
+            'name'   => 'KPIOnelsz/Dashboard3',
+            'filter' => 'publish=yes',
+            'lang'   => 'en-GB',
+            'ratio'  => 0.75,
+            'min'    => 520,
+            'max'    => 720,
+        ],
     ],
     // Grafik mini di bagian atas laporan
     'mini' => [

@@ -1,1051 +1,440 @@
+<?php
+/**
+ * @var array $tablesMysql
+ * @var int   $totalTabelDb
+ */
+$tablesMysql  = $tablesMysql  ?? [];
+$totalTabelDb = $totalTabelDb ?? count($tablesMysql);
+?>
 <?= $this->extend('layout/template') ?>
 
 <?= $this->section('content') ?>
 
 <style>
-    html, body {
-        height: 100vh !important;
-        max-height: 100vh !important;
-        overflow: hidden !important;
-    }
-    .saas-window, .saas-main {
-        height: 100vh !important;
-        max-height: 100vh !important;
-        overflow: hidden !important;
-    }
-    .saas-content {
-        flex: 1 !important;
-        min-height: 0 !important;
-        overflow: hidden !important;
-        display: flex !important;
-        flex-direction: column !important;
-        padding: 4px 32px 14px 32px !important;
-    }
-
-    .dn-chat-wrapper {
-        flex: 1;
-        min-height: 0;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        max-width: 780px;
+    .dn-hub-container {
         width: 100%;
+        max-width: 1060px;
         margin: 0 auto;
-        overflow: hidden;
-        position: relative;
-    }
-
-    .dn-chat-wrapper.is-welcome {
-        justify-content: center;
-        padding-bottom: 24px;
-    }
-
-    .dn-welcome-hero {
+        padding: 10px 0 22px 0;
         display: flex;
         flex-direction: column;
         align-items: center;
+    }
+
+    /* Hero Heading + Maskot */
+    .dn-hub-hero {
         text-align: center;
-        margin-bottom: 20px;
-        flex-shrink: 0;
+        margin-bottom: 24px;
+        max-width: 680px;
     }
-    .dn-chat-wrapper.is-chatting .dn-welcome-hero,
-    .dn-chat-wrapper.is-chatting .dn-compact-row {
-        display: none !important;
-    }
-
-    .dn-mascot {
-        width: 104px;
+    .dn-hub-mascot {
+        width: 62px;
         height: auto;
-        margin-bottom: 10px;
+        margin: 0 auto 8px auto;
+        display: block;
         filter: drop-shadow(0 8px 16px rgba(246, 115, 28, 0.22));
-        animation: floatMascot 3s ease-in-out infinite;
+        animation: floatMascotHub 3s ease-in-out infinite;
     }
-    @keyframes floatMascot {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-6px); }
+    @keyframes floatMascotHub {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
     }
-
-    .dn-title {
-        font-size: 1.5rem;
+    .dn-hub-title {
+        font-size: 2rem;
         font-weight: 600;
-        color: #1e293b;
+        color: #1c1917;
+        letter-spacing: -0.02em;
+        margin: 0 0 8px 0;
     }
-    .dn-highlight {
-        background: linear-gradient(90deg, #b91c1c 0%, #f6731c 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-weight: 700;
-    }
-
-    /* Area Percakapan Chat */
-    .dn-chat-stream {
-        display: none;
-        flex: 1;
-        min-height: 0;
-        overflow-y: auto;
-        overflow-x: hidden;
-        padding: 16px 12px 24px 12px;
-        flex-direction: column;
-        gap: 20px;
-    }
-    .dn-chat-wrapper.is-chatting .dn-chat-stream {
-        display: flex;
-    }
-
-    .dn-chat-stream::-webkit-scrollbar {
-        width: 6px;
-    }
-    .dn-chat-stream::-webkit-scrollbar-track {
-        background: transparent;
-    }
-    .dn-chat-stream::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
-        border-radius: 10px;
-    }
-
-    @keyframes bubbleFadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Bubble Chat User (Kanan) */
-    .msg-user-row {
-        display: flex;
-        justify-content: flex-end;
-        width: 100%;
-        flex-shrink: 0;
-        animation: bubbleFadeIn 0.22s ease-out forwards;
-    }
-    .msg-user-bubble {
-        background: #ffedd5;
-        border: 1px solid #fed7aa;
-        color: #1e293b;
-        padding: 12px 20px;
-        border-radius: 22px 22px 4px 22px;
-        max-width: 72%;
-        font-size: 0.91rem;
-        line-height: 1.58;
-        box-shadow: 0 4px 14px rgba(246, 115, 28, 0.07);
-        white-space: pre-line;
-    }
-
-    /* Baris Pesan AI + Bubble Pilihan Lanjutan */
-    .msg-ai-group {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        width: 100%;
-        flex-shrink: 0;
-        animation: bubbleFadeIn 0.25s ease-out forwards;
-    }
-    .msg-ai-row {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        width: 100%;
-    }
-    .msg-ai-avatar {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background: #ffffff;
-        border: 1px solid #fed7aa;
-        padding: 4px;
-        object-fit: contain;
-        flex-shrink: 0;
-        box-shadow: 0 4px 10px rgba(246, 115, 28, 0.10);
-    }
-
-    @keyframes mascotJump {
-        0%, 100% { transform: translateY(0) scale(1); }
-        40% { transform: translateY(-10px) scale(1.06); }
-        60% { transform: translateY(-5px) scale(1.03); }
-    }
-    .msg-ai-avatar.is-jumping {
-        animation: mascotJump 0.65s ease-in-out infinite;
-        border-color: #f6731c;
-        background: #fff7ed;
-    }
-
-    .msg-ai-bubble {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        color: #1e293b;
-        padding: 14px 20px;
-        border-radius: 4px 22px 22px 22px;
-        max-width: 82%;
-        font-size: 0.91rem;
-        line-height: 1.68;
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-        white-space: pre-line;
-    }
-
-    /* Footer Label Agent di Dalam Bubble Chat (Abu-abu Muda) */
-    .msg-ai-agent-footer {
-        white-space: normal;
-        margin-top: 12px;
-        padding-top: 7px;
-        border-top: 1px solid #f1f5f9;
-        font-size: 0.74rem;
-        font-weight: 500;
-        color: #94a3b8;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        letter-spacing: 0.01em;
-    }
-
-    /* Tabel Rapi di Dalam Bubble AI + Toolbar Layar Penuh */
-    .dn-table-box {
-        white-space: normal;
-        width: 100%;
-        margin: 10px 0;
-        border: 1px solid #fed7aa;
-        border-radius: 14px;
-        background: #fffaf5;
-        overflow: hidden;
-    }
-    .dn-table-toolbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 6px 12px;
-        background: #fff7ed;
-        border-bottom: 1px solid #fed7aa;
-    }
-    .dn-table-hint {
-        font-size: 0.72rem;
-        color: #9a3412;
-        font-weight: 500;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        opacity: 0.85;
-    }
-    .dn-table-fs-btn {
-        border: 1px solid #fed7aa;
-        background: #ffffff;
-        color: #9a3412;
-        font-size: 0.72rem;
-        font-weight: 600;
-        padding: 4px 10px;
-        border-radius: 50px;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        cursor: pointer;
-        transition: all 0.18s ease;
-    }
-    .dn-table-fs-btn:hover {
-        background: #ffedd5;
-        border-color: #f6731c;
-        color: #7c2d12;
-    }
-    .dn-table-wrap {
-        white-space: normal;
-        width: 100%;
-        overflow-x: auto;
+    .dn-hub-subtitle {
+        font-size: 0.9rem;
+        color: #78716c;
         margin: 0;
-        background: transparent;
-    }
-    .dn-table-wrap::-webkit-scrollbar {
-        height: 6px;
-    }
-    .dn-table-wrap::-webkit-scrollbar-thumb {
-        background: #fdba74;
-        border-radius: 10px;
-    }
-    .msg-ai-bubble table,
-    .dn-table-modal-body table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.83rem;
-        line-height: 1.48;
-    }
-    .msg-ai-bubble th,
-    .dn-table-modal-body th {
-        background: #ffedd5;
-        color: #9a3412;
-        font-weight: 600;
-        text-align: left;
-        padding: 9px 12px;
-        border-bottom: 1px solid #fed7aa;
-        white-space: nowrap;
-    }
-    .msg-ai-bubble td,
-    .dn-table-modal-body td {
-        padding: 8px 12px;
-        border-bottom: 1px solid #f1f5f9;
-        color: #1e293b;
-        vertical-align: top;
-    }
-    .msg-ai-bubble tbody tr:last-child td,
-    .dn-table-modal-body tbody tr:last-child td {
-        border-bottom: none;
-    }
-    .msg-ai-bubble tbody tr:hover,
-    .dn-table-modal-body tbody tr:hover {
-        background: #fff7ed;
-    }
-
-    /* Modal Full Screen Tabel */
-    .dn-table-modal-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 10500;
-        background: rgba(15, 23, 42, 0.45);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-    }
-    .dn-table-modal-backdrop.is-open {
-        display: flex;
-    }
-    .dn-table-modal-card {
-        width: min(1240px, 96vw);
-        max-height: 88vh;
-        background: #ffffff;
-        border: 1px solid #fed7aa;
-        border-radius: 22px;
-        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        animation: modalPopIn 0.18s ease-out forwards;
-    }
-    .dn-table-modal-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 14px 20px;
-        background: #fffaf5;
-        border-bottom: 1px solid #fed7aa;
-    }
-    .dn-table-modal-title {
-        font-size: 0.94rem;
-        font-weight: 700;
-        color: #1e293b;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    .dn-table-modal-close {
-        border: 1px solid #fed7aa;
-        background: #ffffff;
-        color: #9a3412;
-        font-size: 0.78rem;
-        font-weight: 600;
-        padding: 6px 14px;
-        border-radius: 50px;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        cursor: pointer;
-        transition: all 0.18s ease;
-    }
-    .dn-table-modal-close:hover {
-        background: #fee2e2;
-        border-color: #fecaca;
-        color: #b91c1c;
-    }
-    .dn-table-modal-body {
-        padding: 16px 20px 20px 20px;
-        overflow: auto;
-        flex: 1;
-    }
-    .dn-table-modal-body table {
-        font-size: 0.88rem;
-        border: 1px solid #fed7aa;
-        border-radius: 12px;
-        overflow: hidden;
-    }
-    .dn-table-modal-body th,
-    .dn-table-modal-body td {
-        padding: 11px 14px;
-    }
-
-    /* Bubble Pilihan Lanjutan */
-    .followup-container {
-        padding-left: 50px;
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-        max-width: 84%;
-        animation: bubbleFadeIn 0.3s ease-out forwards;
-    }
-    .followup-label {
-        font-size: 0.76rem;
-        font-weight: 600;
-        color: #9a3412;
-        margin-bottom: 1px;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-    }
-    .followup-bubbles-wrap {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    .followup-bubble-btn {
-        background: #ffffff;
-        border: 1px solid #fed7aa;
-        color: #c2410c;
-        padding: 8px 15px;
-        border-radius: 18px 18px 18px 4px;
-        font-size: 0.81rem;
-        font-weight: 500;
-        cursor: pointer;
-        transition: all 0.18s ease;
-        box-shadow: 0 3px 10px rgba(246, 115, 28, 0.06);
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        text-align: left;
-    }
-    .followup-bubble-btn:hover {
-        background: #fff7ed;
-        border-color: #f6731c;
-        color: #9a3412;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 14px rgba(246, 115, 28, 0.14);
+        line-height: 1.55;
     }
 
     /* =====================================================================
-       PANEL PANDUAN TANYA 7 AGENT (STYLE IDENTIK DENGAN KARTU 7 AGENT DI HOME)
+       KELOMPOK AGENT (2 GRUP FUNGSI: 4 KOMERSIAL + 3 OPERASIONAL)
        ===================================================================== */
-    .dn-expo-popover {
-        position: fixed;
-        top: 60px;
-        right: 32px;
-        width: min(1040px, calc(100vw - 48px));
-        max-height: calc(100vh - 84px);
-        overflow-y: auto;
-        background: linear-gradient(145deg,
-            rgba(255, 253, 245, 0.93) 0%,
-            rgba(255, 248, 240, 0.93) 55%,
-            rgba(255, 245, 245, 0.93) 100%);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(254, 215, 170, 0.75);
-        border-radius: 26px;
-        padding: 20px 24px 22px 24px;
-        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12), 0 6px 24px rgba(185, 28, 28, 0.06);
-        z-index: 9600;
-        display: none;
-        flex-direction: column;
-        gap: 16px;
-        animation: expoPanelIn 0.18s ease-out forwards;
+    .dn-agent-group {
+        width: 100%;
+        margin-bottom: 22px;
     }
-    .dn-expo-popover.is-open {
-        display: flex;
-    }
-    @keyframes expoPanelIn {
-        from { opacity: 0; transform: translateY(-8px) scale(0.985); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .dn-expo-popover::-webkit-scrollbar {
-        width: 5px;
-    }
-    .dn-expo-popover::-webkit-scrollbar-thumb {
-        background: rgba(185, 28, 28, 0.22);
-        border-radius: 10px;
+    .dn-agent-group.is-last {
+        margin-bottom: 30px;
     }
 
-    .dn-expo-header {
+    .dn-group-head {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding-bottom: 10px;
-        border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+        gap: 10px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
     }
-    .dn-expo-header-title {
-        font-size: 0.96rem;
-        font-weight: 700;
-        color: #1e293b;
-        display: flex;
-        align-items: center;
-        gap: 8px;
+    .dn-group-pill {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.69rem;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 50px;
+        background: #fff3eb;
+        color: #c2410c;
+        border: 1px solid #fed7aa;
+        letter-spacing: 0.02em;
     }
-    .dn-expo-header-sub {
+    .dn-agent-group.is-ops .dn-group-pill {
+        background: #e6f7f1;
+        color: #047857;
+        border-color: #86dfc1;
+    }
+    .dn-group-title {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: #1c1917;
+    }
+    .dn-group-sub {
         font-size: 0.75rem;
-        color: #64748b;
-        margin-top: 2px;
+        color: #8c8279;
     }
-    .dn-expo-close {
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        border: 1px solid rgba(226, 232, 240, 0.9);
-        background: rgba(255, 255, 255, 0.75);
-        color: #475569;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        flex-shrink: 0;
-        transition: all 0.18s ease;
-    }
-    .dn-expo-close:hover {
-        background: #fee2e2;
-        border-color: #fecaca;
-        color: #b91c1c;
+    .dn-group-line {
+        flex: 1;
+        height: 1px;
+        background: #efe6dc;
+        min-width: 24px;
     }
 
-    /* 3 Tips Singkat Cara Pakai (Frosted Bersih) */
-    .dn-expo-tips-strip {
+    .dn-agents-row {
+        width: 100%;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        background: rgba(255, 255, 255, 0.62);
-        border: 1px solid rgba(255, 255, 255, 0.92);
-        border-radius: 16px;
-        padding: 11px 16px;
-        font-size: 0.74rem;
-        color: #475569;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
+        gap: 16px;
     }
-    .dn-expo-tip-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 8px;
-        line-height: 1.42;
-    }
-    .dn-expo-tip-num {
-        background: #740000;
-        color: #ffffff;
-        font-weight: 700;
-        font-size: 0.68rem;
-        width: 19px;
-        height: 19px;
-        border-radius: 50%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        margin-top: 1px;
-    }
-
-    /* Kelompok 1 & Kelompok 2 */
-    .dn-expo-group {
-        display: flex;
-        flex-direction: column;
-        gap: 11px;
-    }
-    .dn-expo-group-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 0.74rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #1e293b;
-    }
-    .dn-group-dot-ops {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #b91c1c, #f6731c);
-    }
-    .dn-group-dot-biz {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #eab308, #18181b);
-    }
-
-    .dn-expo-grid-4 {
-        display: grid;
+    .dn-agents-row.cols-4 {
         grid-template-columns: repeat(4, 1fr);
-        gap: 13px;
     }
-    .dn-expo-grid-3 {
-        display: grid;
+    .dn-agents-row.cols-3 {
         grid-template-columns: repeat(3, 1fr);
-        gap: 13px;
     }
 
-    /* Kartu Agent Bening Persis Seperti di Home (Tanpa Garis Warna di Atas) */
-    .dn-agent-note-card {
-        background: rgba(255, 255, 255, 0.62);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border: 1px solid rgba(255, 255, 255, 0.92);
-        border-radius: 20px;
-        padding: 16px 16px 14px 16px;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    .dn-agent-card {
+        background: #ffffff;
+        border: 1px solid #ede7e0;
+        border-radius: 18px;
+        padding: 18px 18px 16px 18px;
+        text-decoration: none;
+        color: inherit;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        justify-content: space-between;
+        min-height: 158px;
+        box-shadow: 0 4px 16px rgba(28, 25, 23, 0.03);
         transition:
-            transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-            background-color 0.28s ease,
-            border-color 0.28s ease,
-            box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-        will-change: transform, box-shadow;
+            transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.22s ease,
+            box-shadow 0.22s ease;
     }
-    .dn-agent-note-card:hover {
-        background: rgba(255, 255, 255, 0.96);
-        border-color: #fecaca;
+    .dn-agent-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 16px 34px rgba(185, 28, 28, 0.09);
+        border-color: #f6731c;
+        box-shadow: 0 14px 30px rgba(185, 28, 28, 0.09);
     }
-    .dn-agent-note-top {
+    .dn-agent-group.is-ops .dn-agent-card:hover {
+        border-color: #10b981;
+        box-shadow: 0 14px 30px rgba(4, 120, 87, 0.09);
+    }
+
+    .dn-agent-card-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 6px;
+        gap: 8px;
+        margin-bottom: 14px;
     }
-    .dn-agent-pill {
+    .dn-agent-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #fff3eb;
+        color: #c2410c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+    .dn-agent-card:hover .dn-agent-icon {
+        background: linear-gradient(135deg, #b91c1c 0%, #f6731c 100%);
+        color: #ffffff;
+    }
+    .dn-agent-group.is-ops .dn-agent-icon {
+        background: #e6f7f1;
+        color: #047857;
+    }
+    .dn-agent-group.is-ops .dn-agent-card:hover .dn-agent-icon {
+        background: linear-gradient(135deg, #047857 0%, #10b981 100%);
+        color: #ffffff;
+    }
+
+    .dn-agent-algo {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.67rem;
+        font-weight: 500;
+        color: #8c8279;
+        text-align: right;
+        line-height: 1.25;
+    }
+
+    .dn-agent-name {
+        font-size: 0.93rem;
+        font-weight: 600;
+        color: #1c1917;
+        margin-bottom: 5px;
+        line-height: 1.3;
+    }
+    .dn-agent-desc {
+        font-size: 0.76rem;
+        color: #78716c;
+        line-height: 1.48;
+        margin-bottom: 12px;
+    }
+
+    .dn-agent-enter {
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 4px 11px;
-        border-radius: 50px;
-        font-size: 0.71rem;
-        font-weight: 700;
-        width: fit-content;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: #c2410c;
+        opacity: 0.8;
+        transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .dn-agent-title {
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: #1e293b;
-        line-height: 1.3;
-        margin-top: 2px;
+    .dn-agent-group.is-ops .dn-agent-enter {
+        color: #047857;
     }
-    .dn-agent-q-list {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        margin-top: 2px;
-    }
-    /* Tombol Pertanyaan Ringan Seperti List di Home (Muncul Highlight Saat Hover) */
-    .dn-agent-q-btn {
-        width: 100%;
-        text-align: left;
-        background: transparent;
-        border: 1px solid transparent;
-        border-radius: 10px;
-        padding: 5px 8px;
-        margin-left: -8px;
-        width: calc(100% + 16px);
-        font-size: 0.75rem;
-        line-height: 1.4;
-        color: #475569;
-        cursor: pointer;
-        transition:
-            background-color 0.2s ease,
-            color 0.2s ease,
-            transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-        display: flex;
-        align-items: flex-start;
-        gap: 7px;
-    }
-    .dn-agent-q-btn i {
-        margin-top: 2px;
-        font-size: 0.72rem;
-        flex-shrink: 0;
-    }
-    .dn-agent-q-btn:hover {
+    .dn-agent-card:hover .dn-agent-enter {
+        opacity: 1;
         transform: translateX(3px);
     }
 
-    /* Warna Pill & Ikon Persis Seperti Kartu 7 Agent di Home */
-    .theme-merah .dn-agent-pill { background: #fee2e2; color: #b91c1c; }
-    .theme-merah .dn-agent-q-btn i { color: #dc2626; }
-    .theme-merah .dn-agent-q-btn:hover { background: #fff5f5; color: #991b1b; }
+    /* =====================================================================
+       KOTAK UPLOAD DATA
+       ===================================================================== */
+    .dn-upload-card {
+        width: 100%;
+        max-width: 780px;
+        background: #ffffff;
+        border: 1.5px solid #ede7e0;
+        border-radius: 20px;
+        padding: 18px 20px 16px 20px;
+        box-shadow: 0 8px 26px rgba(28, 25, 23, 0.04);
+        transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dn-upload-card.is-dragover {
+        border-color: #f6731c;
+        border-style: dashed;
+        background: #fffaf5;
+        box-shadow: 0 12px 30px rgba(246, 115, 28, 0.12);
+    }
 
-    .theme-oren .dn-agent-pill { background: #ffedd5; color: #c2410c; }
-    .theme-oren .dn-agent-q-btn i { color: #f59e0b; }
-    .theme-oren .dn-agent-q-btn:hover { background: #fff7ed; color: #9a3412; }
+    .dn-upload-dropzone {
+        border: 1.5px dashed #e5ddd4;
+        border-radius: 14px;
+        padding: 16px 18px;
+        background: #fcfaf8;
+        cursor: pointer;
+        transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .dn-upload-dropzone:hover {
+        border-color: #fdba74;
+        background: #fff7ed;
+    }
 
-    .theme-kuning .dn-agent-pill { background: #fef9c3; color: #854d0e; }
-    .theme-kuning .dn-agent-q-btn i { color: #eab308; }
-    .theme-kuning .dn-agent-q-btn:hover { background: #fefce8; color: #713f12; }
+    .dn-dropzone-empty {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .dn-dropzone-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: #ffedd5;
+        color: #c2410c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+    .dn-dropzone-title {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: #292524;
+    }
+    .dn-dropzone-sub {
+        font-size: 0.75rem;
+        color: #78716c;
+        margin-top: 2px;
+    }
 
-    .theme-hitam .dn-agent-pill { background: #f1f5f9; color: #18181b; }
-    .theme-hitam .dn-agent-q-btn i { color: #18181b; }
-    .theme-hitam .dn-agent-q-btn:hover { background: #f1f5f9; color: #09090b; }
-
-    /* Animasi Titik Sedang Berpikir */
-    .thinking-box {
+    .dn-file-chips-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+    }
+    .dn-file-chips-wrap:empty {
+        display: none;
+    }
+    .dn-file-chip {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: #c2410c;
-        font-weight: 500;
-        font-size: 0.88rem;
-    }
-    .thinking-dots {
-        display: inline-flex;
-        gap: 4px;
-        align-items: center;
-    }
-    .thinking-dots span {
-        width: 6px;
-        height: 6px;
-        background: #f6731c;
-        border-radius: 50%;
-        display: inline-block;
-        animation: dotPulse 1.2s infinite ease-in-out;
-    }
-    .thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
-    .thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes dotPulse {
-        0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-        40% { transform: scale(1.2); opacity: 1; }
-    }
-
-    /* Bar Input Terkunci di Bawah */
-    .dn-input-dock {
-        width: 100%;
-        flex-shrink: 0;
-        padding-top: 8px;
-        padding-bottom: 4px;
-        background: transparent;
-    }
-
-    .gemini-input-bar {
-        position: relative;
-        width: 100%;
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 32px;
-        padding: 10px 14px 10px 22px;
-        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-        display: flex;
-        flex-direction: column;
-        transition: all 0.2s ease;
+        border: 1px solid #e7ded5;
+        border-radius: 10px;
+        padding: 6px 11px;
+        font-size: 0.77rem;
+        color: #292524;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
     }
-    .gemini-input-bar.is-multiline {
-        border-radius: 22px;
-        padding: 12px 14px 12px 22px;
-    }
-    .gemini-input-bar.is-expanded {
-        border-radius: 24px;
-        padding: 16px 16px 14px 22px;
-    }
-    .gemini-input-bar:focus-within {
-        border-color: #fdba74;
-        box-shadow: 0 10px 32px rgba(246, 115, 28, 0.12);
-    }
-
-    .dn-input-top-bar {
-        display: none;
-        justify-content: flex-end;
-        width: 100%;
-        margin-bottom: 4px;
-    }
-    .gemini-input-bar.is-multiline .dn-input-top-bar,
-    .gemini-input-bar.is-expanded .dn-input-top-bar {
-        display: flex;
-    }
-
-    .dn-expand-btn {
-        border: none;
-        background: transparent;
-        color: #64748b;
-        width: 28px;
-        height: 28px;
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        font-size: 0.85rem;
-    }
-    .dn-expand-btn:hover {
-        background: #f1f5f9;
-        color: #ea580c;
-    }
-
-    .dn-input-main-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-    }
-    .gemini-input-bar.is-multiline .dn-input-main-row,
-    .gemini-input-bar.is-expanded .dn-input-main-row {
-        align-items: flex-end;
-    }
-
-    .gemini-input-bar textarea {
-        flex: 1;
-        border: none;
-        outline: none;
-        background: transparent;
+    .dn-file-chip i.bi-file-earmark-spreadsheet {
+        color: #15803d;
         font-size: 0.92rem;
-        color: #1e293b;
-        resize: none;
-        overflow-y: hidden;
-        line-height: 1.5;
-        max-height: 120px;
-        padding: 2px 6px 2px 0;
-        margin: 0;
     }
-    .gemini-input-bar.is-expanded textarea {
-        height: 220px !important;
-        max-height: 220px;
-        overflow-y: auto !important;
+    .dn-file-chip-meta {
+        color: #78716c;
+        font-size: 0.72rem;
     }
-    .gemini-input-bar textarea::placeholder {
-        color: #94a3b8;
-    }
-
-    .dn-clear-btn {
+    .dn-file-chip-remove {
         border: none;
         background: transparent;
-        color: #94a3b8;
-        font-size: 1.05rem;
-        padding: 4px;
-        display: none;
-        align-items: center;
-        justify-content: center;
+        color: #a8a29e;
+        padding: 0 2px;
         cursor: pointer;
+        line-height: 1;
+        font-size: 0.9rem;
     }
-    .dn-clear-btn:hover {
-        color: #ef4444;
-    }
-
-    /* Tombol Kirim & Mode Loading / Stop */
-    .dn-send-btn {
-        position: relative;
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        border: none;
-        background: linear-gradient(135deg, #b91c1c 0%, #f6731c 65%, #fbbf24 100%);
-        color: #ffffff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-    .dn-send-btn:hover {
-        transform: scale(1.05);
-    }
-    .dn-send-btn.is-loading {
-        background: #fff5f5;
-        color: #b91c1c;
-        border: 1px solid #fecaca;
-    }
-    .dn-send-btn.is-loading::after {
-        content: "";
-        position: absolute;
-        inset: -3px;
-        border-radius: 50%;
-        border: 2px solid transparent;
-        border-top-color: #f6731c;
-        border-right-color: #b91c1c;
-        animation: spinRing 0.85s linear infinite;
-    }
-    @keyframes spinRing {
-        to { transform: rotate(360deg); }
-    }
-
-    /* 3 Kotak Fitur Utama di Layar Awal */
-    .dn-compact-row {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        width: 100%;
-        margin-top: 14px;
-    }
-    .dn-compact-card {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 11px 14px;
-        border-radius: 14px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-    .dn-compact-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-    }
-
-    .card-theme-red { background: #fff5f5; border: 1px solid #fecaca; }
-    .card-theme-red .dn-compact-icon { background: #fee2e2; color: #b91c1c; }
-
-    .card-theme-orange { background: #fff7ed; border: 1px solid #fed7aa; }
-    .card-theme-orange .dn-compact-icon { background: #ffedd5; color: #ea580c; }
-
-    .card-theme-yellow { background: #fefce8; border: 1px solid #fef08a; }
-    .card-theme-yellow .dn-compact-icon { background: #fef9c3; color: #ca8a04; }
-
-    .dn-compact-icon {
-        width: 32px;
-        height: 32px;
-        border-radius: 9px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.95rem;
-        flex-shrink: 0;
-    }
-    .dn-compact-title {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: #1e293b;
-        line-height: 1.25;
-    }
-    .dn-compact-sub {
-        font-size: 0.7rem;
-        color: #64748b;
-        margin-top: 2px;
-        line-height: 1.2;
-    }
-
-    /* =====================================================================
-       SIDEBAR RIWAYAT CHAT
-       ===================================================================== */
-    .dn-history-item {
-        padding: 7px 6px 7px 12px !important;
-        border-radius: 50px !important;
-        gap: 6px !important;
-        position: relative;
-    }
-    .dn-history-item:hover,
-    .dn-history-item.menu-open {
-        background: #fff7ed !important;
-        color: #9a3412 !important;
-    }
-    .dn-history-item.active {
-        background: #ffedd5 !important;
-        color: #9a3412 !important;
-        font-weight: 600;
-    }
-
-    .dn-history-right {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 26px;
-        height: 26px;
-        flex-shrink: 0;
-        position: relative;
-    }
-
-    .dn-pin-badge {
-        color: #ea580c;
-        font-size: 0.82rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: opacity 0.12s ease;
-    }
-
-    .dn-more-btn {
-        position: absolute;
-        inset: 0;
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        border: none;
-        background: transparent;
-        color: #64748b;
-        font-size: 0.88rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        opacity: 0;
-        pointer-events: none;
-        transition: all 0.15s ease;
-    }
-    .dn-history-item:hover .dn-more-btn,
-    .dn-history-item.menu-open .dn-more-btn {
-        opacity: 1;
-        pointer-events: auto;
-    }
-    .dn-history-item:hover .dn-pin-badge,
-    .dn-history-item.menu-open .dn-pin-badge {
-        opacity: 0;
-    }
-    .dn-more-btn:hover,
-    .dn-history-item.menu-open .dn-more-btn {
-        background: #fed7aa;
-        color: #9a3412;
-    }
-
-    /* Menu Melayang (Floating Context Menu) */
-    .dn-context-menu {
-        position: fixed;
-        z-index: 9999;
-        width: 178px;
-        background: #ffffff;
-        border: 1px solid #fed7aa;
-        border-radius: 18px;
-        padding: 6px;
-        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(246, 115, 28, 0.08);
-        display: none;
-        flex-direction: column;
-        gap: 2px;
-        animation: menuPopIn 0.14s ease-out forwards;
-    }
-    .dn-context-menu.is-open {
-        display: flex;
-    }
-    @keyframes menuPopIn {
-        from { opacity: 0; transform: scale(0.95) translateY(-4px); }
-        to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .dn-context-item {
-        width: 100%;
-        border: none;
-        background: transparent;
-        color: #1e293b;
-        font-size: 0.82rem;
-        font-weight: 500;
-        padding: 9px 12px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        cursor: pointer;
-        text-align: left;
-        transition: background 0.15s ease, color 0.15s ease;
-    }
-    .dn-context-item i {
-        font-size: 0.92rem;
-        color: #64748b;
-        width: 16px;
-        text-align: center;
-    }
-    .dn-context-item:hover {
-        background: #fff7ed;
-        color: #c2410c;
-    }
-    .dn-context-item:hover i {
-        color: #ea580c;
-    }
-    .dn-context-item.is-danger:hover {
-        background: #fff5f5;
-        color: #b91c1c;
-    }
-    .dn-context-item.is-danger:hover i {
+    .dn-file-chip-remove:hover {
         color: #dc2626;
     }
 
-    /* Modal Ubah Nama Chat */
+    /* Bar Progres Upload */
+    .dn-upload-progress-box {
+        display: none;
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+    }
+    .dn-upload-progress-box.is-visible {
+        display: block;
+    }
+    .dn-upload-progress-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #9a3412;
+        margin-bottom: 6px;
+    }
+    .dn-progress-track {
+        width: 100%;
+        height: 6px;
+        border-radius: 50px;
+        background: #ffedd5;
+        overflow: hidden;
+    }
+    .dn-progress-fill {
+        width: 0%;
+        height: 100%;
+        border-radius: 50px;
+        background: linear-gradient(90deg, #b91c1c 0%, #f6731c 100%);
+        transition: width 0.25s ease;
+    }
+
+    /* Footer Bar di Dalam Kartu Upload */
+    .dn-upload-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+    }
+    .dn-upload-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.75rem;
+        color: #8c8279;
+    }
+    .dn-upload-hint strong {
+        color: #292524;
+        font-weight: 600;
+    }
+
+    .dn-btn-submit-upload {
+        border: none;
+        background: #c2410c;
+        color: #ffffff;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 9px 20px;
+        border-radius: 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(194, 65, 12, 0.22);
+        transition: all 0.18s ease;
+    }
+    .dn-btn-submit-upload:hover:not(:disabled) {
+        background: #9a3412;
+        transform: translateY(-1px);
+    }
+    .dn-btn-submit-upload:disabled {
+        background: #e7e2dc;
+        color: #a8a29e;
+        box-shadow: none;
+        cursor: not-allowed;
+    }
+
+    /* Toast Notifikasi Upload */
+    .dn-upload-status {
+        margin-top: 10px;
+        font-size: 0.77rem;
+        display: none;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 12px;
+        border-radius: 10px;
+    }
+    .dn-upload-status.is-success {
+        display: flex;
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #166534;
+    }
+    .dn-upload-status.is-error {
+        display: flex;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+    }
+
+    /* =====================================================================
+       MODAL DATA SISTEM & PANDUAN 7 AGENT
+       ===================================================================== */
     .dn-modal-backdrop {
         position: fixed;
         inset: 0;
-        z-index: 10000;
-        background: rgba(15, 23, 42, 0.36);
-        backdrop-filter: blur(3px);
+        z-index: 10500;
+        background: rgba(28, 25, 23, 0.42);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
         display: none;
         align-items: center;
         justify-content: center;
@@ -1054,1125 +443,829 @@
     .dn-modal-backdrop.is-open {
         display: flex;
     }
-    .dn-modal-card {
-        width: 100%;
-        max-width: 460px;
+    .dn-modal-panel {
+        width: min(680px, 96vw);
+        max-height: 84vh;
         background: #ffffff;
-        border: 1px solid #fed7aa;
-        border-radius: 24px;
-        padding: 24px 26px 20px 26px;
-        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
-        animation: modalPopIn 0.18s ease-out forwards;
-    }
-    @keyframes modalPopIn {
-        from { opacity: 0; transform: scale(0.95) translateY(8px); }
-        to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .dn-modal-title {
-        font-size: 1.08rem;
-        font-weight: 600;
-        color: #1e293b;
-        margin-bottom: 18px;
-    }
-    .dn-modal-input {
-        width: 100%;
-        border: 1.5px solid #cbd5e1;
-        border-radius: 50px;
-        padding: 11px 18px;
-        font-size: 0.9rem;
-        color: #1e293b;
-        outline: none;
-        transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .dn-modal-input:focus {
-        border-color: #f6731c;
-        box-shadow: 0 0 0 3px rgba(246, 115, 28, 0.14);
-    }
-    .dn-modal-counter {
-        text-align: right;
-        font-size: 0.75rem;
-        color: #64748b;
-        margin-top: 6px;
-        margin-right: 6px;
-    }
-    .dn-modal-actions {
+        border: 1px solid #ede7e0;
+        border-radius: 22px;
+        box-shadow: 0 24px 60px rgba(28, 25, 23, 0.18);
         display: flex;
-        justify-content: flex-end;
+        flex-direction: column;
+        overflow: hidden;
+        animation: modalIn 0.18s ease-out forwards;
+    }
+    .dn-modal-panel.is-wide {
+        width: min(900px, 96vw);
+    }
+    @keyframes modalIn {
+        from { opacity: 0; transform: translateY(8px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dn-modal-head {
+        display: flex;
         align-items: center;
-        gap: 10px;
-        margin-top: 18px;
+        justify-content: space-between;
+        padding: 16px 22px;
+        border-bottom: 1px solid #f1ece6;
+        background: #fcfaf8;
     }
-    .dn-modal-btn-cancel {
-        border: none;
-        background: transparent;
-        color: #475569;
-        font-size: 0.85rem;
-        font-weight: 600;
-        padding: 9px 18px;
-        border-radius: 50px;
+    .dn-modal-head-title {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #1c1917;
+    }
+    .dn-modal-head-sub {
+        font-size: 0.75rem;
+        color: #78716c;
+        margin-top: 2px;
+    }
+    .dn-modal-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid #e7e2dc;
+        background: #ffffff;
+        color: #57534e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         cursor: pointer;
-        transition: background 0.15s, color 0.15s;
     }
-    .dn-modal-btn-cancel:hover {
-        background: #f1f5f9;
-        color: #1e293b;
+    .dn-modal-close:hover {
+        background: #fee2e2;
+        border-color: #fecaca;
+        color: #b91c1c;
     }
-    .dn-modal-btn-save {
-        border: none;
-        background: linear-gradient(135deg, #b91c1c 0%, #f6731c 65%, #fbbf24 100%);
+    .dn-modal-body {
+        padding: 18px 22px 22px 22px;
+        overflow-y: auto;
+    }
+    .dn-modal-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 22px;
+        border-top: 1px solid #f1ece6;
+        background: #fcfaf8;
+    }
+    .dn-modal-foot-note {
+        font-size: 0.74rem;
+        color: #78716c;
+    }
+    .dn-btn-detail-data {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 10px;
+        background: #c2410c;
         color: #ffffff;
-        font-size: 0.85rem;
+        font-size: 0.79rem;
         font-weight: 600;
-        padding: 9px 22px;
-        border-radius: 50px;
-        cursor: pointer;
-        box-shadow: 0 6px 16px rgba(246, 115, 28, 0.28);
-        transition: all 0.15s ease;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.18s ease, transform 0.18s ease;
     }
-    .dn-modal-btn-save:hover:not(:disabled) {
+    .dn-btn-detail-data:hover {
+        background: #9a3412;
+        color: #ffffff;
         transform: translateY(-1px);
-        box-shadow: 0 8px 20px rgba(246, 115, 28, 0.36);
     }
-    .dn-modal-btn-save:disabled {
-        background: #e2e8f0;
-        color: #94a3b8;
-        box-shadow: none;
-        cursor: not-allowed;
+
+    /* Daftar File & Tabel di Modal Data Sistem */
+    .dn-sys-section-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #8c8279;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin: 4px 0 9px 0;
+    }
+    .dn-sys-section-label.has-gap {
+        margin-top: 16px;
+    }
+    .dn-sys-file-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 14px;
+        border: 1px solid #f1ece6;
+        border-radius: 14px;
+        margin-bottom: 9px;
+        background: #ffffff;
+    }
+    .dn-sys-file-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+    .dn-sys-file-ico {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #f0fdf4;
+        color: #15803d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.05rem;
+        flex-shrink: 0;
+    }
+    .dn-sys-file-ico.is-mysql {
+        background: #fff3eb;
+        color: #c2410c;
+    }
+    .dn-sys-file-name {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #1c1917;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .dn-sys-file-name.is-mono {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.79rem;
+    }
+    .dn-sys-file-meta {
+        font-size: 0.73rem;
+        color: #78716c;
+    }
+    .dn-sys-badge-ok {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #15803d;
+        background: #dcfce7;
+        padding: 3px 10px;
+        border-radius: 50px;
+        white-space: nowrap;
+    }
+
+    /* Grid Panduan 7 Agent Berkelompok */
+    .dn-guide-sec-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #c2410c;
+        margin: 0 0 9px 0;
+    }
+    .dn-guide-sec-label.is-ops {
+        color: #047857;
+        margin-top: 16px;
+    }
+    .dn-guide-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .dn-guide-item {
+        border: 1px solid #f1ece6;
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: #fcfaf8;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .dn-guide-item:hover {
+        border-color: #fdba74;
+        background: #fff8f2;
+    }
+    .dn-guide-item.is-ops:hover {
+        border-color: #86dfc1;
+        background: #f2fbf7;
+    }
+    .dn-guide-item-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    .dn-guide-item-title {
+        font-size: 0.83rem;
+        font-weight: 700;
+        color: #1c1917;
+    }
+    .dn-guide-item-desc {
+        font-size: 0.74rem;
+        color: #57534e;
+        line-height: 1.45;
     }
 
     @media (max-width: 991.98px) {
-        .dn-expo-grid-4, .dn-expo-grid-3 { grid-template-columns: repeat(2, 1fr); }
+        .dn-agents-row.cols-4,
+        .dn-agents-row.cols-3 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .dn-guide-grid {
+            grid-template-columns: 1fr;
+        }
     }
-    @media (max-width: 767.98px) {
-        .dn-compact-row { grid-template-columns: 1fr; }
-        .msg-user-bubble, .msg-ai-bubble { max-width: 88%; }
-        .followup-container { padding-left: 0; max-width: 100%; }
-        .dn-expo-popover { right: 12px; width: calc(100vw - 24px); }
-        .dn-expo-grid-4, .dn-expo-grid-3, .dn-expo-tips-strip { grid-template-columns: 1fr; }
+    @media (max-width: 575.98px) {
+        .dn-hub-title {
+            font-size: 1.5rem;
+        }
+        .dn-agents-row.cols-4,
+        .dn-agents-row.cols-3 {
+            grid-template-columns: 1fr;
+        }
+        .dn-group-line {
+            display: none;
+        }
+        .dn-modal-foot {
+            flex-direction: column;
+            align-items: stretch;
+            text-align: center;
+        }
     }
 </style>
 
-<div id="chatWrapper" class="dn-chat-wrapper is-welcome">
+<div class="dn-hub-container">
 
-    <!-- Sapaan Awal -->
-    <div id="welcomeHero" class="dn-welcome-hero">
-        <img id="mascotImg" src="/img/dimsy_mascot.png" alt="Dimsy Mascot" class="dn-mascot">
-        <div class="dn-title">
-            Halo! Aku <span class="dn-highlight">Dimsy</span>, gimana <span class="dn-highlight">Dapoyumya</span> hari ini?
-        </div>
+    <!-- Judul Utama + Maskot -->
+    <div class="dn-hub-hero">
+        <img src="/img/dimsy_mascot.png" alt="Maskot Dimsy" class="dn-hub-mascot">
+        <h1 class="dn-hub-title">Mau dibantu soal apa hari ini?</h1>
+        <p class="dn-hub-subtitle">
+            Pilih salah satu dari 7 agent spesialis Dapoyumya sesuai fokus analisisnya, atau unggah data terbaru ke sistem.
+        </p>
     </div>
 
-    <!-- Ruang Aliran Chat -->
-    <div id="chatStream" class="dn-chat-stream"></div>
-
-    <!-- Bar Input Chat -->
-    <div class="dn-input-dock">
-        <div id="inputBarContainer" class="gemini-input-bar">
-            <div class="dn-input-top-bar">
-                <button type="button" class="dn-expand-btn" onclick="toggleInputFull()" title="Perbesar / Perkecil">
-                    <i id="iconExpandInput" class="bi bi-arrows-angle-expand"></i>
-                </button>
-            </div>
-
-            <div class="dn-input-main-row">
-                <textarea id="chatInput" rows="1" placeholder="Tanya Dimsy seputar menu terlaris, simulasi harga, atau ide bundling & promo..." oninput="autoResizeInput()" onkeydown="handleKeyDown(event)"></textarea>
-                <button type="button" id="btnClear" onclick="bersihkanInputTeks()" class="dn-clear-btn" title="Bersihkan teks">
-                    <i class="bi bi-x-circle-fill"></i>
-                </button>
-                <button type="button" id="btnSend" onclick="aksiTombolUtama()" class="dn-send-btn" title="Kirim">
-                    <i id="iconBtnSend" class="bi bi-send-fill small"></i>
-                </button>
-            </div>
+    <!-- KELOMPOK 1: CUSTOMER, PRODUCT & REVENUE (4 AGENT) -->
+    <section class="dn-agent-group">
+        <div class="dn-group-head">
+            <span class="dn-group-pill">01</span>
+            <span class="dn-group-title">Customer, Product &amp; Revenue</span>
+            <span class="dn-group-sub">&bull; Ulasan pelanggan, katalog menu, omzet &amp; promo</span>
+            <span class="dn-group-line"></span>
         </div>
 
-        <!-- 3 Kartu Prompt Cepat -->
-        <div id="promptCardsRow" class="dn-compact-row">
-            <div class="dn-compact-card card-theme-red" onclick="isiPromptKeInput('Menu apa saja yang paling diminati dan menu mana saja yang perlu dievaluasi saat ini?')">
-                <div class="dn-compact-icon"><i class="bi bi-graph-up-arrow"></i></div>
+        <div class="dn-agents-row cols-4">
+            <!-- 1. Agent Sentiment -->
+            <a href="/agent/sentimen" class="dn-agent-card">
                 <div>
-                    <div class="dn-compact-title">Performa & Evaluasi Menu</div>
-                    <div class="dn-compact-sub">Cek menu terlaris & perlu evaluasi</div>
+                    <div class="dn-agent-card-top">
+                        <div class="dn-agent-icon"><i class="bi bi-chat-square-heart"></i></div>
+                        <span class="dn-agent-algo">TF-IDF + Naive Bayes</span>
+                    </div>
+                    <div class="dn-agent-name">Agent Sentiment</div>
+                    <div class="dn-agent-desc">Ringkasan ulasan pelanggan, tingkat kepuasan, dan identifikasi keluhan utama</div>
                 </div>
-            </div>
+                <div class="dn-agent-enter">Masuk agent <i class="bi bi-arrow-right"></i></div>
+            </a>
 
-            <div class="dn-compact-card card-theme-orange" onclick="isiPromptKeInput('Bagaimana perkiraan kebutuhan penjualan minggu depan dan rekomendasi paket bundling terbaik untuk Dapoyumya?')">
-                <div class="dn-compact-icon"><i class="bi bi-box-seam"></i></div>
+            <!-- 2. Agent Product -->
+            <a href="/agent/produk" class="dn-agent-card">
                 <div>
-                    <div class="dn-compact-title">Bundling & Target Mingguan</div>
-                    <div class="dn-compact-sub">Paket hemat & jadwal promo</div>
+                    <div class="dn-agent-card-top">
+                        <div class="dn-agent-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 18h20"/>
+                                <path d="M4 18a8 8 0 0 1 16 0"/>
+                                <path d="M12 10V7"/>
+                                <path d="M10 7h4"/>
+                            </svg>
+                        </div>
+                        <span class="dn-agent-algo">DFS + Expert System</span>
+                    </div>
+                    <div class="dn-agent-name">Agent Product</div>
+                    <div class="dn-agent-desc">Katalog 36 varian menu, diagnosis performa margin &amp; simulasi harga ukuran baru</div>
                 </div>
-            </div>
+                <div class="dn-agent-enter">Masuk agent <i class="bi bi-arrow-right"></i></div>
+            </a>
 
-            <div class="dn-compact-card card-theme-yellow" onclick="isiPromptKeInput('Bahan baku apa saja yang stoknya menipis dan bagaimana pembagian produksi 461 pcs ke Stand SP dan Batu Aji?')">
-                <div class="dn-compact-icon"><i class="bi bi-shop"></i></div>
+            <!-- 3. Agent Sales -->
+            <a href="/agent/sales" class="dn-agent-card">
                 <div>
-                    <div class="dn-compact-title">Stok Bahan & Alokasi Cabang</div>
-                    <div class="dn-compact-sub">Cek bahan menipis & pembagian SP / Batu Aji</div>
+                    <div class="dn-agent-card-top">
+                        <div class="dn-agent-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                        <span class="dn-agent-algo">BFS + ANN</span>
+                    </div>
+                    <div class="dn-agent-name">Agent Sales</div>
+                    <div class="dn-agent-desc">Riwayat omzet harian, banding Stand SP vs Batu Aji, menu terlaris &amp; prediksi</div>
                 </div>
-            </div>
-        </div>
-    </div>
+                <div class="dn-agent-enter">Masuk agent <i class="bi bi-arrow-right"></i></div>
+            </a>
 
-</div>
-
-<!-- Panel Panduan Contoh Pertanyaan 7 Agent (Style Identik Kartu Home) -->
-<div id="dnExpoPopover" class="dn-expo-popover"
-     onmouseenter="batalkanTutupPanelExpo()"
-     onmouseleave="jadwalkanTutupPanelExpo()"
-     onclick="event.stopPropagation()">
-    <div class="dn-expo-header">
-        <div>
-            <div class="dn-expo-header-title">
-                <span>Panduan Tanya • 7 Agent Dimsy AI</span>
-            </div>
-            <div class="dn-expo-header-sub">Dikelompokkan berdasarkan alur operasional produksi hingga penjualan &amp; ulasan pelanggan</div>
-        </div>
-        <button type="button" class="dn-expo-close" onclick="tutupPanelExpo()" title="Tutup">
-            <i class="bi bi-x-lg"></i>
-        </button>
-    </div>
-
-    <!-- 3 Tips Singkat Cara Pakai -->
-    <div class="dn-expo-tips-strip">
-        <div class="dn-expo-tip-item">
-            <span class="dn-expo-tip-num">1</span>
-            <span><strong>Tanya bebas:</strong> Gunakan bahasa sehari-hari, agent spesialis terpilih otomatis.</span>
-        </div>
-        <div class="dn-expo-tip-item">
-            <span class="dn-expo-tip-num">2</span>
-            <span><strong>Konteks nyambung:</strong> Bisa lanjut tanya singkat seperti <em>"Kalau isi 10 pcs?"</em>.</span>
-        </div>
-        <div class="dn-expo-tip-item">
-            <span class="dn-expo-tip-num">3</span>
-            <span><strong>Klik langsung:</strong> Pilih contoh pertanyaan di bawah atau gelembung saran di chat.</span>
-        </div>
-    </div>
-
-    <!-- BAGIAN 1: OPERASIONAL DAPUR, PRODUK & STOK -->
-    <div class="dn-expo-group">
-        <div class="dn-expo-group-label">
-            <span class="dn-group-dot-ops"></span>
-            <span>Bagian 1 • Operasional Dapur, Produk &amp; Stok</span>
-        </div>
-
-        <div class="dn-expo-grid-4">
-            <!-- 01. Agent Produk -->
-            <div class="dn-agent-note-card theme-merah">
-                <span class="dn-agent-pill">01 • Agent Produk</span>
-                <div class="dn-agent-title">Katalog, Margin &amp; Harga</div>
-                <div class="dn-agent-q-list">
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Lihat daftar menu kategori Favorit Goreng')">
-                        <i class="bi bi-arrow-return-right"></i><span>Lihat daftar menu kategori Favorit Goreng</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Menu mana yang laris tapi margin-nya masih di bawah 50%?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Menu laris tapi margin di bawah 50%</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Kalau tambah Dimsum Mentai Cheese Premium isi 8 pcs, harga jualnya berapa?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Simulasi harga Mentai Cheese isi 8 pcs</span>
-                    </button>
+            <!-- 4. Agent Marketing -->
+            <a href="/agent/marketing" class="dn-agent-card">
+                <div>
+                    <div class="dn-agent-card-top">
+                        <div class="dn-agent-icon"><i class="bi bi-megaphone"></i></div>
+                        <span class="dn-agent-algo">GA + Rule-Based</span>
+                    </div>
+                    <div class="dn-agent-name">Agent Marketing</div>
+                    <div class="dn-agent-desc">Rekomendasi paket bundling, simulasi aturan promo aman &amp; kampanye momen</div>
                 </div>
-            </div>
+                <div class="dn-agent-enter">Masuk agent <i class="bi bi-arrow-right"></i></div>
+            </a>
+        </div>
+    </section>
 
-            <!-- 02. Agent Resep -->
-            <div class="dn-agent-note-card theme-oren">
-                <span class="dn-agent-pill">02 • Agent Resep</span>
-                <div class="dn-agent-title">Takaran &amp; Kelayakan Produksi</div>
-                <div class="dn-agent-q-list">
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Apa saja bahan dan takaran untuk Dimsum Original Premium isi 6 pcs?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Bahan &amp; takaran Original Premium isi 6</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Berapa kebutuhan bahan baku untuk membuat 100 pcs Dimsum Mentai Original?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Kebutuhan bahan untuk 100 pcs Mentai</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Stok saya daging ayam 2 kg dan kulit dimsum 150 pcs, bisa buat dimsum berapa?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Stok ayam 2 kg &amp; kulit 150 pcs, bisa buat?</span>
-                    </button>
+    <!-- KELOMPOK 2: KITCHEN, INVENTORY & WASTE (3 AGENT) -->
+    <section class="dn-agent-group is-ops is-last">
+        <div class="dn-group-head">
+            <span class="dn-group-pill">02</span>
+            <span class="dn-group-title">Kitchen, Inventory &amp; Waste</span>
+            <span class="dn-group-sub">&bull; Dapur produksi, stok bahan &amp; pencegahan waste</span>
+            <span class="dn-group-line"></span>
+        </div>
+
+        <div class="dn-agents-row cols-3">
+            <!-- 5. Agent Recipe -->
+            <a href="/agent/resep" class="dn-agent-card">
+                <div>
+                    <div class="dn-agent-card-top">
+                        <div class="dn-agent-icon"><i class="bi bi-journal-text"></i></div>
+                        <span class="dn-agent-algo">Expert System</span>
+                    </div>
+                    <div class="dn-agent-name">Agent Recipe</div>
+                    <div class="dn-agent-desc">Takaran bahan baku standar, rencana produksi harian &amp; simulasi stok manual</div>
                 </div>
-            </div>
+                <div class="dn-agent-enter">Masuk agent <i class="bi bi-arrow-right"></i></div>
+            </a>
 
-            <!-- 03. Agent Inventori -->
-            <div class="dn-agent-note-card theme-merah">
-                <span class="dn-agent-pill">03 • Agent Inventori</span>
-                <div class="dn-agent-title">Stok Gudang &amp; Alokasi Stand</div>
-                <div class="dn-agent-q-list">
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Bahan baku apa saja yang stoknya sedang menipis saat ini?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Bahan baku yang stoknya sedang menipis</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Kalau Box Packaging Size M habis, menu apa saja yang terdampak?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Dampak jika Box Packaging Size M habis</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Produksi hari ini 461 pcs, bagaimana pembagian ideal ke Stand SP dan Batu Aji?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Pembagian 461 pcs ke Stand SP &amp; Batu Aji</span>
-                    </button>
+            <!-- 6. Agent Inventory -->
+            <a href="/agent/inventori" class="dn-agent-card">
+                <div>
+                    <div class="dn-agent-card-top">
+                        <div class="dn-agent-icon"><i class="bi bi-shop"></i></div>
+                        <span class="dn-agent-algo">DFS + Evolutionary</span>
+                    </div>
+                    <div class="dn-agent-name">Agent Inventory</div>
+                    <div class="dn-agent-desc">Pantau stok bahan kritis, dampak stok habis ke menu &amp; alokasi ke SP dan Batu Aji</div>
+                </div>
+                <div class="dn-agent-enter">Masuk agent <i class="bi bi-arrow-right"></i></div>
+            </a>
+
+            <!-- 7. Agent Food Waste -->
+            <a href="/agent/foodwaste" class="dn-agent-card">
+                <div>
+                    <div class="dn-agent-card-top">
+                        <div class="dn-agent-icon"><i class="bi bi-recycle"></i></div>
+                        <span class="dn-agent-algo">Fuzzy Logic</span>
+                    </div>
+                    <div class="dn-agent-name">Agent Food Waste</div>
+                    <div class="dn-agent-desc">Estimasi kerugian bahan atau paket terbuang, skor risiko &amp; strategi pencegahan</div>
+                </div>
+                <div class="dn-agent-enter">Masuk agent <i class="bi bi-arrow-right"></i></div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Kotak Upload Data -->
+    <div id="uploadCard" class="dn-upload-card">
+        <input type="file" id="fileDataInput" accept=".xlsx,.xls,.csv" multiple hidden onchange="handlePilihFile(event)">
+
+        <div id="uploadDropzone" class="dn-upload-dropzone" onclick="document.getElementById('fileDataInput').click()">
+            <div class="dn-dropzone-empty">
+                <div class="dn-dropzone-icon">
+                    <i class="bi bi-cloud-arrow-up"></i>
+                </div>
+                <div>
+                    <div class="dn-dropzone-title">Klik atau seret file data baru ke sini</div>
+                    <div class="dn-dropzone-sub">File yang diunggah akan masuk ke Data Sistem untuk digunakan oleh ketujuh agent</div>
                 </div>
             </div>
 
-            <!-- 04. Agent Food Waste -->
-            <div class="dn-agent-note-card theme-oren">
-                <span class="dn-agent-pill">04 • Agent Food Waste</span>
-                <div class="dn-agent-title">Kerugian &amp; Pencegahan Waste</div>
-                <div class="dn-agent-q-list">
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Jika 500 gram daging ayam terbuang, berapa estimasi kerugiannya?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Jika 500 gr daging ayam terbuang, rugi?</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Jika 5 paket Dimsum Mentai Original isi 4 pcs terbuang, berapa kerugiannya?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Kerugian 5 paket Mentai Original terbuang</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Bagaimana strategi mengurangi risiko food waste di Dapoyumya?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Strategi mengurangi risiko food waste</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- BAGIAN 2: PENJUALAN, PEMASARAN & PELANGGAN -->
-    <div class="dn-expo-group">
-        <div class="dn-expo-group-label">
-            <span class="dn-group-dot-biz"></span>
-            <span>Bagian 2 • Penjualan, Pemasaran &amp; Pelanggan</span>
+            <!-- Daftar Chip File Terpilih -->
+            <div id="fileChipsWrap" class="dn-file-chips-wrap" onclick="event.stopPropagation()"></div>
         </div>
 
-        <div class="dn-expo-grid-3">
-            <!-- 05. Agent Penjualan -->
-            <div class="dn-agent-note-card theme-kuning">
-                <span class="dn-agent-pill">05 • Agent Penjualan</span>
-                <div class="dn-agent-title">Riwayat Omzet &amp; Prediksi Cabang</div>
-                <div class="dn-agent-q-list">
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Bagaimana perbandingan omzet Agustus dan September 2026?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Perbandingan omzet Agustus &amp; September 2026</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Bandingkan penjualan Stand Batu Aji dan Stand SP')">
-                        <i class="bi bi-arrow-return-right"></i><span>Bandingkan penjualan Stand Batu Aji vs Stand SP</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Prediksi penjualan Stand SP tanggal 3 Oktober 2026')">
-                        <i class="bi bi-arrow-return-right"></i><span>Prediksi penjualan Stand SP tanggal 3 Oktober 2026</span>
-                    </button>
-                </div>
+        <!-- Bar Progres Validasi -->
+        <div id="uploadProgressBox" class="dn-upload-progress-box">
+            <div class="dn-upload-progress-top">
+                <span id="uploadProgressLabel">Mengunggah &amp; memvalidasi data ke MySQL...</span>
+                <span id="uploadProgressPct">0%</span>
             </div>
-
-            <!-- 06. Agent Marketing -->
-            <div class="dn-agent-note-card theme-hitam">
-                <span class="dn-agent-pill">06 • Agent Marketing</span>
-                <div class="dn-agent-title">Bundling, Diskon &amp; Kampanye Promo</div>
-                <div class="dn-agent-q-list">
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Rekomendasi paket bundling terbaik untuk menaikkan penjualan apa ya?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Rekomendasi paket bundling terbaik saat ini</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Kalau Paket Bundling 1 dikasih diskon 10%, berapa harga promo dan margin-nya?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Simulasi diskon 10% untuk Paket Bundling 1</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Ide kampanye promo untuk momen akhir pekan apa ya?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Ide kampanye promo untuk momen akhir pekan</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- 07. Agent Sentimen -->
-            <div class="dn-agent-note-card theme-kuning">
-                <span class="dn-agent-pill">07 • Agent Sentimen</span>
-                <div class="dn-agent-title">Ulasan &amp; Kepuasan Pelanggan</div>
-                <div class="dn-agent-q-list">
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Bagaimana ringkasan sentimen ulasan pelanggan Dapoyumya saat ini?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Ringkasan sentimen ulasan pelanggan Dapoyumya</span>
-                    </button>
-                    <button type="button" class="dn-agent-q-btn" onclick="pilihPromptDariExpo('Apa saja keluhan pelanggan yang paling sering muncul dari ulasan?')">
-                        <i class="bi bi-arrow-return-right"></i><span>Identifikasi keluhan pelanggan dari ulasan</span>
-                    </button>
-                </div>
+            <div class="dn-progress-track">
+                <div id="uploadProgressFill" class="dn-progress-fill"></div>
             </div>
         </div>
-    </div>
-</div>
 
-<!-- Menu Melayang Titik Tiga (Pin, Ubah Nama, Hapus) -->
-<div id="dnHistoryContextMenu" class="dn-context-menu" onclick="event.stopPropagation()">
-    <button type="button" id="ctxBtnPin" class="dn-context-item" onclick="aksiMenuPin()">
-        <i id="ctxPinIcon" class="bi bi-pin"></i>
-        <span id="ctxPinLabel">Pin</span>
-    </button>
-    <button type="button" class="dn-context-item" onclick="aksiMenuRename()">
-        <i class="bi bi-pencil"></i>
-        <span>Ubah Nama</span>
-    </button>
-    <button type="button" class="dn-context-item is-danger" onclick="aksiMenuHapus()">
-        <i class="bi bi-trash3"></i>
-        <span>Hapus</span>
-    </button>
-</div>
+        <!-- Pesan Status Upload -->
+        <div id="uploadStatusMsg" class="dn-upload-status"></div>
 
-<!-- Modal Pop-up Ubah Nama Chat -->
-<div id="dnRenameModal" class="dn-modal-backdrop" onclick="tutupModalRename()">
-    <div class="dn-modal-card" onclick="event.stopPropagation()">
-        <div class="dn-modal-title">Ubah nama chat ini</div>
-        <input type="text" id="dnRenameInput" class="dn-modal-input" maxlength="128"
-               placeholder="Masukkan nama chat..."
-               oninput="perbaruiCounterRename()"
-               onkeydown="handleKeyModalRename(event)" />
-        <div id="dnRenameCounter" class="dn-modal-counter">0/128</div>
-        <div class="dn-modal-actions">
-            <button type="button" class="dn-modal-btn-cancel" onclick="tutupModalRename()">Batal</button>
-            <button type="button" id="dnRenameSaveBtn" class="dn-modal-btn-save" onclick="simpanRenameModal()" disabled>Simpan</button>
-        </div>
-    </div>
-</div>
+        <!-- Baris Footer Upload -->
+        <div class="dn-upload-footer">
+            <span id="uploadHintText" class="dn-upload-hint">
+                <i class="bi bi-file-earmark-spreadsheet"></i>
+                <span>.xlsx atau .csv &bull; langsung tersimpan ke MySQL &amp; Data Sistem</span>
+            </span>
 
-<!-- Modal Layar Penuh Tabel -->
-<div id="dnTableModal" class="dn-table-modal-backdrop" onclick="tutupModalTabelFullscreen()">
-    <div class="dn-table-modal-card" onclick="event.stopPropagation()">
-        <div class="dn-table-modal-header">
-            <div class="dn-table-modal-title">
-                <i class="bi bi-table text-danger"></i>
-                <span>Tampilan Penuh Tabel</span>
-            </div>
-            <button type="button" class="dn-table-modal-close" onclick="tutupModalTabelFullscreen()" title="Kembali ke tampilan normal">
-                <i class="bi bi-fullscreen-exit"></i>
-                <span>Tutup Layar Penuh</span>
+            <button type="button" id="btnSubmitUpload" class="dn-btn-submit-upload" onclick="prosesUploadData()" disabled>
+                <i class="bi bi-check2-circle"></i>
+                <span>Validasi &amp; Simpan</span>
             </button>
         </div>
-        <div id="dnTableModalBody" class="dn-table-modal-body"></div>
+    </div>
+
+</div>
+
+<!-- Modal Data Sistem -->
+<div id="modalDataSistem" class="dn-modal-backdrop" onclick="tutupModalDataSistem()">
+    <div class="dn-modal-panel" onclick="event.stopPropagation()">
+        <div class="dn-modal-head">
+            <div>
+                <div class="dn-modal-head-title">Data Sistem Dapoyumya</div>
+                <div class="dn-modal-head-sub">Ringkasan tabel aktif di MySQL <strong>dimsy</strong> serta riwayat upload yang tersimpan</div>
+            </div>
+            <button type="button" class="dn-modal-close" onclick="tutupModalDataSistem()" title="Tutup">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div id="daftarDataSistemBody" class="dn-modal-body"></div>
+        <div class="dn-modal-foot">
+            <span class="dn-modal-foot-note">Kelola dataset per agent &amp; hapus data per upload / per tabel</span>
+            <a href="/data-sistem" class="dn-btn-detail-data">
+                <span>Detail Data Sistem</span>
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Panduan 7 Agent -->
+<div id="modalPanduanAgent" class="dn-modal-backdrop" onclick="tutupModalPanduanAgent()">
+    <div class="dn-modal-panel is-wide" onclick="event.stopPropagation()">
+        <div class="dn-modal-head">
+            <div>
+                <div class="dn-modal-head-title">Panduan 7 Agent Dimsy AI</div>
+                <div class="dn-modal-head-sub">Klik agent mana pun untuk langsung masuk ke ruang kerja &amp; panduan detailnya</div>
+            </div>
+            <button type="button" class="dn-modal-close" onclick="tutupModalPanduanAgent()" title="Tutup">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="dn-modal-body">
+            <div class="dn-guide-sec-label">01 &bull; Customer, Product &amp; Revenue</div>
+            <div class="dn-guide-grid">
+                <a href="/agent/sentimen" class="dn-guide-item">
+                    <div class="dn-guide-item-head">
+                        <span class="dn-guide-item-title">01 &bull; Agent Sentiment</span>
+                        <span class="dn-agent-algo">TF-IDF + Naive Bayes</span>
+                    </div>
+                    <div class="dn-guide-item-desc">Ringkas sentimen ulasan pelanggan, evaluasi per aspek keluhan, dan uji klasifikasi ulasan baru.</div>
+                </a>
+                <a href="/agent/produk" class="dn-guide-item">
+                    <div class="dn-guide-item-head">
+                        <span class="dn-guide-item-title">02 &bull; Agent Product</span>
+                        <span class="dn-agent-algo">DFS + Expert System</span>
+                    </div>
+                    <div class="dn-guide-item-desc">Telusuri katalog 36 varian, diagnosis margin kotor tiap menu, dan simulasikan harga ukuran isi baru.</div>
+                </a>
+                <a href="/agent/sales" class="dn-guide-item">
+                    <div class="dn-guide-item-head">
+                        <span class="dn-guide-item-title">03 &bull; Agent Sales</span>
+                        <span class="dn-agent-algo">BFS + ANN</span>
+                    </div>
+                    <div class="dn-guide-item-desc">Bandingkan performa Stand SP vs Batu Aji, cek riwayat transaksi harian, menu terlaris, dan prediksi ANN.</div>
+                </a>
+                <a href="/agent/marketing" class="dn-guide-item">
+                    <div class="dn-guide-item-head">
+                        <span class="dn-guide-item-title">04 &bull; Agent Marketing</span>
+                        <span class="dn-agent-algo">GA + Rule-Based</span>
+                    </div>
+                    <div class="dn-guide-item-desc">Susun paket bundling optimal, uji syarat promo terhadap margin &amp; AOV, serta rencanakan kampanye momen.</div>
+                </a>
+            </div>
+
+            <div class="dn-guide-sec-label is-ops">02 &bull; Kitchen, Inventory &amp; Waste</div>
+            <div class="dn-guide-grid">
+                <a href="/agent/resep" class="dn-guide-item is-ops">
+                    <div class="dn-guide-item-head">
+                        <span class="dn-guide-item-title">05 &bull; Agent Recipe</span>
+                        <span class="dn-agent-algo">Expert System</span>
+                    </div>
+                    <div class="dn-guide-item-desc">Cek kapasitas menu hari ini, hitung kebutuhan bahan per target produksi, dan uji simulasi stok manual.</div>
+                </a>
+                <a href="/agent/inventori" class="dn-guide-item is-ops">
+                    <div class="dn-guide-item-head">
+                        <span class="dn-guide-item-title">06 &bull; Agent Inventory</span>
+                        <span class="dn-agent-algo">DFS + Evolutionary</span>
+                    </div>
+                    <div class="dn-guide-item-desc">Pantau stok bahan kritis &amp; waspada, telusuri dampak ke varian menu, dan optimalkan alokasi ke Stand SP &amp; Batu Aji.</div>
+                </a>
+                <a href="/agent/foodwaste" class="dn-guide-item is-ops">
+                    <div class="dn-guide-item-head">
+                        <span class="dn-guide-item-title">07 &bull; Agent Food Waste</span>
+                        <span class="dn-agent-algo">Fuzzy Logic</span>
+                    </div>
+                    <div class="dn-guide-item-desc">Hitung estimasi kerugian bahan atau produk terbuang, cek peringkat risiko, dan susun langkah pencegahan.</div>
+                </a>
+            </div>
+        </div>
     </div>
 </div>
 <?= $this->endSection() ?>
 
 <?= $this->section('page_scripts') ?>
 <script>
-const API_BASE = "http://localhost:8000";
+const API_UPLOAD_URL = "/data-sistem/upload";
+const API_STATUS_URL = "/api/data-sistem/status";
+const TOTAL_TABEL_SISTEM = <?= (int) $totalTabelDb ?>;
+const TABEL_MYSQL = <?= json_encode(array_values($tablesMysql), JSON_UNESCAPED_UNICODE) ?>;
 
-let semuaSesiChat = JSON.parse(localStorage.getItem("dimsy_chat_sessions") || "[]");
-let idSesiAktif = null;
-let idSesiMenuTerbuka = null;
-let idSesiModalRename = null;
-let judulAsliModalRename = "";
+let antreanFileUpload = [];
+let riwayatUploadDb = [];
 
-let sedangMemproses = false;
-let abortControllerAktif = null;
-let timerKetikAktif = null;
-let idLoadingAktif = null;
-let timerTutupExpo = null;
-
-function togglePanelExpo() {
-    const panel = document.getElementById("dnExpoPopover");
-    if (panel && panel.classList.contains("is-open")) {
-        tutupPanelExpo();
-    } else {
-        bukaPanelExpo();
-    }
+function escapeHtml(str) {
+    return String(str ?? "").replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    })[m]);
 }
 
-function bukaPanelExpo() {
-    batalkanTutupPanelExpo();
-    const panel = document.getElementById("dnExpoPopover");
-    const btn = document.getElementById("btnExpoPrompts");
-    if (panel) panel.classList.add("is-open");
-    if (btn) btn.classList.add("is-active");
+function formatUkuranFile(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / 1048576).toFixed(2) + " MB";
 }
 
-function jadwalkanTutupPanelExpo() {
-    batalkanTutupPanelExpo();
-    timerTutupExpo = setTimeout(() => {
-        tutupPanelExpo();
-    }, 220);
-}
-
-function batalkanTutupPanelExpo() {
-    if (timerTutupExpo) {
-        clearTimeout(timerTutupExpo);
-        timerTutupExpo = null;
-    }
-}
-
-function tutupPanelExpo() {
-    batalkanTutupPanelExpo();
-    const panel = document.getElementById("dnExpoPopover");
-    const btn = document.getElementById("btnExpoPrompts");
-    if (panel) panel.classList.remove("is-open");
-    if (btn) btn.classList.remove("is-active");
-}
-
-function pilihPromptDariExpo(teks) {
-    tutupPanelExpo();
-    if (sedangMemproses) return;
-    const input = document.getElementById("chatInput");
-    input.value = teks;
-    kirimPesanAI();
-}
-
-function setModeLoadingTombol(aktif) {
-    sedangMemproses = aktif;
-    const btn = document.getElementById("btnSend");
-    const icon = document.getElementById("iconBtnSend");
-
-    if (aktif) {
-        btn.classList.add("is-loading");
-        btn.title = "Hentikan proses berpikir";
-        icon.className = "bi bi-stop-fill";
-    } else {
-        btn.classList.remove("is-loading");
-        btn.title = "Kirim";
-        icon.className = "bi bi-send-fill small";
-    }
-}
-
-function aksiTombolUtama() {
-    if (sedangMemproses) {
-        batalkanProsesBerpikir();
-    } else {
-        kirimPesanAI();
-    }
-}
-
-function batalkanProsesBerpikir() {
-    if (abortControllerAktif) {
-        abortControllerAktif.abort();
-        abortControllerAktif = null;
-    }
-    if (timerKetikAktif) {
-        clearInterval(timerKetikAktif);
-        timerKetikAktif = null;
-    }
-    if (idLoadingAktif) {
-        const loadingEl = document.getElementById(idLoadingAktif);
-        if (loadingEl) {
-            loadingEl.innerHTML = `
-                <img src="/img/dimsy_mascot.png" alt="Dimsy" class="msg-ai-avatar">
-                <div class="msg-ai-bubble text-muted fst-italic">Proses berpikir dihentikan oleh pengguna.</div>
-            `;
+function hitungBarisCSV(file) {
+    return new Promise((resolve) => {
+        if (!file.name.toLowerCase().endsWith(".csv")) {
+            resolve(null);
+            return;
         }
-        idLoadingAktif = null;
-    }
-    setModeLoadingTombol(false);
-}
-
-function scrollOtomatisKeBawah() {
-    const stream = document.getElementById("chatStream");
-    if (!stream) return;
-    stream.scrollTop = stream.scrollHeight;
-    requestAnimationFrame(() => {
-        stream.scrollTop = stream.scrollHeight;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const lines = String(e.target.result || "").split(/\r?\n/).filter(l => l.trim() !== "");
+            resolve(Math.max(0, lines.length - 1));
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsText(file);
     });
 }
 
-function renderRiwayatSidebar() {
-    const listEl = document.getElementById("chatHistoryList");
-    if (!listEl) return;
+async function tambahFileKeAntrean(fileList) {
+    const allowedExt = [".xlsx", ".csv"];
+    sembunyikanStatusUpload();
 
-    if (semuaSesiChat.length === 0) {
-        listEl.innerHTML = `<li class="text-muted px-2 py-1" style="font-size: 0.75rem;">Belum ada percakapan</li>`;
-        return;
+    for (const file of Array.from(fileList)) {
+        const lower = file.name.toLowerCase();
+        const valid = allowedExt.some(ext => lower.endsWith(ext));
+        if (!valid) {
+            tampilkanStatusUpload("error", `Format file "${file.name}" tidak didukung. Gunakan file .xlsx atau .csv.`);
+            continue;
+        }
+        const sudahAda = antreanFileUpload.some(item => item.file.name === file.name && item.file.size === file.size);
+        if (sudahAda) continue;
+
+        const jumlahBaris = await hitungBarisCSV(file);
+        antreanFileUpload.push({
+            id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            file: file,
+            baris: jumlahBaris
+        });
+    }
+    renderFileChips();
+}
+
+function handlePilihFile(event) {
+    if (event.target.files && event.target.files.length > 0) {
+        tambahFileKeAntrean(event.target.files);
+    }
+    event.target.value = "";
+}
+
+function hapusFileAntrean(idFile) {
+    antreanFileUpload = antreanFileUpload.filter(item => item.id !== idFile);
+    renderFileChips();
+}
+
+function renderFileChips() {
+    const wrap = document.getElementById("fileChipsWrap");
+    const btnSubmit = document.getElementById("btnSubmitUpload");
+    const hintText = document.getElementById("uploadHintText");
+
+    btnSubmit.disabled = antreanFileUpload.length === 0;
+
+    if (hintText) {
+        hintText.innerHTML = antreanFileUpload.length > 0
+            ? `<i class="bi bi-check2-square" style="color:#c2410c;"></i><span><strong>${antreanFileUpload.length} file</strong> siap divalidasi &amp; disimpan ke MySQL</span>`
+            : `<i class="bi bi-file-earmark-spreadsheet"></i><span>.xlsx atau .csv &bull; langsung tersimpan ke MySQL &amp; Data Sistem</span>`;
     }
 
-    const daftarUrut = [...semuaSesiChat].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
-
-    listEl.innerHTML = daftarUrut.map((sesi) => {
-        const isAktif = sesi.id === idSesiAktif;
-        const isMenuOpen = sesi.id === idSesiMenuTerbuka;
+    wrap.innerHTML = antreanFileUpload.map(item => {
+        const meta = item.baris !== null
+            ? `${item.baris} baris`
+            : formatUkuranFile(item.file.size);
         return `
-        <li class="dn-history-item ${isAktif ? 'active' : ''} ${isMenuOpen ? 'menu-open' : ''}"
-            onclick="bukaSesiRiwayat('${sesi.id}')">
-            <span class="dn-history-title" title="${escapeHtml(sesi.judul)}">${escapeHtml(sesi.judul)}</span>
-            <div class="dn-history-right">
-                ${sesi.pinned ? `<span class="dn-pin-badge" title="Disematkan"><i class="bi bi-pin"></i></span>` : ``}
-                <button type="button" class="dn-more-btn"
-                        onclick="bukaMenuRiwayat(event, '${sesi.id}')"
-                        title="Opsi lainnya">
-                    <i class="bi bi-three-dots-vertical"></i>
+            <div class="dn-file-chip">
+                <i class="bi bi-file-earmark-spreadsheet"></i>
+                <span>${escapeHtml(item.file.name)}</span>
+                <span class="dn-file-chip-meta">${escapeHtml(meta)}</span>
+                <button type="button" class="dn-file-chip-remove" onclick="hapusFileAntrean('${item.id}')" title="Hapus file">
+                    <i class="bi bi-x"></i>
                 </button>
             </div>
-        </li>`;
+        `;
     }).join("");
 }
 
-function bukaMenuRiwayat(event, idSesi) {
-    event.stopPropagation();
-    const menu = document.getElementById("dnHistoryContextMenu");
-
-    if (idSesiMenuTerbuka === idSesi && menu.classList.contains("is-open")) {
-        tutupMenuRiwayat();
-        return;
-    }
-
-    const sesi = semuaSesiChat.find(s => s.id === idSesi);
-    if (!sesi) return;
-
-    idSesiMenuTerbuka = idSesi;
-    document.getElementById("ctxPinLabel").textContent = sesi.pinned ? "Lepas Pin" : "Pin";
-    document.getElementById("ctxPinIcon").className = sesi.pinned ? "bi bi-pin-fill" : "bi bi-pin";
-
-    const rect = event.currentTarget.getBoundingClientRect();
-    const menuWidth = 178;
-    const menuHeight = 132;
-
-    let leftPos = rect.right - 16;
-    if (leftPos + menuWidth > window.innerWidth - 12) {
-        leftPos = window.innerWidth - menuWidth - 12;
-    }
-    let topPos = rect.bottom + 6;
-    if (topPos + menuHeight > window.innerHeight - 12) {
-        topPos = rect.top - menuHeight - 6;
-    }
-
-    menu.style.left = leftPos + "px";
-    menu.style.top = topPos + "px";
-    menu.classList.add("is-open");
-    renderRiwayatSidebar();
+function tampilkanStatusUpload(tipe, pesan) {
+    const el = document.getElementById("uploadStatusMsg");
+    el.className = "dn-upload-status " + (tipe === "success" ? "is-success" : "is-error");
+    const ikon = tipe === "success" ? "bi-check-circle-fill" : "bi-exclamation-triangle-fill";
+    el.innerHTML = `<i class="bi ${ikon}"></i><span>${escapeHtml(pesan)}</span>`;
 }
 
-function tutupMenuRiwayat() {
-    const menu = document.getElementById("dnHistoryContextMenu");
-    if (menu) menu.classList.remove("is-open");
-    if (idSesiMenuTerbuka !== null) {
-        idSesiMenuTerbuka = null;
-        renderRiwayatSidebar();
-    }
+function sembunyikanStatusUpload() {
+    const el = document.getElementById("uploadStatusMsg");
+    el.className = "dn-upload-status";
+    el.innerHTML = "";
 }
 
-function aksiMenuPin() {
-    if (!idSesiMenuTerbuka) return;
-    const sesi = semuaSesiChat.find(s => s.id === idSesiMenuTerbuka);
-    if (sesi) {
-        sesi.pinned = !sesi.pinned;
-        localStorage.setItem("dimsy_chat_sessions", JSON.stringify(semuaSesiChat));
-    }
-    tutupMenuRiwayat();
-    renderRiwayatSidebar();
-}
+async function prosesUploadData() {
+    if (antreanFileUpload.length === 0) return;
 
-function aksiMenuRename() {
-    if (!idSesiMenuTerbuka) return;
-    const sesi = semuaSesiChat.find(s => s.id === idSesiMenuTerbuka);
-    tutupMenuRiwayat();
-    if (!sesi) return;
+    const btnSubmit = document.getElementById("btnSubmitUpload");
+    const progressBox = document.getElementById("uploadProgressBox");
+    const progressFill = document.getElementById("uploadProgressFill");
+    const progressPct = document.getElementById("uploadProgressPct");
+    const progressLabel = document.getElementById("uploadProgressLabel");
 
-    idSesiModalRename = sesi.id;
-    judulAsliModalRename = sesi.judul || "";
+    btnSubmit.disabled = true;
+    sembunyikanStatusUpload();
+    progressBox.classList.add("is-visible");
+    progressFill.style.width = "35%";
+    progressPct.textContent = "35%";
+    progressLabel.textContent = "Mengunggah & menyimpan ke database MySQL...";
 
-    const modal = document.getElementById("dnRenameModal");
-    const input = document.getElementById("dnRenameInput");
-    input.value = judulAsliModalRename;
-    perbaruiCounterRename();
+    let suksesCount = 0;
+    let totalBarisMasuk = 0;
+    const errors = [];
 
-    modal.classList.add("is-open");
-    setTimeout(() => {
-        input.focus();
-        input.setSelectionRange(input.value.length, input.value.length);
-    }, 30);
-}
+    for (let i = 0; i < antreanFileUpload.length; i++) {
+        const item = antreanFileUpload[i];
+        const formData = new FormData();
+        formData.append("file_data", item.file);
 
-function perbaruiCounterRename() {
-    const input = document.getElementById("dnRenameInput");
-    const counter = document.getElementById("dnRenameCounter");
-    const saveBtn = document.getElementById("dnRenameSaveBtn");
-
-    const val = input.value;
-    counter.textContent = `${val.length}/128`;
-    const trimmed = val.trim();
-    saveBtn.disabled = !trimmed || trimmed === judulAsliModalRename.trim();
-}
-
-function handleKeyModalRename(event) {
-    if (event.key === "Enter") {
-        event.preventDefault();
-        const saveBtn = document.getElementById("dnRenameSaveBtn");
-        if (!saveBtn.disabled) simpanRenameModal();
-    } else if (event.key === "Escape") {
-        event.preventDefault();
-        tutupModalRename();
-    }
-}
-
-function simpanRenameModal() {
-    if (!idSesiModalRename) return;
-    const input = document.getElementById("dnRenameInput");
-    const namaBaru = input.value.trim();
-    if (!namaBaru) return;
-
-    const sesi = semuaSesiChat.find(s => s.id === idSesiModalRename);
-    if (sesi) {
-        sesi.judul = namaBaru.substring(0, 128);
-        localStorage.setItem("dimsy_chat_sessions", JSON.stringify(semuaSesiChat));
-    }
-    tutupModalRename();
-    renderRiwayatSidebar();
-}
-
-function tutupModalRename() {
-    const modal = document.getElementById("dnRenameModal");
-    if (modal) modal.classList.remove("is-open");
-    idSesiModalRename = null;
-}
-
-function aksiMenuHapus() {
-    if (!idSesiMenuTerbuka) return;
-    const targetId = idSesiMenuTerbuka;
-    tutupMenuRiwayat();
-    hapusSesiRiwayat(null, targetId);
-}
-
-function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, function(m) {
-        return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'}[m];
-    });
-}
-
-function renderKontenBubbleAI(teks, agentLabel = "") {
-    const lines = String(teks || "").split("\n");
-    const output = [];
-    let tableHeaders = [];
-    let tableRows = [];
-
-    const flushTable = () => {
-        if (tableHeaders.length === 0) return;
-        let html = `<div class="dn-table-box">`;
-        html += `<div class="dn-table-toolbar">`;
-        html += `<span class="dn-table-hint"><i class="bi bi-table"></i> Geser ke samping atau perbesar</span>`;
-        html += `<button type="button" class="dn-table-fs-btn" onclick="bukaModalTabelFullscreen(this)" title="Lihat tabel layar penuh"><i class="bi bi-arrows-fullscreen"></i><span>Layar Penuh</span></button>`;
-        html += `</div>`;
-        html += `<div class="dn-table-wrap"><table><thead><tr>`;
-        tableHeaders.forEach(h => {
-            html += `<th>${escapeHtml(h)}</th>`;
-        });
-        html += `</tr></thead>`;
-        if (tableRows.length > 0) {
-            html += `<tbody>`;
-            tableRows.forEach(row => {
-                html += `<tr>`;
-                for (let i = 0; i < tableHeaders.length; i++) {
-                    html += `<td>${escapeHtml(row[i] || "-")}</td>`;
-                }
-                html += `</tr>`;
+        try {
+            const res = await fetch(API_UPLOAD_URL, {
+                method: "POST",
+                body: formData
             });
-            html += `</tbody>`;
-        }
-        html += `</table></div></div>`;
-        output.push(html);
-        tableHeaders = [];
-        tableRows = [];
-    };
-
-    lines.forEach(line => {
-        const s = line.trim();
-        if (s.startsWith("|") && s.endsWith("|") && (s.match(/\|/g) || []).length >= 2) {
-            if (/^\|[\s:\-|]+\|$/.test(s)) {
-                return;
-            }
-            const cells = s.slice(1, -1).split("|").map(c => c.trim());
-            if (tableHeaders.length === 0) {
-                tableHeaders = cells;
+            const json = await res.json();
+            if (!res.ok || json.status !== "ok") {
+                errors.push(`${item.file.name}: ${json.message || "Gagal diproses."}`);
             } else {
-                tableRows.push(cells);
+                suksesCount++;
+                totalBarisMasuk += Number(json.total_baris || 0);
             }
-        } else {
-            flushTable();
-            output.push(escapeHtml(line));
+        } catch (err) {
+            errors.push(`${item.file.name}: ${err.message}`);
+        }
+
+        const pct = Math.round(((i + 1) / antreanFileUpload.length) * 100);
+        progressFill.style.width = `${pct}%`;
+        progressPct.textContent = `${pct}%`;
+    }
+
+    await sinkronStatusDatabase();
+
+    setTimeout(() => {
+        progressBox.classList.remove("is-visible");
+        progressFill.style.width = "0%";
+
+        if (suksesCount > 0) {
+            antreanFileUpload = [];
+            renderFileChips();
+            tampilkanStatusUpload(
+                "success",
+                `${suksesCount} file (${totalBarisMasuk.toLocaleString("id-ID")} baris) tersimpan di MySQL & muncul di Data Sistem.`
+            );
+        }
+        if (errors.length > 0) {
+            tampilkanStatusUpload("error", errors.join(" | "));
+            btnSubmit.disabled = antreanFileUpload.length === 0;
+        }
+    }, 350);
+}
+
+async function sinkronStatusDatabase() {
+    try {
+        const res = await fetch(API_STATUS_URL);
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json.status === "ok") {
+            riwayatUploadDb = Array.isArray(json.uploads) ? json.uploads : [];
+            renderDaftarDataSistem();
+        }
+    } catch (e) {
+        console.error(e);
+    }
+    const badge = document.getElementById("badgeJumlahData");
+    if (badge) badge.textContent = String(TOTAL_TABEL_SISTEM);
+}
+
+function renderDaftarDataSistem() {
+    const body = document.getElementById("daftarDataSistemBody");
+    if (!body) return;
+
+    let html = "";
+
+    if (riwayatUploadDb.length > 0) {
+        html += `<div class="dn-sys-section-label">Batch Upload Tersimpan di MySQL (${riwayatUploadDb.length})</div>`;
+        html += riwayatUploadDb.map(u => `
+            <div class="dn-sys-file-item">
+                <div class="dn-sys-file-left">
+                    <div class="dn-sys-file-ico"><i class="bi bi-file-earmark-spreadsheet"></i></div>
+                    <div style="min-width: 0;">
+                        <div class="dn-sys-file-name" title="${escapeHtml(u.nama_file)}">${escapeHtml(u.nama_file)}</div>
+                        <div class="dn-sys-file-meta">${Number(u.total_baris).toLocaleString("id-ID")} baris &bull; ${escapeHtml(u.uploaded_at)}</div>
+                    </div>
+                </div>
+                <span class="dn-sys-badge-ok">${escapeHtml(u.id_upload)}</span>
+            </div>
+        `).join("");
+    }
+
+    if (TABEL_MYSQL.length > 0) {
+        html += `<div class="dn-sys-section-label ${riwayatUploadDb.length > 0 ? "has-gap" : ""}">Tabel Aktif di MySQL dimsy (${TABEL_MYSQL.length})</div>`;
+        html += TABEL_MYSQL.map(tbl => `
+            <div class="dn-sys-file-item">
+                <div class="dn-sys-file-left">
+                    <div class="dn-sys-file-ico is-mysql"><i class="bi bi-table"></i></div>
+                    <div style="min-width: 0;">
+                        <div class="dn-sys-file-name is-mono" title="${escapeHtml(tbl.nama)}">${escapeHtml(tbl.nama)}</div>
+                        <div class="dn-sys-file-meta">${Number(tbl.baris).toLocaleString("id-ID")} baris &bull; Diperbarui ${escapeHtml(tbl.diperbarui)}</div>
+                    </div>
+                </div>
+                <span class="dn-sys-badge-ok">Aktif di MySQL</span>
+            </div>
+        `).join("");
+    }
+
+    if (!html) {
+        html = `
+            <div class="text-center py-4 text-muted" style="font-size: 0.84rem;">
+                <i class="bi bi-folder2-open d-block mb-2" style="font-size: 1.8rem; color: #d6d3d1;"></i>
+                Belum ada tabel di database atau file yang diunggah ke Data Sistem.
+            </div>
+        `;
+    }
+
+    body.innerHTML = html;
+}
+
+function bukaModalDataSistem() {
+    sinkronStatusDatabase();
+    renderDaftarDataSistem();
+    document.getElementById("modalDataSistem").classList.add("is-open");
+}
+function tutupModalDataSistem() {
+    document.getElementById("modalDataSistem").classList.remove("is-open");
+}
+
+function bukaModalPanduanAgent() {
+    document.getElementById("modalPanduanAgent").classList.add("is-open");
+}
+function tutupModalPanduanAgent() {
+    document.getElementById("modalPanduanAgent").classList.remove("is-open");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    sinkronStatusDatabase();
+
+    const uploadCard = document.getElementById("uploadCard");
+    ["dragenter", "dragover"].forEach(ev => {
+        uploadCard.addEventListener(ev, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadCard.classList.add("is-dragover");
+        });
+    });
+    ["dragleave", "drop"].forEach(ev => {
+        uploadCard.addEventListener(ev, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadCard.classList.remove("is-dragover");
+        });
+    });
+    uploadCard.addEventListener("drop", (e) => {
+        if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+            tambahFileKeAntrean(e.dataTransfer.files);
         }
     });
-    flushTable();
-
-    let htmlUtama = output
-        .join("\n")
-        .replace(/\n+<div class="dn-table-box">/g, '\n<div class="dn-table-box">')
-        .replace(/<\/div>\n+/g, '</div>\n');
-
-    if (agentLabel) {
-        htmlUtama += `<div class="msg-ai-agent-footer"><i class="bi bi-cpu"></i><span>${escapeHtml(agentLabel)}</span></div>`;
-    }
-    return htmlUtama;
-}
-
-function bukaModalTabelFullscreen(btnEl) {
-    const box = btnEl.closest(".dn-table-box");
-    const tableEl = box ? box.querySelector("table") : null;
-    const modal = document.getElementById("dnTableModal");
-    const body = document.getElementById("dnTableModalBody");
-    if (!tableEl || !modal || !body) return;
-
-    body.innerHTML = "";
-    body.appendChild(tableEl.cloneNode(true));
-    modal.classList.add("is-open");
-}
-
-function tutupModalTabelFullscreen() {
-    const modal = document.getElementById("dnTableModal");
-    if (modal) modal.classList.remove("is-open");
-}
+});
 
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-        tutupModalTabelFullscreen();
-    }
-});
-
-function tampilkanLoadingDimsy(idElemen) {
-    const stream = document.getElementById("chatStream");
-    const wrapper = document.getElementById("chatWrapper");
-
-    wrapper.classList.remove("is-welcome");
-    wrapper.classList.add("is-chatting");
-
-    const row = document.createElement("div");
-    row.id = idElemen;
-    row.className = "msg-ai-row";
-    row.innerHTML = `
-        <img src="/img/dimsy_mascot.png" alt="Dimsy" class="msg-ai-avatar is-jumping">
-        <div class="msg-ai-bubble">
-            <div class="thinking-box">
-                <span>Dimsy sedang berpikir</span>
-                <div class="thinking-dots">
-                    <span></span><span></span><span></span>
-                </div>
-            </div>
-        </div>
-    `;
-    stream.appendChild(row);
-    scrollOtomatisKeBawah();
-}
-
-function renderBubblePilihanLanjutan(grupContainer, saranList) {
-    if (!saranList || saranList.length === 0) return;
-
-    const followDiv = document.createElement("div");
-    followDiv.className = "followup-container";
-
-    const label = document.createElement("div");
-    label.className = "followup-label";
-    label.innerHTML = `<i class="bi bi-stars text-warning"></i> Kira-kira mau cek apa lagi?`;
-    followDiv.appendChild(label);
-
-    const wrap = document.createElement("div");
-    wrap.className = "followup-bubbles-wrap";
-
-    saranList.forEach(teksSaran => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "followup-bubble-btn";
-        btn.innerHTML = `<i class="bi bi-chat-dots text-danger"></i> <span>${escapeHtml(teksSaran)}</span>`;
-        btn.onclick = () => {
-            if (!sedangMemproses) pilihPrompt(teksSaran);
-        };
-        wrap.appendChild(btn);
-    });
-
-    followDiv.appendChild(wrap);
-    grupContainer.appendChild(followDiv);
-    scrollOtomatisKeBawah();
-}
-
-function tambahBubbleKeLayar(pengirim, teks, efekKetikSmooth = false, saranLanjutan = [], agentLabel = "") {
-    const stream = document.getElementById("chatStream");
-    const wrapper = document.getElementById("chatWrapper");
-
-    wrapper.classList.remove("is-welcome");
-    wrapper.classList.add("is-chatting");
-
-    if (pengirim === "user") {
-        // Hapus rekomendasi pertanyaan dari jawaban sebelumnya agar hanya muncul di paling bawah
-        stream.querySelectorAll(".followup-container").forEach(el => el.remove());
-
-        const row = document.createElement("div");
-        row.className = "msg-user-row";
-        row.innerHTML = `<div class="msg-user-bubble">${escapeHtml(teks)}</div>`;
-        stream.appendChild(row);
-        scrollOtomatisKeBawah();
-    } else {
-        const group = document.createElement("div");
-        group.className = "msg-ai-group";
-
-        const row = document.createElement("div");
-        row.className = "msg-ai-row";
-
-        const bubble = document.createElement("div");
-        bubble.className = "msg-ai-bubble";
-
-        row.innerHTML = `<img src="/img/dimsy_mascot.png" alt="Dimsy" class="msg-ai-avatar">`;
-        row.appendChild(bubble);
-        group.appendChild(row);
-        stream.appendChild(group);
-
-        if (!efekKetikSmooth) {
-            bubble.innerHTML = renderKontenBubbleAI(teks, agentLabel);
-            renderBubblePilihanLanjutan(group, saranLanjutan);
-            scrollOtomatisKeBawah();
-        } else {
-            let idx = 0;
-            const totalPanjang = teks.length;
-            const langkah = Math.max(8, Math.ceil(totalPanjang / 22));
-            timerKetikAktif = setInterval(() => {
-                idx += langkah;
-                if (idx >= totalPanjang) {
-                    bubble.innerHTML = renderKontenBubbleAI(teks, agentLabel);
-                    clearInterval(timerKetikAktif);
-                    timerKetikAktif = null;
-                    setModeLoadingTombol(false);
-                    renderBubblePilihanLanjutan(group, saranLanjutan);
-                } else {
-                    bubble.textContent = teks.substring(0, idx);
-                }
-                scrollOtomatisKeBawah();
-            }, 16);
-        }
-    }
-}
-
-function ambilRiwayatSesiAktif() {
-    const sesi = semuaSesiChat.find(s => s.id === idSesiAktif);
-    return sesi ? sesi.pesan_list : [];
-}
-
-function simpanPesanKeSesi(pertanyaan, jawaban, saranLanjutan = [], agentLabel = "") {
-    let sesi = semuaSesiChat.find(s => s.id === idSesiAktif);
-    if (!sesi) {
-        idSesiAktif = "sesi_" + Date.now();
-        sesi = {
-            id: idSesiAktif,
-            judul: pertanyaan.substring(0, 50),
-            pinned: false,
-            pesan_list: []
-        };
-        semuaSesiChat.unshift(sesi);
-    }
-
-    sesi.pesan_list.push({
-        pertanyaan: pertanyaan,
-        jawaban: jawaban,
-        agent_label: agentLabel,
-        saran_lanjutan: saranLanjutan
-    });
-
-    if (semuaSesiChat.length > 20) semuaSesiChat.pop();
-    localStorage.setItem("dimsy_chat_sessions", JSON.stringify(semuaSesiChat));
-    renderRiwayatSidebar();
-}
-
-function bukaSesiRiwayat(idSesi) {
-    tutupMenuRiwayat();
-    if (sedangMemproses) batalkanProsesBerpikir();
-    const sesi = semuaSesiChat.find(s => s.id === idSesi);
-    if (!sesi) return;
-
-    idSesiAktif = sesi.id;
-    const stream = document.getElementById("chatStream");
-    stream.innerHTML = "";
-
-    sesi.pesan_list.forEach((item, index) => {
-        tambahBubbleKeLayar("user", item.pertanyaan, false);
-        const saran = (index === sesi.pesan_list.length - 1) ? (item.saran_lanjutan || []) : [];
-        tambahBubbleKeLayar("ai", item.jawaban, false, saran, item.agent_label || "");
-    });
-
-    bersihkanInputTeks();
-    renderRiwayatSidebar();
-    scrollOtomatisKeBawah();
-}
-
-function hapusSesiRiwayat(event, idSesi) {
-    if (event) event.stopPropagation();
-    if (idSesiAktif === idSesi && sedangMemproses) batalkanProsesBerpikir();
-
-    semuaSesiChat = semuaSesiChat.filter(s => s.id !== idSesi);
-    localStorage.setItem("dimsy_chat_sessions", JSON.stringify(semuaSesiChat));
-
-    if (idSesiAktif === idSesi) {
-        resetChat();
-    } else {
-        renderRiwayatSidebar();
-    }
-}
-
-function autoResizeInput() {
-    const input = document.getElementById("chatInput");
-    const bar = document.getElementById("inputBarContainer");
-    const clearBtn = document.getElementById("btnClear");
-
-    if (input.value.trim() === "") {
-        bar.classList.remove("is-multiline", "is-expanded");
-        document.getElementById("iconExpandInput").className = "bi bi-arrows-angle-expand";
-        clearBtn.style.display = "none";
-        input.style.height = "auto";
-        input.style.overflowY = "hidden";
-        return;
-    }
-
-    clearBtn.style.display = "flex";
-    if (bar.classList.contains("is-expanded")) return;
-
-    input.style.height = "auto";
-    const maxNormalHeight = 120;
-
-    if (input.scrollHeight > maxNormalHeight) {
-        input.style.height = maxNormalHeight + "px";
-        input.style.overflowY = "auto";
-    } else {
-        input.style.height = input.scrollHeight + "px";
-        input.style.overflowY = "hidden";
-    }
-
-    if (input.scrollHeight > 34) {
-        bar.classList.add("is-multiline");
-    } else {
-        bar.classList.remove("is-multiline");
-    }
-}
-
-function toggleInputFull() {
-    const bar = document.getElementById("inputBarContainer");
-    const icon = document.getElementById("iconExpandInput");
-    const input = document.getElementById("chatInput");
-
-    bar.classList.toggle("is-expanded");
-    if (bar.classList.contains("is-expanded")) {
-        icon.className = "bi bi-arrows-angle-contract";
-    } else {
-        icon.className = "bi bi-arrows-angle-expand";
-        autoResizeInput();
-    }
-    input.focus();
-}
-
-function bersihkanInputTeks() {
-    const input = document.getElementById("chatInput");
-    const bar = document.getElementById("inputBarContainer");
-    const clearBtn = document.getElementById("btnClear");
-
-    input.value = "";
-    input.style.height = "auto";
-    input.style.overflowY = "hidden";
-    bar.classList.remove("is-multiline", "is-expanded");
-    document.getElementById("iconExpandInput").className = "bi bi-arrows-angle-expand";
-    clearBtn.style.display = "none";
-}
-
-function resetChat() {
-    tutupMenuRiwayat();
-    if (sedangMemproses) batalkanProsesBerpikir();
-    idSesiAktif = null;
-    bersihkanInputTeks();
-    document.getElementById("chatStream").innerHTML = "";
-    const wrapper = document.getElementById("chatWrapper");
-    wrapper.classList.remove("is-chatting");
-    wrapper.classList.add("is-welcome");
-    renderRiwayatSidebar();
-}
-
-function handleKeyDown(event) {
-    if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        if (!sedangMemproses) {
-            kirimPesanAI();
-        }
-    }
-}
-
-function isiPromptKeInput(teks) {
-    if (sedangMemproses) return;
-    const input = document.getElementById("chatInput");
-    input.value = teks;
-    autoResizeInput();
-    input.focus();
-    input.setSelectionRange(input.value.length, input.value.length);
-}
-
-function ubahSaranKePesanUser(teks) {
-    let s = String(teks || "").trim();
-    if (!s) return s;
-
-    if (/^mau\s+(?:saya|aku|dimsy)\s+/i.test(s)) {
-        s = s.replace(/^mau\s+(?:saya|aku|dimsy)\s+/i, "Tolong ").replace(/\?+$/, "");
-        return s.charAt(0).toUpperCase() + s.slice(1);
-    }
-    if (/^(?:apakah\s+)?(?:kamu|anda|owner)\s+(?:mau|ingin)\s+/i.test(s)) {
-        s = s.replace(/^(?:apakah\s+)?(?:kamu|anda|owner)\s+(?:mau|ingin)\s+/i, "Aku mau ").replace(/\?+$/, "");
-        return s;
-    }
-    if (/^(?:mau|ingin|perlu)\s+/i.test(s)) {
-        s = s.replace(/^(?:mau|ingin|perlu)\s+/i, "Aku mau ").replace(/\?+$/, "");
-        return s;
-    }
-
-    const adaKataTanya = /\b(?:apa|apakah|siapa|kapan|mana|dimana|di mana|berapa|bagaimana|gimana|kenapa|mengapa|kalau|jika|bisakah)\b/i.test(s);
-    if (s.endsWith("?") && !adaKataTanya) {
-        s = s.replace(/\?+$/, "");
-    }
-    return s;
-}
-
-function pilihPrompt(teks) {
-    if (sedangMemproses) return;
-    const input = document.getElementById("chatInput");
-    input.value = ubahSaranKePesanUser(teks);
-    kirimPesanAI();
-}
-
-const jedaWaktu = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-
-async function kirimPesanAI() {
-    if (sedangMemproses) return;
-
-    const input = document.getElementById("chatInput");
-    const pesanUser = input.value.trim();
-    if (!pesanUser) return;
-
-    const riwayatSebelumnya = ambilRiwayatSesiAktif();
-
-    tambahBubbleKeLayar("user", pesanUser, false);
-    bersihkanInputTeks();
-
-    setModeLoadingTombol(true);
-    idLoadingAktif = "loading_" + Date.now();
-    tampilkanLoadingDimsy(idLoadingAktif);
-
-    abortControllerAktif = new AbortController();
-
-    try {
-        const [res] = await Promise.all([
-            fetch(`${API_BASE}/api/chat`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    pesan: pesanUser,
-                    riwayat: riwayatSebelumnya
-                }),
-                signal: abortControllerAktif.signal
-            }),
-            jedaWaktu(250)
-        ]);
-        const data = await res.json();
-
-        const loadingEl = document.getElementById(idLoadingAktif);
-        if (loadingEl) loadingEl.remove();
-        idLoadingAktif = null;
-        abortControllerAktif = null;
-
-        const saranList = data.saran_lanjutan || [];
-        const agentLabel = data.agent_label || "";
-        simpanPesanKeSesi(pesanUser, data.jawaban, saranList, agentLabel);
-        tambahBubbleKeLayar("ai", data.jawaban, true, saranList, agentLabel);
-    } catch (err) {
-        if (err.name === "AbortError") {
-            return;
-        }
-        const loadingEl = document.getElementById(idLoadingAktif);
-        if (loadingEl) loadingEl.remove();
-        idLoadingAktif = null;
-        abortControllerAktif = null;
-        setModeLoadingTombol(false);
-
-        const pesanError = "Server AI belum merespons. Pastikan terminal uvicorn menyala di port 8000 (tekan Enter di terminal jika ter-pause).";
-        tambahBubbleKeLayar("ai", pesanError, false, [], "");
-        simpanPesanKeSesi(pesanUser, pesanError, [], "");
-    }
-}
-
-document.addEventListener("click", () => {
-    tutupMenuRiwayat();
-    tutupPanelExpo();
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-    renderRiwayatSidebar();
-    const listEl = document.getElementById("chatHistoryList");
-    if (listEl) {
-        listEl.addEventListener("scroll", tutupMenuRiwayat);
+        tutupModalDataSistem();
+        tutupModalPanduanAgent();
     }
 });
 </script>

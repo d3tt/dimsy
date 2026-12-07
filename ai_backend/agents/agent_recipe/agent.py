@@ -1,133 +1,39 @@
-import datetime
-import math
-import os
 import re
-import sys
 from decimal import Decimal
-from typing import Dict, List, Optional
+from typing import List, Optional
 
-import pandas as pd
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_core.tools import tool
 from langchain_groq import ChatGroq
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
-from ai_backend.config_api import GROQ_API_KEY, GROQ_MODEL, TIMEOUT_DETIK
-from ai_backend.data_loader import (
-    cari_file_data,
-    muat_data_produk,
-    muat_komposisi_produk,
-    muat_stok_gudang,
+from ai_backend.agents.agent_recipe.core.expert_system import (
+    RESPONSE_KEYS,
+    build_graph,
+    diagnose,
+    max_batches,
+    scale_recipe,
+    simulasi_stok_manual,
 )
+from ai_backend.agents.agent_recipe.core.knowledge_base import (
+    DatabaseKnowledgeBase,
+    Recipe,
+    fmt,
+    has_product_hint,
+    num,
+    parse_stok_manual_user,
+    resolve_product,
+    rule_parse,
+)
+from ai_backend.config_api import GROQ_API_KEY, GROQ_MODEL, TIMEOUT_DETIK
 from ai_backend.prompts import bersihkan_format_jawaban, susun_prompt_agent
 
-DIR_RECIPE = os.path.dirname(os.path.abspath(__file__))
-DIR_CORE = os.path.join(DIR_RECIPE, "core")
-if DIR_CORE not in sys.path:
-    sys.path.insert(0, DIR_CORE)
-
-import recipe_management_agent as _rma  # type: ignore
-
-
-def _to_decimal(val) -> Optional[Decimal]:
-    if val is None or (isinstance(val, float) and pd.isna(val)):
-        return None
-    if isinstance(val, Decimal):
-        return val
-    if isinstance(val, (int, float)):
-        return Decimal(str(val))
-    return _rma.parse_num(val)
-
-
-def _to_date(val) -> Optional[datetime.date]:
-    if val is None or (isinstance(val, float) and pd.isna(val)):
-        return None
-    if isinstance(val, (datetime.datetime, pd.Timestamp)):
-        return val.date()
-    if isinstance(val, datetime.date):
-        return val
-    return _rma.parse_date(str(val))
-
-
-class DatabaseKnowledgeBase(_rma.KnowledgeBase):
-    """Adaptor KnowledgeBase Richie yang memuat data dari MySQL 'dimsy' via data_loader."""
-
-    def __init__(self, source: str = "mysql://dimsy"):
-        self.source = source
-        self.recipes: dict[str, _rma.Recipe] = {}
-        self.stock: dict[str, _rma.StockItem] = {}
-        self.load_warnings: list[str] = []
-        self._load()
-
-    def _load(self) -> None:
-        try:
-            df_prod = muat_data_produk()
-            df_stok = muat_stok_gudang()
-            df_komp = muat_komposisi_produk()
-        except Exception:
-            path_excel = cari_file_data("komposisi_produk")
-            xl = pd.ExcelFile(path_excel)
-            df_prod = xl.parse("fix_data_produk")
-            df_stok = xl.parse("stok_gudang_dummy")
-            df_komp = xl.parse("komposisi_produk")
-
-        catalog = {
-            str(r["id_produk"]).strip(): r
-            for _, r in df_prod.iterrows()
-            if pd.notna(r.get("id_produk"))
-        }
-
-        for _, r in df_stok.iterrows():
-            bid = str(r.get("id_bahan") or "").strip()
-            if not bid or bid.lower() == "nan":
-                continue
-            self.stock[bid] = _rma.StockItem(
-                ingredient_id=bid,
-                name=str(r.get("nama_bahan_baku") or "").strip(),
-                category=str(r.get("kategori") or "").strip(),
-                stock=_to_decimal(r.get("stok_aktual")),
-                unit=str(r.get("satuan") or "").strip(),
-                minimum=_to_decimal(r.get("stok_minimum")) or Decimal(0),
-                updated=_to_date(r.get("update_terakhir")),
-            )
-
-        for _, r in df_komp.iterrows():
-            pid = str(r.get("id_produk") or "").strip()
-            if not pid or pid.lower() == "nan":
-                continue
-            if pid not in self.recipes:
-                self.recipes[pid] = _rma.Recipe(
-                    product_id=pid,
-                    name=str(r.get("nama_produk") or "").strip(),
-                    series=str(r.get("kategori_produk") or "").strip(),
-                    package=str(r.get("paket_produk") or "-").strip(),
-                    yield_pcs=_to_decimal(r.get("isi_produk")) or Decimal(1),
-                )
-            qty = _to_decimal(r.get("jumlah_pemakaian"))
-            if qty is None:
-                continue
-            self.recipes[pid].lines.append(
-                _rma.RecipeLine(
-                    ingredient_id=str(r.get("id_bahan") or "").strip(),
-                    ingredient=str(r.get("nama_bahan") or "").strip(),
-                    group=str(r.get("kelompok_hpp") or "").strip(),
-                    qty=qty,
-                    unit=str(r.get("satuan_pemakaian") or "").strip(),
-                    note=str(r.get("keterangan") or "").strip(),
-                )
-            )
-
-        for pid, rec in self.recipes.items():
-            if pid not in catalog:
-                self.load_warnings.append(f"{pid} ada di komposisi tapi tidak di katalog produk")
-
-
 _KB = DatabaseKnowledgeBase()
+_RMA_GRAPH = build_graph(_KB)
 
 
 def _cari_resep_fleksibel(nama_produk: str, isi: Optional[int] = None, paket: Optional[str] = None) -> dict:
-    """Mencocokkan nama menu dari pertanyaan user ke daftar resep di KnowledgeBase."""
     q = re.sub(r"\s+", " ", str(nama_produk or "").strip())
     if not q:
         return {
@@ -135,7 +41,7 @@ def _cari_resep_fleksibel(nama_produk: str, isi: Optional[int] = None, paket: Op
             "message": "Sebutkan nama menu yang ingin dicek resep atau kebutuhan bahannya, misalnya 'Dimsum Original Premium isi 6' atau 'Dimsum Mentai Original isi 4'.",
         }
 
-    if q.lower() in {"dimsum", "dimsum ayam", "siomay", "siomay ayam"}:
+    if q.lower() in {"dimsum", "dimsum ayam"}:
         contoh = [
             "• Dimsum Original Premium (isi 6 / 8 / 10 / 16 pcs)",
             "• Dimsum Original Reguler Paket A (isi 4 pcs) / Paket B (isi 5 pcs)",
@@ -150,15 +56,13 @@ def _cari_resep_fleksibel(nama_produk: str, isi: Optional[int] = None, paket: Op
             ),
         }
 
-    parsed = _rma.rule_parse(
-        f"{q} {'isi ' + str(isi) if isi else ''} {'paket ' + paket if paket else ''}"
-    )
+    parsed = rule_parse(f"{q} {'isi ' + str(isi) if isi else ''} {'paket ' + paket if paket else ''}")
     if isi is not None:
         parsed.isi = isi
     if paket:
         parsed.paket_label = paket.upper()
 
-    res = _rma.resolve_product(_KB, parsed)
+    res = resolve_product(_KB, parsed)
     if res["status"] == "ok":
         return {"status": "ok", "recipe": _KB.recipe(res["product_id"])}
 
@@ -181,75 +85,65 @@ def _cari_resep_fleksibel(nama_produk: str, isi: Optional[int] = None, paket: Op
     }
 
 
-def _konversi_satuan_stok(nilai: Decimal, satuan_input: str, satuan_resep: str) -> Optional[Decimal]:
-    u_in = satuan_input.lower().strip()
-    u_rec = satuan_resep.lower().strip()
-    alias = {
-        "kilogram": "kg", "kilo": "kg", "gr": "gram", "g": "gram",
-        "l": "liter", "buah": "pcs", "biji": "pcs",
-    }
-    u_in = alias.get(u_in, u_in)
-    u_rec = alias.get(u_rec, u_rec)
-
-    if u_in == u_rec:
-        return nilai
-    konv = {
-        ("kg", "gram"): Decimal(1000),
-        ("gram", "kg"): Decimal("0.001"),
-        ("liter", "ml"): Decimal(1000),
-        ("ml", "liter"): Decimal("0.001"),
-    }
-    if (u_in, u_rec) in konv:
-        return nilai * konv[(u_in, u_rec)]
-    return None
-
-
-def _parse_stok_manual_user(teks: str) -> Dict[str, tuple]:
-    """
-    Mengekstrak input stok manual dari user, misalnya:
-    'Stok saya ayam 2 kg, kulit dimsum 150 pcs' -> {id_bahan: (nama_bahan, qty_dalam_satuan_resep, unit_resep)}
-    """
-    low = teks.lower()
-    low = low.replace("daging ayam", "daging paha giling").replace("ayam giling", "daging paha giling")
-    if "ayam" in low and "daging" not in low:
-        low = re.sub(r"\bayam\b", "daging paha giling", low)
-
-    pat = r"([a-z\s]{2,35}?)\s+(\d+(?:[.,]\d+)?)\s*(kilogram|kilo|kg|gram|gr|g|liter|ml|l|pcs|buah|butir|pack|botol|bungkus|lembar|pasang|ikat|papan)\b"
-    hasil: Dict[str, tuple] = {}
-
-    for m in re.finditer(pat, low):
-        kandidat_nama = re.sub(r"\b(stok|saya|punya|ada|kalau|jika|dengan|dan|sebanyak)\b", " ", m.group(1)).strip()
-        if not kandidat_nama:
-            continue
-        jumlah = _to_decimal(m.group(2))
-        satuan = m.group(3)
-        if jumlah is None or jumlah <= 0:
-            continue
-
-        toks = set(re.findall(r"[a-z]+", kandidat_nama))
-        if not toks:
-            continue
-
-        cocok_list = []
-        for bid, st in _KB.stock.items():
-            st_toks = set(re.findall(r"[a-z]+", st.name.lower()))
-            skor = len(toks & st_toks) / len(toks)
-            if skor >= 0.5:
-                cocok_list.append((skor, st))
-
-        cocok_list.sort(key=lambda x: -x[0])
-        for _, st in cocok_list[:2]:
-            qty_konv = _konversi_satuan_stok(jumlah, satuan, st.unit)
-            if qty_konv is not None:
-                hasil[st.ingredient_id] = (st.name, qty_konv, st.unit)
-
-    return hasil
-
-
 # =====================================================================
-# 4 LANGCHAIN TOOLS (Info Resep, Hitung Kebutuhan Bahan,
-#                    Cek Kelayakan Stok Gudang, Simulasi Stok Manual)
+# 5 LANGCHAIN TOOLS (Overview, Info Resep, Hitung Bahan, Kelayakan, Simulasi)
 # =====================================================================
+@tool
+def tool_kapasitas_menu_hari_ini(
+    kategori: Optional[str] = None,
+    hanya_belum_bisa: bool = False,
+) -> str:
+    """
+    [Fitur Overview - Kapasitas Menu Hari Ini] Menampilkan daftar kapasitas produksi maksimal (paket)
+    dan bahan pembatas untuk seluruh menu hari ini atau berdasarkan kategori tertentu
+    (misal 'Favorit Goreng', 'Premium Series', 'Reguler Series', 'Family Series').
+    """
+    data = ambil_overview_resep()
+    if not data:
+        return "Data kapasitas produksi menu hari ini belum tersedia."
+
+    hasil = data
+    if kategori and str(kategori).strip():
+        q_kat = str(kategori).lower().strip()
+        cocok = [m for m in data if q_kat in m["series"].lower()]
+        if cocok:
+            hasil = cocok
+        else:
+            daftar_kat = sorted({m["series"] for m in data})
+            return f"Kategori '{kategori}' tidak ditemukan. Kategori yang tersedia: {', '.join(daftar_kat)}."
+
+    if hanya_belum_bisa:
+        hasil = [m for m in hasil if m["max_paket"] == 0]
+        if not hasil:
+            return "Semua menu pada kategori tersebut saat ini bisa diproduksi (tidak ada yang 0 paket)."
+
+    hasil = sorted(hasil, key=lambda x: (-x["max_paket"], x["name"]))
+
+    hitung_lim = {}
+    for m in hasil:
+        for l in m["limiting"]:
+            hitung_lim[l] = hitung_lim.get(l, 0) + 1
+    top_lim = sorted(hitung_lim.items(), key=lambda x: -x[1])[:3]
+
+    judul = (
+        f"Kapasitas produksi menu hari ini untuk kategori {hasil[0]['series']} ({len(hasil)} varian):"
+        if kategori and hasil
+        else f"Rekap kapasitas produksi {len(hasil)} menu hari ini (diurutkan dari yang paling siap diproduksi):"
+    )
+    baris = [
+        judul + "\n",
+        "| Menu | Isi | Maks Produksi | Bahan Pembatas |",
+        "| --- | --- | --- | --- |",
+    ]
+    for m in hasil[:15]:
+        lim_txt = ", ".join(m["limiting"]) if m["limiting"] else "-"
+        baris.append(f"| {m['name']} | {m['yield_pcs']} pcs | {fmt(m['max_paket'], 0)} paket | {lim_txt} |")
+
+    if top_lim:
+        ringk_lim = ", ".join(f"{nama} ({jml} menu)" for nama, jml in top_lim)
+        baris.append(f"\nBahan pembatas paling sering muncul: {ringk_lim}.")
+    return "\n".join(baris)
+
 
 @tool
 def tool_info_resep_produk(
@@ -257,20 +151,15 @@ def tool_info_resep_produk(
     isi: Optional[int] = None,
     paket: Optional[str] = None,
 ) -> str:
-    """
-    [Fitur 1 - Informasi Resep & Takaran] Menampilkan daftar bahan baku, takaran per paket,
-    dan jumlah pcs yang dihasilkan untuk satu varian menu Dapoyumya.
-    """
+    """[Fitur 1 - Informasi Resep & Takaran] Menampilkan bahan, takaran per paket, dan isi pcs satu menu."""
     cari = _cari_resep_fleksibel(nama_produk, isi=isi, paket=paket)
     if cari["status"] != "ok":
         return cari["message"]
 
-    rec: _rma.Recipe = cari["recipe"]
-    baris = [
-        f"Resep standar {rec.label} (menghasilkan {int(rec.yield_pcs)} pcs per paket):\n"
-    ]
+    rec: Recipe = cari["recipe"]
+    baris = [f"Resep standar {rec.label} (menghasilkan {int(rec.yield_pcs)} pcs per paket):\n"]
     for idx, ln in enumerate(rec.lines, start=1):
-        baris.append(f"{idx}. {ln.ingredient}: {_rma.fmt(ln.qty)} {ln.unit}")
+        baris.append(f"{idx}. {ln.ingredient}: {fmt(ln.qty)} {ln.unit}")
 
     if cari.get("varian_lain"):
         baris.append(
@@ -289,10 +178,7 @@ def tool_hitung_kebutuhan_bahan(
     isi: Optional[int] = None,
     paket: Optional[str] = None,
 ) -> str:
-    """
-    [Fitur 2 - Kalkulasi Kebutuhan Bahan Produksi] Menghitung rincian takaran seluruh bahan baku
-    yang dibutuhkan untuk memproduksi target jumlah tertentu ('pcs' atau 'paket').
-    """
+    """[Fitur 2 - Kalkulasi Kebutuhan Bahan Produksi] Menghitung takaran bahan untuk target pcs/paket."""
     if target_qty <= 0:
         return "Target jumlah produksi harus lebih dari 0."
 
@@ -300,24 +186,24 @@ def tool_hitung_kebutuhan_bahan(
     if cari["status"] != "ok":
         return cari["message"]
 
-    rec: _rma.Recipe = cari["recipe"]
+    rec: Recipe = cari["recipe"]
     unit_norm = "paket" if str(target_unit).lower().strip() in ("paket", "porsi", "box", "pack") else "pcs"
-    sc = _rma.scale_recipe(rec, Decimal(str(target_qty)), unit_norm)
+    sc = scale_recipe(rec, Decimal(str(target_qty)), unit_norm)
 
     baris = [
-        f"Kebutuhan bahan baku untuk memproduksi {_rma.fmt(target_qty)} {unit_norm} "
-        f"({_rma.fmt(int(round(sc['target_pcs'])), 0)} pcs) {rec.label}:\n"
-        f"• Faktor skala resep: {_rma.fmt(sc['factor'], 2)}x dari resep standar ({int(rec.yield_pcs)} pcs/paket)\n"
+        f"Kebutuhan bahan baku untuk memproduksi {fmt(target_qty)} {unit_norm} "
+        f"({fmt(int(round(sc['target_pcs'])), 0)} pcs) {rec.label}:\n"
+        f"• Faktor skala resep: {fmt(sc['factor'], 2)}x dari resep standar ({int(rec.yield_pcs)} pcs/paket)\n"
     ]
     for idx, item in enumerate(sc["items"], start=1):
+        st = _KB.stock.get(item["ingredient_id"])
+        stok_info = f", stok gudang {fmt(st.stock)} {st.unit}" if (st and st.stock is not None) else ""
         baris.append(
-            f"{idx}. {item['ingredient']}: {_rma.fmt(item['need'])} {item['unit']} "
-            f"(standar {_rma.fmt(item['std_qty'])} {item['unit']}/paket)"
+            f"{idx}. {item['ingredient']}: butuh {fmt(item['need'])} {item['unit']} "
+            f"(standar {fmt(item['std_qty'])} {item['unit']}/paket{stok_info})"
         )
 
-    baris.append(
-        "\nCatatan: Bahan satuan kemasan/lembar (seperti kulit dimsum dan box) otomatis dibulatkan ke atas."
-    )
+    baris.append("\nCatatan: Bahan satuan kemasan/lembar (seperti kulit dimsum dan box) otomatis dibulatkan ke atas.")
     return "\n".join(baris)
 
 
@@ -329,26 +215,18 @@ def tool_cek_kelayakan_produksi_gudang(
     isi: Optional[int] = None,
     paket: Optional[str] = None,
 ) -> str:
-    """
-    [Fitur 3A - Cek Kelayakan Produksi dari Stok Gudang] Mengecek berapa paket & pcs maksimum
-    satu menu yang bisa diproduksi berdasarkan stok gudang saat ini, bahan pembatas utamanya,
-    serta kecukupan seluruh bahan baku di gudang untuk target produksi tertentu.
-    """
+    """[Fitur 3A - Cek Kelayakan Produksi dari Stok Gudang] Menghitung maks paket/pcs & bahan pembatas."""
     cari = _cari_resep_fleksibel(nama_produk, isi=isi, paket=paket)
     if cari["status"] != "ok":
         return cari["message"]
 
-    rec: _rma.Recipe = cari["recipe"]
+    rec: Recipe = cari["recipe"]
     unit_norm = "paket" if str(target_unit).lower().strip() in ("paket", "porsi", "box", "pack") else "pcs"
-    target_scaled = (
-        _rma.scale_recipe(rec, Decimal(str(target_qty)), unit_norm)
-        if target_qty and target_qty > 0
-        else None
-    )
+    target_scaled = scale_recipe(rec, Decimal(str(target_qty)), unit_norm) if target_qty and target_qty > 0 else None
 
-    mx = _rma.max_batches(rec, _KB, use_safety=False)
-    mx_safe = _rma.max_batches(rec, _KB, use_safety=True)
-    findings, _ = _rma.diagnose(rec, _KB, mx, target_scaled)
+    mx = max_batches(rec, _KB, use_safety=False)
+    mx_safe = max_batches(rec, _KB, use_safety=True)
+    findings, _ = diagnose(rec, _KB, mx, target_scaled)
 
     pembatas = ", ".join(l.ingredient for l in mx["limiting"])
     maks_pcs = mx["max_paket"] * int(rec.yield_pcs)
@@ -356,8 +234,8 @@ def tool_cek_kelayakan_produksi_gudang(
 
     baris = [
         f"Hasil pengecekan kelayakan produksi {rec.label} berdasarkan stok gudang saat ini:\n",
-        f"• Kapasitas produksi maksimum (habiskan stok): {_rma.fmt(mx['max_paket'], 0)} paket ({_rma.fmt(maks_pcs, 0)} pcs)",
-        f"• Kapasitas produksi aman (menjaga batas stok minimum): {_rma.fmt(mx_safe['max_paket'], 0)} paket ({_rma.fmt(aman_pcs, 0)} pcs)",
+        f"• Kapasitas produksi maksimum (habiskan stok): {fmt(mx['max_paket'], 0)} paket ({fmt(maks_pcs, 0)} pcs)",
+        f"• Kapasitas produksi aman (menjaga batas stok minimum): {fmt(mx_safe['max_paket'], 0)} paket ({fmt(aman_pcs, 0)} pcs)",
         f"• Bahan pembatas utama: {pembatas}",
     ]
 
@@ -372,19 +250,16 @@ def tool_cek_kelayakan_produksi_gudang(
             else "BELUM CUKUP (ada bahan yang kurang)"
         )
         baris.append(
-            f"• Status untuk target {_rma.fmt(target_qty)} {unit_norm} ({_rma.fmt(int(round(target_scaled['target_pcs'])), 0)} pcs): {status_target}"
+            f"• Status untuk target {fmt(target_qty)} {unit_norm} ({fmt(int(round(target_scaled['target_pcs'])), 0)} pcs): {status_target}"
         )
 
     need_by_id = {i["ingredient_id"]: Decimal(str(i["need"])) for i in target_scaled["items"]} if target_scaled else {}
-    urut_bahan = sorted(
-        mx["rows"],
-        key=lambda r: (not r["ratio"].is_finite(), r["ratio"]),
-    )
+    urut_bahan = sorted(mx["rows"], key=lambda r: (not r["ratio"].is_finite(), r["ratio"]))
 
     if target_scaled:
         baris.append(
             f"\nRincian kecukupan seluruh {len(urut_bahan)} bahan untuk target "
-            f"{_rma.fmt(target_qty)} {unit_norm} ({_rma.fmt(int(round(target_scaled['target_pcs'])), 0)} pcs):"
+            f"{fmt(target_qty)} {unit_norm} ({fmt(int(round(target_scaled['target_pcs'])), 0)} pcs):"
         )
         baris.append("| Bahan | Stok Gudang | Kebutuhan | Status |")
         baris.append("| --- | --- | --- | --- |")
@@ -394,16 +269,12 @@ def tool_cek_kelayakan_produksi_gudang(
             stok_val = st.stock if st and st.stock is not None else None
             butuh_val = need_by_id.get(ln.ingredient_id, Decimal(0))
             if stok_val is None:
-                status_str = "Data stok kosong"
-                stok_txt = "-"
+                status_str, stok_txt = "Data stok kosong", "-"
             elif stok_val >= butuh_val:
-                status_str = "Cukup"
-                stok_txt = f"{_rma.fmt(stok_val)} {ln.unit}"
+                status_str, stok_txt = "Cukup", f"{fmt(stok_val)} {ln.unit}"
             else:
-                kurang = butuh_val - stok_val
-                status_str = f"Kurang {_rma.fmt(kurang)} {ln.unit}"
-                stok_txt = f"{_rma.fmt(stok_val)} {ln.unit}"
-            baris.append(f"| {ln.ingredient} | {stok_txt} | {_rma.fmt(butuh_val)} {ln.unit} | {status_str} |")
+                status_str, stok_txt = f"Kurang {fmt(butuh_val - stok_val)} {ln.unit}", f"{fmt(stok_val)} {ln.unit}"
+            baris.append(f"| {ln.ingredient} | {stok_txt} | {fmt(butuh_val)} {ln.unit} | {status_str} |")
     else:
         baris.append(f"\nRincian kecukupan seluruh {len(urut_bahan)} bahan di stok gudang:")
         baris.append("| Bahan | Stok Gudang | Butuh/Paket | Cukup Untuk |")
@@ -414,7 +285,7 @@ def tool_cek_kelayakan_produksi_gudang(
             stok_val = st.stock if st and st.stock is not None else Decimal(0)
             maks_pkt_bhn = int(r["ratio"].to_integral_value(rounding="ROUND_FLOOR")) if r["ratio"].is_finite() else 0
             baris.append(
-                f"| {ln.ingredient} | {_rma.fmt(stok_val)} {ln.unit} | {_rma.fmt(ln.qty)} {ln.unit} | {_rma.fmt(maks_pkt_bhn, 0)} paket |"
+                f"| {ln.ingredient} | {fmt(stok_val)} {ln.unit} | {fmt(ln.qty)} {ln.unit} | {fmt(maks_pkt_bhn, 0)} paket |"
             )
 
     catatan_penting = [f["message"] for f in findings if f["severity"] in ("KRITIS", "PERINGATAN")]
@@ -431,64 +302,30 @@ def tool_simulasi_produksi_stok_manual(
     daftar_stok_teks: str,
     nama_produk: Optional[str] = None,
 ) -> str:
-    """
-    [Fitur 3B - Simulasi Produksi dari Stok yang Disebutkan User] Menghitung berapa maksimal
-    paket dan pcs yang bisa dibuat apabila Owner menyebutkan jumlah bahan yang tersedia secara manual
-    (misalnya: 'Stok saya ayam 2 kg, kulit dimsum 150 pcs. Bisa buat dimsum berapa?').
-    """
-    stok_user = _parse_stok_manual_user(daftar_stok_teks)
-    if not stok_user:
-        return (
-            "Sebutkan jumlah dan satuan bahan yang tersedia secara jelas, misalnya: "
-            "'Stok saya daging ayam 2 kg, kulit dimsum 150 pcs. Bisa buat Dimsum Original Premium berapa?'"
-        )
+    """[Fitur 3B - Simulasi Produksi dari Stok Manual] Menghitung kapasitas maksimal dari bahan yang disebutkan user."""
+    hasil = simulasi_stok_manual(_KB, {"daftar_stok_teks": daftar_stok_teks, "nama_produk": nama_produk})
+    if hasil["status"] != "ok":
+        return hasil["error"]["message"]
 
-    kandidat_resep: List[_rma.Recipe] = []
-    if nama_produk:
-        cari = _cari_resep_fleksibel(nama_produk)
-        if cari["status"] == "ok":
-            kandidat_resep = [cari["recipe"]]
-
-    if not kandidat_resep:
-        for pid in ("PROD-001", "PROD-002", "PROD-008"):
-            if pid in _KB.recipes:
-                kandidat_resep.append(_KB.recipes[pid])
-
-    rec = kandidat_resep[0]
-    batas_per_bahan = []
-    for ln in rec.lines:
-        if ln.ingredient_id in stok_user:
-            nama_b, qty_ada, sat = stok_user[ln.ingredient_id]
-            rasio = qty_ada / ln.qty if ln.qty > 0 else Decimal(0)
-            maks_pkt = int(rasio.to_integral_value(rounding="ROUND_FLOOR"))
-            maks_pcs = maks_pkt * int(rec.yield_pcs)
-            batas_per_bahan.append((maks_pcs, maks_pkt, nama_b, qty_ada, sat, ln.qty))
-
-    if not batas_per_bahan:
-        return (
-            f"Bahan yang disebutkan belum cocok dengan komposisi {rec.label}. "
-            "Coba sebutkan bahan utama seperti daging ayam (kg/gram) dan kulit dimsum (pcs)."
-        )
-
-    batas_per_bahan.sort(key=lambda x: x[0])
-    min_pcs, min_pkt, pembatas_nama, pembatas_qty, pembatas_sat, _ = batas_per_bahan[0]
-
+    d = hasil["data"]
+    lim = d["limiting"][0]
     baris = [
-        f"Simulasi kapasitas produksi untuk {rec.label} berdasarkan bahan yang kamu sebutkan:\n",
-        f"• Maksimal bisa diproduksi: {_rma.fmt(min_pkt, 0)} paket ({_rma.fmt(min_pcs, 0)} pcs)",
-        f"• Bahan pembatas utama: {pembatas_nama} (tersedia {_rma.fmt(pembatas_qty)} {pembatas_sat}, cukup untuk {_rma.fmt(min_pcs, 0)} pcs)\n",
-        "Perbandingan kecukupan tiap bahan yang disebutkan:"
+        f"Simulasi kapasitas produksi untuk {d['label']} berdasarkan bahan yang kamu sebutkan:\n",
+        f"• Maksimal bisa diproduksi: {fmt(d['max_paket'], 0)} paket ({fmt(d['max_pcs'], 0)} pcs)",
+        f"• Bahan pembatas utama: {lim['ingredient']} (tersedia {fmt(lim['available'])} {lim['unit']}, cukup untuk {fmt(lim['max_pcs'], 0)} pcs)\n",
+        "Perbandingan kecukupan tiap bahan yang disebutkan:",
     ]
-    for m_pcs, m_pkt, nm, q_ada, sat, q_pkt in batas_per_bahan:
+    for m in d["matched"]:
         baris.append(
-            f"• {nm}: tersedia {_rma.fmt(q_ada)} {sat} (kebutuhan {_rma.fmt(q_pkt)} {sat}/paket) — cukup untuk {_rma.fmt(m_pkt, 0)} paket ({_rma.fmt(m_pcs, 0)} pcs)"
+            f"• {m['ingredient']}: tersedia {fmt(m['available'])} {m['unit']} "
+            f"(kebutuhan {fmt(m['per_paket'])} {m['unit']}/paket) — cukup untuk {fmt(m['max_paket'], 0)} paket ({fmt(m['max_pcs'], 0)} pcs)"
         )
-
     baris.append("\nCatatan: Perhitungan ini berasumsi bahan pelengkap dan kemasan lainnya tersedia mencukupi.")
     return "\n".join(baris)
 
 
 TOOLS_RECIPE = [
+    tool_kapasitas_menu_hari_ini,
     tool_info_resep_produk,
     tool_hitung_kebutuhan_bahan,
     tool_cek_kelayakan_produksi_gudang,
@@ -496,20 +333,21 @@ TOOLS_RECIPE = [
 ]
 
 SYSTEM_PROMPT_RECIPE = susun_prompt_agent(
-    nama_agent="Manajemen Resep, Takaran Bahan & Kelayakan Produksi",
+    nama_agent="Agent Recipe",
     peran_agent=(
-        "- Menampilkan rincian komposisi bahan baku dan takaran standar untuk setiap varian menu Dapoyumya.\n"
-        "- Menghitung kebutuhan bahan baku secara presisi berdasarkan target jumlah produksi (dalam satuan pcs atau paket).\n"
-        "- Mengecek kelayakan produksi serta kapasitas maksimal paket/pcs yang bisa dibuat dari stok gudang maupun dari stok bahan yang disebutkan Owner secara langsung, sekaligus mengidentifikasi bahan pembatasnya."
+        "- Menu Hari Ini: mengecek kapasitas produksi maksimal tiap menu dari stok gudang serta bahan pembatasnya.\n"
+        "- Produksi: menampilkan rincian takaran resep standar, kebutuhan bahan per target pcs/paket, dan kelayakan stok.\n"
+        "- Simulasi Stok: menghitung kapasitas maksimal produksi dari stok bahan yang diinput manual oleh Owner."
     ),
     instruksi_khusus=(
-        "1. SELALU panggil tool yang sesuai sebelum menjawab. DILARANG mengarang takaran gram/pcs atau komposisi resep sendiri.\n"
-        "2. DILARANG KERAS menyebut kode aturan atau istilah teknis seperti 'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'Forward Chaining', 'Expert System', 'KnowledgeBase', 'InferenceEngine', atau 'komposisi_produk' kepada Owner.\n"
-        "3. Jika Owner menanyakan resep atau bahan apa saja yang dipakai suatu menu, panggil tool_info_resep_produk.\n"
-        "4. Jika Owner menanyakan kebutuhan bahan untuk target produksi tertentu (misal '100 pcs' atau '20 paket'), panggil tool_hitung_kebutuhan_bahan.\n"
-        "5. Jika Owner menyebutkan stok bahannya sendiri secara manual (misal 'Stok saya ayam 2 kg, kulit dimsum 150 pcs, bisa buat berapa?'), panggil tool_simulasi_produksi_stok_manual.\n"
-        "6. Jika Owner mengecek berapa paket/pcs yang bisa diproduksi dari stok gudang atau menanyakan apakah bahan lainnya sudah cukup untuk target tertentu, panggil tool_cek_kelayakan_produksi_gudang dan tampilkan status kecukupan seluruh bahan dalam tabel rapi.\n"
-        "7. Tulis angka ribuan menggunakan titik (contoh: 31.200 gram, 1.200 pcs) dan koma untuk desimal. Jangan pernah memisahkan angka ribuan dengan spasi."
+        "1. SELALU panggil tool yang sesuai sebelum menjawab. DILARANG mengarang takaran gram/pcs atau angka stok sendiri.\n"
+        "2. DILARANG KERAS menyebut kode aturan atau istilah teknis seperti 'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'Forward Chaining', 'Expert System', 'KnowledgeBase', atau 'komposisi_produk' kepada Owner.\n"
+        "3. Jika Owner menanyakan kapasitas produksi menu hari ini secara umum, perbandingan antar menu, menu paling siap/terbanyak diproduksi, menu yang belum bisa dibuat, bahan pembatas utama hari ini, atau kapasitas per kategori (seperti Favorit Goreng, Premium Series, Reguler Series, Family Series), WAJIB panggil tool_kapasitas_menu_hari_ini.\n"
+        "4. Jika Owner menanyakan resep atau bahan apa saja yang dipakai suatu menu, panggil tool_info_resep_produk.\n"
+        "5. Jika Owner menanyakan kebutuhan bahan untuk target produksi tertentu (termasuk pertanyaan singkat seperti 'dagingnya butuh berapa' atau 'kulitnya cukup?'), baca menu, ukuran isi, dan target jumlah dari [Konteks hasil form] lalu panggil tool_hitung_kebutuhan_bahan.\n"
+        "6. HANYA panggil tool_simulasi_produksi_stok_manual jika Owner secara eksplisit menyebutkan jumlah stok bahan miliknya sendiri (misal 'stok saya ayam 2 kg').\n"
+        "7. Jika Owner mengecek kapasitas produksi satu menu spesifik dari stok gudang, panggil tool_cek_kelayakan_produksi_gudang.\n"
+        "8. SINKRONISASI TAB & KONTEKS FORM AKTIF: Perhatikan blok [Fokus tab aktif] dan [Konteks hasil form] di awal pesan. Tetap jawab sesuai fokus tab aktif dan tulis angka ribuan menggunakan titik (contoh: 22.256 gram)."
     ),
 )
 
@@ -520,7 +358,7 @@ def _bangun_graph_recipe():
         model=GROQ_MODEL,
         temperature=0.1,
         timeout=TIMEOUT_DETIK,
-        max_retries=0,
+        max_retries=1,
     ).bind_tools(TOOLS_RECIPE)
 
     def node_agent(state: MessagesState):
@@ -533,11 +371,7 @@ def _bangun_graph_recipe():
     builder.add_node("tools_recipe", ToolNode(TOOLS_RECIPE))
 
     builder.add_edge(START, "agent_recipe")
-    builder.add_conditional_edges(
-        "agent_recipe",
-        tools_condition,
-        {"tools": "tools_recipe", END: END},
-    )
+    builder.add_conditional_edges("agent_recipe", tools_condition, {"tools": "tools_recipe", END: END})
     builder.add_edge("tools_recipe", "agent_recipe")
     return builder.compile()
 
@@ -545,12 +379,54 @@ def _bangun_graph_recipe():
 GRAPH_RECIPE = _bangun_graph_recipe()
 
 
+def _ekstrak_tanya_asli_recipe(pesan: str) -> str:
+    if "Pertanyaan Owner:" in pesan:
+        return pesan.split("Pertanyaan Owner:", 1)[1].strip()
+    return pesan.strip()
+
+
+def _ekstrak_konteks_form_recipe(pesan: str) -> dict:
+    info = {
+        "fokus": "beranda",
+        "nama_produk": None,
+        "isi": None,
+        "paket": None,
+        "target_qty": None,
+        "target_unit": "paket",
+    }
+    low = str(pesan or "").lower()
+    if "mode=produksi" in low:
+        info["fokus"] = "produksi"
+    elif "mode=simulasi" in low:
+        info["fokus"] = "simulasi"
+    elif "mode=stok" in low:
+        info["fokus"] = "stok"
+
+    m_ctx = re.search(r"\[konteks hasil form[^\]]*:\s*(.+?)\]", pesan, flags=re.IGNORECASE)
+    if m_ctx:
+        ctx_txt = m_ctx.group(1)
+        m_prod = re.search(r"(?:rencana produksi|simulasi stok manual)\s+([^\[\],]+)", ctx_txt, flags=re.IGNORECASE)
+        if m_prod:
+            info["nama_produk"] = m_prod.group(1).strip()
+        m_isi = re.search(r"\bisi\s*(\d+)\s*pcs\b", ctx_txt, flags=re.IGNORECASE)
+        if m_isi:
+            info["isi"] = int(m_isi.group(1))
+        m_pkt = re.search(r"\bpaket\s+([ab])\b", ctx_txt, flags=re.IGNORECASE)
+        if m_pkt:
+            info["paket"] = m_pkt.group(1).upper()
+        m_tgt = re.search(r"\btarget\s+([\d.,]+)\s*(paket|pcs)\b", ctx_txt, flags=re.IGNORECASE)
+        if m_tgt:
+            info["target_qty"] = float(m_tgt.group(1).replace(".", "").replace(",", "."))
+            info["target_unit"] = m_tgt.group(2).lower()
+    return info
+
+
 def _ekstrak_konteks_recipe_riwayat(riwayat: List[dict]) -> dict:
     konteks = {"nama_produk": None, "isi": None, "paket": None, "target_qty": None, "target_unit": "paket"}
     for item in riwayat[-4:]:
         for teks in (item.get("pertanyaan") or "", item.get("jawaban") or ""):
-            p = _rma.rule_parse(teks.lower())
-            if _rma.has_product_hint(_KB, p) and p.product_text.strip():
+            p = rule_parse(teks.lower())
+            if has_product_hint(_KB, p) and p.product_text.strip():
                 konteks["nama_produk"] = p.product_text.strip()
             if p.isi:
                 konteks["isi"] = p.isi
@@ -562,57 +438,83 @@ def _ekstrak_konteks_recipe_riwayat(riwayat: List[dict]) -> dict:
     return konteks
 
 
+def _ringkas_riwayat_recipe(teks: str) -> str:
+    baris = [b.strip() for b in str(teks or "").splitlines() if b.strip() and not b.strip().startswith("|")]
+    return " ".join(baris)[:320]
+
+
 def _fallback_lokal_recipe(pesan: str, p_norm: str, riwayat: Optional[List[dict]] = None) -> str:
     riwayat = riwayat or []
-    if _parse_stok_manual_user(pesan):
-        return tool_simulasi_produksi_stok_manual.invoke({"daftar_stok_teks": pesan})
+    tanya_asli = _ekstrak_tanya_asli_recipe(pesan)
+    ctx_form = _ekstrak_konteks_form_recipe(pesan)
+
+    if ctx_form["fokus"] == "simulasi" or any(k in p_norm for k in ["stok saya", "punya stok"]):
+        if parse_stok_manual_user(tanya_asli, _KB):
+            return tool_simulasi_produksi_stok_manual.invoke({
+                "daftar_stok_teks": tanya_asli,
+                "nama_produk": ctx_form["nama_produk"],
+            })
+
+    if ctx_form["fokus"] == "beranda" and any(
+        k in p_norm
+        for k in [
+            "kategori", "favorit goreng", "premium series", "reguler series", "family series",
+            "paling banyak", "paling siap", "belum bisa", "sering jadi pembatas",
+        ]
+    ):
+        kat_terdeteksi = None
+        for kat in ("Favorit Goreng", "Premium Series", "Reguler Series", "Family Series"):
+            if kat.lower() in p_norm:
+                kat_terdeteksi = kat
+                break
+        return tool_kapasitas_menu_hari_ini.invoke({
+            "kategori": kat_terdeteksi,
+            "hanya_belum_bisa": "belum bisa" in p_norm or "stok habis" in p_norm,
+        })
 
     k_lalu = _ekstrak_konteks_recipe_riwayat(riwayat)
-    p = _rma.rule_parse(p_norm)
-    nama_menu = (p.product_text.strip() if _rma.has_product_hint(_KB, p) else None) or k_lalu["nama_produk"] or "Dimsum Original Premium"
-    isi_menu = p.isi or k_lalu["isi"]
-    paket_menu = p.paket_label or k_lalu["paket"]
+    p = rule_parse(p_norm)
+    nama_menu = (p.product_text.strip() if has_product_hint(_KB, p) else None) or ctx_form["nama_produk"] or k_lalu["nama_produk"] or "Dimsum Original Premium"
+    isi_menu = p.isi or ctx_form["isi"] or k_lalu["isi"]
+    paket_menu = p.paket_label or ctx_form["paket"] or k_lalu["paket"]
+    qty_target = p.target_qty or ctx_form["target_qty"] or k_lalu["target_qty"]
+    unit_target = p.target_unit or ctx_form["target_unit"] or k_lalu["target_unit"] or "paket"
 
     if any(k in p_norm for k in ["bisa buat", "bisa bikin", "bisa dibuat", "bisa diproduksi", "kelayakan", "pembatas", "cukup"]):
         return tool_cek_kelayakan_produksi_gudang.invoke({
             "nama_produk": nama_menu,
-            "target_qty": p.target_qty or k_lalu["target_qty"],
-            "target_unit": p.target_unit or k_lalu["target_unit"] or "paket",
+            "target_qty": qty_target,
+            "target_unit": unit_target,
             "isi": isi_menu,
             "paket": paket_menu,
         })
 
-    if p.target_qty:
+    if qty_target:
         return tool_hitung_kebutuhan_bahan.invoke({
             "nama_produk": nama_menu,
-            "target_qty": p.target_qty,
-            "target_unit": p.target_unit or "paket",
+            "target_qty": qty_target,
+            "target_unit": unit_target,
             "isi": isi_menu,
             "paket": paket_menu,
         })
 
-    return tool_info_resep_produk.invoke({
-        "nama_produk": nama_menu,
-        "isi": isi_menu,
-        "paket": paket_menu,
-    })
+    return tool_info_resep_produk.invoke({"nama_produk": nama_menu, "isi": isi_menu, "paket": paket_menu})
 
 
 def proses_agent_recipe(pesan: str, p_norm: str, riwayat: Optional[List[dict]] = None) -> dict:
-    """Entry point Agent Recipe & Production Feasibility (Richie) berbasis LangChain + LangGraph."""
+    """Entry point chat Agent Resep berbasis LangChain + LangGraph."""
     riwayat = riwayat or []
-
     try:
         messages = []
-        for item in riwayat[-2:]:
+        for item in riwayat[-3:]:
             if item.get("pertanyaan"):
-                messages.append(HumanMessage(content=str(item["pertanyaan"])[:250]))
+                messages.append(HumanMessage(content=str(item["pertanyaan"])[:220]))
             if item.get("jawaban"):
-                messages.append(AIMessage(content=str(item["jawaban"])[:500]))
+                messages.append(AIMessage(content=_ringkas_riwayat_recipe(item["jawaban"])))
         messages.append(HumanMessage(content=pesan))
 
         hasil_graph = GRAPH_RECIPE.invoke({"messages": messages})
-        teks_akhir = hasil_graph["messages"][-1].content.strip()
+        teks_akhir = str(hasil_graph["messages"][-1].content or "").strip()
 
         saran_llm = []
         if "===PILIHAN===" in teks_akhir:
@@ -624,8 +526,75 @@ def proses_agent_recipe(pesan: str, p_norm: str, riwayat: Optional[List[dict]] =
         else:
             jawaban_bersih = bersihkan_format_jawaban(teks_akhir)
 
-        return {"jawaban": jawaban_bersih, "saran_lanjutan": saran_llm}
+        if not jawaban_bersih:
+            raise ValueError("Jawaban kosong dari model.")
 
+        return {"jawaban": jawaban_bersih, "saran_lanjutan": saran_llm}
     except Exception as e:
         print(f"[LangGraph Recipe Fallback] Gagal memanggil LLM Groq ({e})")
         return {"jawaban": bersihkan_format_jawaban(_fallback_lokal_recipe(pesan, p_norm, riwayat)), "saran_lanjutan": []}
+
+
+# =====================================================================
+# ADAPTOR TERSTRUKTUR — HALAMAN AGENT RESEP (/api/resep/*)
+# =====================================================================
+def ambil_products_resep() -> list[dict]:
+    return [
+        {
+            "product_id": r.product_id,
+            "name": r.name,
+            "series": r.series,
+            "package": r.package,
+            "yield_pcs": int(r.yield_pcs),
+        }
+        for r in _KB.recipes.values()
+    ]
+
+
+def ambil_overview_resep() -> list[dict]:
+    hasil = []
+    for r in _KB.recipes.values():
+        mx = max_batches(r, _KB, use_safety=False)
+        low = [
+            ln.ingredient
+            for ln in r.lines
+            if (st := _KB.stock.get(ln.ingredient_id)) is not None
+            and st.stock is not None
+            and st.stock < st.minimum
+        ]
+        hasil.append({
+            "product_id": r.product_id,
+            "name": r.name,
+            "series": r.series,
+            "package": r.package,
+            "yield_pcs": int(r.yield_pcs),
+            "max_paket": mx["max_paket"],
+            "limiting": list(dict.fromkeys(l.ingredient for l in mx["limiting"])),
+            "low": list(dict.fromkeys(low)),
+        })
+    return hasil
+
+
+def ambil_stock_resep() -> list[dict]:
+    return [
+        {
+            "ingredient_id": s.ingredient_id,
+            "name": s.name,
+            "category": s.category,
+            "stock": num(s.stock) if s.stock is not None else None,
+            "unit": s.unit,
+            "minimum": num(s.minimum),
+        }
+        for s in _KB.stock.values()
+    ]
+
+
+def simulasi_stok_manual_terstruktur(params: dict) -> dict:
+    return simulasi_stok_manual(_KB, params)
+
+
+def proses_structured_resep(params: dict) -> dict:
+    if (params.get("intent") or "").strip() == "simulate_manual":
+        return simulasi_stok_manual(_KB, params)
+    out = _RMA_GRAPH.invoke({"params": params})
+    return {k: out.get(k) for k in RESPONSE_KEYS}

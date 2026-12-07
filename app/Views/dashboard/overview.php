@@ -1,176 +1,316 @@
 <?php
-/*
- * Bagian atas laporan:
- *   1. Kartu ringkasan: kalimat pembuka dan sorotan (klik = lompat ke KPI)
- *   2. Kartu per KPI dengan grafik mini. Data grafiknya ada di kpi/*.php bagian 'mini':
- *        'type' => 'area'  (garis/area, mis. tren)
- *                  'bars'  (batang tegak)
- *                  'hbars' (batang mendatar, mis. top menu)
- *                  'stack' (satu batang bertumpuk, mis. porsi %)
- *                  'pie'   (donat, mis. porsi kategori)
- * Variabel $ringkasan & $kpis berasal dari index.php.
+/**
+ * Tab 1: Bento Dashboard 7 KPI Interaktif (Slicer + 4 Headline Cards + 7 Cross-Filtered Charts)
+ * @var array  $ringkasan
+ * @var string $periode
+ * @var array  $kpis
  */
-
-if (!function_exists('ovBold')) {
-    // **teks** -> <strong>teks</strong> (setelah di-escape)
-    function ovBold(string $s): string {
-        return preg_replace('/\*\*(.+?)\*\*/', '<strong>$1</strong>', e($s));
-    }
-}
-
-if (!function_exists('ovNum')) {
-    function ovNum(float $v, string $unit = ''): string {
-        $txt = floor($v) == $v ? number_format($v, 0, ',', '.') : number_format($v, 1, ',', '.');
-        return $txt . $unit;
-    }
-}
-
-if (!function_exists('ovMini')) {
-    // Grafik mini untuk kartu KPI
-    function ovMini(array $m): string {
-        $vals = array_map('floatval', $m['values']);
-        $labs = $m['labels'] ?? [];
-        $max  = max($vals) ?: 1;
-        $unit = $m['unit'] ?? '';
-        $out  = '';
-
-        switch ($m['type']) {
-            case 'area':
-                $n = count($vals);
-                $min = min($vals);
-                $pts = [];
-                foreach ($vals as $i => $v) {
-                    $x = $n > 1 ? $i / ($n - 1) * 200 : 100;
-                    $y = 66 - (($v - $min) / max(1, $max - $min)) * 58;
-                    $pts[] = round($x, 2) . ',' . round($y, 2);
-                }
-                $line = implode(' ', $pts);
-                $out = '<svg class="mini-area" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true">'
-                     . '<polygon points="0,70 ' . $line . ' 200,70" class="mini-fill"/>'
-                     . '<polyline points="' . $line . '" class="mini-line" vector-effect="non-scaling-stroke"/>'
-                     . '</svg>';
-                if ($labs) {
-                    $out .= '<div class="mini-axis"><span>' . e(reset($labs)) . '</span><span>' . e(end($labs)) . '</span></div>';
-                }
-                break;
-
-            case 'bars':
-                $peak = array_search($max, $vals);
-                $show = !empty($m['show_values']);
-                $out  = '<div class="mini-bars' . ($show ? ' has-values' : '') . '">';
-                foreach ($vals as $i => $v) {
-                    $out .= '<div class="mini-col' . ($i === $peak ? ' is-peak' : '') . '" title="' . e(($labs[$i] ?? '') . ': ' . ovNum($v, $unit)) . '">'
-                          . ($show ? '<span class="mini-val">' . e(ovNum($v, $unit)) . '</span>' : '')
-                          . '<span class="mini-bar" style="height:' . round($v / $max * 100, 1) . '%"></span>'
-                          . (count($vals) <= 4 && isset($labs[$i]) ? '<span class="mini-lab">' . e($labs[$i]) . '</span>' : '')
-                          . '</div>';
-                }
-                $out .= '</div>';
-                if (count($vals) > 4 && $labs) {
-                    $out .= '<div class="mini-axis"><span>' . e(reset($labs)) . '</span><span>' . e(end($labs)) . '</span></div>';
-                }
-                break;
-
-            case 'hbars':
-                $out = '<div class="mini-hbars">';
-                foreach ($vals as $i => $v) {
-                    $out .= '<div class="mini-hrow' . ($i === 0 ? ' is-peak' : '') . '">'
-                          . '<span class="mini-hlab">' . e($labs[$i] ?? '') . '</span>'
-                          . '<span class="mini-htrack"><span class="mini-hbar" style="width:' . round($v / $max * 100, 1) . '%"></span></span>'
-                          . '<span class="mini-hval">' . e(ovNum($v, $unit)) . '</span></div>';
-                }
-                $out .= '</div>';
-                break;
-
-            case 'pie':
-                $sum = array_sum($vals) ?: 1;
-                $op  = [1, .62, .38, .2, .12];
-                $off = 0;
-                $out = '<div class="mini-pie"><svg viewBox="0 0 42 42" class="mini-donut" role="img" aria-label="' . e($m['caption'] ?? 'Pie chart') . '">'
-                     . '<circle cx="21" cy="21" r="15.915" class="mini-donut-bg"/>';
-                foreach ($vals as $i => $v) {
-                    $pct  = $v / $sum * 100;
-                    $out .= '<circle cx="21" cy="21" r="15.915" class="mini-donut-seg" style="opacity:' . ($op[$i] ?? .1) . '"'
-                          . ' stroke-dasharray="' . round(max(0, $pct - 0.6), 3) . ' ' . round(100 - max(0, $pct - 0.6), 3) . '"'
-                          . ' stroke-dashoffset="' . round(25 - $off, 3) . '"><title>' . e(($labs[$i] ?? '') . ': ' . ovNum($v, '%')) . '</title></circle>';
-                    $off += $pct;
-                }
-                $out .= '<text x="21" y="22.6" class="mini-donut-txt">' . e(ovNum($vals[0], '%')) . '</text></svg><div class="mini-legend mini-legend-col">';
-                foreach ($vals as $i => $v) {
-                    $out .= '<span><i style="opacity:' . ($op[$i] ?? .1) . '"></i>' . e($labs[$i] ?? '') . ' <b>' . e(ovNum($v, '%')) . '</b></span>';
-                }
-                $out .= '</div></div>';
-                break;
-
-            case 'stack':
-                $sum = array_sum($vals) ?: 1;
-                $op  = [1, .62, .38, .2, .12];
-                $out = '<div class="mini-stack">';
-                foreach ($vals as $i => $v) {
-                    $out .= '<span class="mini-seg" style="width:' . round($v / $sum * 100, 2) . '%;opacity:' . ($op[$i] ?? .1) . '" title="' . e(($labs[$i] ?? '') . ': ' . ovNum($v, '%')) . '"></span>';
-                }
-                $out .= '</div><div class="mini-legend">';
-                foreach ($vals as $i => $v) {
-                    $out .= '<span><i style="opacity:' . ($op[$i] ?? .1) . '"></i>' . e($labs[$i] ?? '') . ' <b>' . e(ovNum($v, '%')) . '</b></span>';
-                }
-                $out .= '</div>';
-                break;
-        }
-        return $out;
-    }
-}
-
+$ringkasan = $ringkasan ?? ['pembuka' => '', 'sorotan' => []];
+$periode   = $periode   ?? '';
+$kpis      = $kpis      ?? [];
 ?>
-<section class="ov-panel" aria-label="Ringkasan laporan">
 
-    <!-- 1. Kartu ringkasan -->
-    <header class="ov-welcome">
-        <div class="ov-top">
-            <div>
-                <div class="ov-eyebrow">
-                    <i class="bi bi-calendar3"></i> Periode <?= e($periode) ?>
-                    <span class="ov-eyebrow-sep">·</span> Stand SP &amp; Batu Aji
-                </div>
-                <h1 class="ov-title">Dashboard Utama</h1>
-            </div>
-            <button type="button" class="ov-btn btn-print" onclick="window.print()"><i class="bi bi-printer"></i> Cetak / Simpan PDF</button>
+<!-- 1. Slicer Bar Interaktif (Filter Bulan, Cabang, Sesi, Kategori) -->
+<div class="db-slicer-bar" aria-label="Filter interaktif dashboard">
+    <div class="db-slicer-groups">
+        <div class="db-slicer-group">
+            <span class="db-slicer-lbl">Bulan</span>
+            <button type="button" class="db-slicer-btn" data-slicer-bulan="all" aria-pressed="true" onclick="setFilter('bulan','all')">Semua</button>
+            <button type="button" class="db-slicer-btn" data-slicer-bulan="Agustus" aria-pressed="false" onclick="setFilter('bulan','Agustus')">Agustus</button>
+            <button type="button" class="db-slicer-btn" data-slicer-bulan="September" aria-pressed="false" onclick="setFilter('bulan','September')">September</button>
         </div>
 
-        <p class="ov-lead"><?= ovBold($ringkasan['pembuka']) ?></p>
+        <span class="db-slicer-sep"></span>
 
-        <div class="ov-chips">
-            <?php foreach ($ringkasan['sorotan'] as [$jenis, $icon, $teks, $link]): ?>
-                <a class="ov-chip ov-chip-<?= e($jenis) ?>" href="<?= e($link) ?>"><i class="bi <?= e($icon) ?>"></i><?= e($teks) ?><i class="bi bi-chevron-right ov-chip-go"></i></a>
-            <?php endforeach; ?>
+        <div class="db-slicer-group">
+            <span class="db-slicer-lbl">Cabang</span>
+            <button type="button" class="db-slicer-btn" data-slicer-stand="all" aria-pressed="true" onclick="setFilter('stand','all')">Semua</button>
+            <button type="button" class="db-slicer-btn" data-slicer-stand="Stand SP" aria-pressed="false" onclick="setFilter('stand','Stand SP')">Stand SP</button>
+            <button type="button" class="db-slicer-btn" data-slicer-stand="Stand Batu Aji" aria-pressed="false" onclick="setFilter('stand','Stand Batu Aji')">Batu Aji</button>
         </div>
-    </header>
 
-    <div class="ov">
+        <span class="db-slicer-sep"></span>
 
-    <!-- 2. Kartu per KPI (4 di baris pertama, 3 lebih lebar di baris kedua) -->
-    <?php foreach ($kpis as $idx => $k):
-        [$l0, $v0] = $k['stats'][0];
-        [$l1, $v1] = $k['stats'][$k['mini']['foot'] ?? 1];
-    ?>
-        <a class="ov-card ov-kpi theme-<?= e($k['theme']) ?> <?= $idx >= 4 ? 'ov-kpi-wide' : '' ?>" href="#kpi-<?= $k['no'] ?>">
-            <div class="ov-card-head">
-                <span class="ov-card-title"><span class="ov-ico"><i class="bi <?= e($k['icon']) ?>"></i></span><?= e($k['short']) ?></span>
-                <span class="ov-pic">KPI <?= $k['no'] ?> · <?= e($k['pic']) ?></span>
-            </div>
-            <div class="ov-kpi-value"><?= e($v0) ?> <small><?= e($l0) ?></small></div>
+        <div class="db-slicer-group">
+            <span class="db-slicer-lbl">Sesi</span>
+            <button type="button" class="db-slicer-btn" data-slicer-sesi="all" aria-pressed="true" onclick="setFilter('sesi','all')">Semua</button>
+            <button type="button" class="db-slicer-btn" data-slicer-sesi="Pagi" aria-pressed="false" onclick="setFilter('sesi','Pagi')">Pagi</button>
+            <button type="button" class="db-slicer-btn" data-slicer-sesi="Sore" aria-pressed="false" onclick="setFilter('sesi','Sore')">Sore</button>
+        </div>
 
-            <?php if (!empty($k['mini'])): ?>
-                <div class="ov-mini">
-                    <div class="mini-cap"><?= e($k['mini']['caption'] ?? '') ?></div>
-                    <?= ovMini($k['mini']) ?>
-                </div>
-            <?php endif; ?>
+        <span class="db-slicer-sep"></span>
 
-            <div class="ov-kpi-foot">
-                <span><?= e($l1) ?>: <b><?= e($v1) ?></b></span>
-                <i class="bi bi-arrow-right ov-go"></i>
-            </div>
-        </a>
-    <?php endforeach; ?>
+        <div class="db-slicer-group">
+            <span class="db-slicer-lbl">Kategori</span>
+            <select id="slicerKategori" class="db-slicer-select" onchange="setFilter('kategori', this.value)">
+                <option value="all">Semua Kategori</option>
+                <option value="Premium">Premium Series</option>
+                <option value="Reguler">Reguler Series</option>
+                <option value="Favorit Goreng">Favorit Goreng</option>
+                <option value="Family">Family Series</option>
+            </select>
+        </div>
     </div>
-</section>
+
+    <button type="button" id="btnResetFilters" class="db-reset-btn" onclick="resetAllFilters()" hidden>
+        <i class="bi bi-arrow-counterclockwise"></i>
+        <span>Reset Filter</span>
+    </button>
+</div>
+
+<!-- Banner Filter Aktif (muncul otomatis saat ada filter/klik grafik) -->
+<div id="activeFilterBar" class="db-active-filters" hidden></div>
+
+<!-- 2. Executive Strip: 4 Kartu Angka Utama (Berubah Real-Time Mengikuti Filter) -->
+<div class="db-headline-grid">
+    <div class="db-stat-card" onclick="bukaKpiTableau(1)" title="Klik untuk melihat Detail Tableau KPI 1">
+        <div class="db-stat-top">
+            <span class="db-stat-lbl">Total Omzet</span>
+            <span class="db-stat-ico"><i class="bi bi-cash-stack"></i></span>
+        </div>
+        <div class="db-stat-val" id="hlOmzetVal">Rp54,36 jt</div>
+        <div class="db-stat-sub" id="hlOmzetSub">Memuat ringkasan…</div>
+    </div>
+
+    <div class="db-stat-card" onclick="bukaKpiTableau(2)" title="Klik untuk melihat Detail Tableau KPI 2">
+        <div class="db-stat-top">
+            <span class="db-stat-lbl">Total Paket Terjual</span>
+            <span class="db-stat-ico"><i class="bi bi-bag-check"></i></span>
+        </div>
+        <div class="db-stat-val" id="hlPaketVal">2.011 paket</div>
+        <div class="db-stat-sub" id="hlPaketSub">Memuat ringkasan…</div>
+    </div>
+
+    <div class="db-stat-card" onclick="bukaKpiTableau(4)" title="Klik untuk melihat Detail Tableau KPI 4">
+        <div class="db-stat-top">
+            <span class="db-stat-lbl">Rata-rata Belanja (AOV)</span>
+            <span class="db-stat-ico"><i class="bi bi-basket"></i></span>
+        </div>
+        <div class="db-stat-val" id="hlAovVal">Rp34.018</div>
+        <div class="db-stat-sub" id="hlAovSub">Memuat ringkasan…</div>
+    </div>
+
+    <div class="db-stat-card" onclick="bukaKpiTableau(6)" title="Klik untuk melihat Detail Tableau KPI 6">
+        <div class="db-stat-top">
+            <span class="db-stat-lbl" id="hlMarginLbl">Margin Keuntungan Bersih</span>
+            <span class="db-stat-ico"><i class="bi bi-graph-up-arrow"></i></span>
+        </div>
+        <div class="db-stat-val" id="hlMarginVal">26,6%</div>
+        <div class="db-stat-sub" id="hlMarginSub">Memuat ringkasan…</div>
+    </div>
+</div>
+
+<!-- 3. Baris Sorotan Cepat (Klik langsung menyaring dashboard sesuai temuan) -->
+<div class="db-alert-strip">
+    <span class="db-alert-label">
+        <i class="bi bi-lightning-charge-fill" style="color:#ea580c;"></i>
+        Sorotan Cepat (klik untuk filter):
+    </span>
+    <div class="db-alert-chips">
+        <button type="button" class="db-sorotan-chip" onclick="applySorotanPreset('sep')">
+            <i class="bi bi-calendar-month"></i>
+            <span>Fokus September 2026</span>
+        </button>
+        <button type="button" class="db-sorotan-chip" onclick="applySorotanPreset('sepi')">
+            <i class="bi bi-calendar-x"></i>
+            <span>Cek Hari Sepi (Kamis)</span>
+        </button>
+        <button type="button" class="db-sorotan-chip" onclick="applySorotanPreset('batuaji')">
+            <i class="bi bi-graph-up-arrow"></i>
+            <span>Batu Aji Tumbuh +78,6%</span>
+        </button>
+    </div>
+</div>
+
+<!-- 4. Bento Grid 7 Grafik KPI Interaktif (3 Baris Sejajar) -->
+<div class="db-bento-grid">
+
+    <!-- KPI 1: Total Pendapatan Penjualan -->
+    <article class="db-chart-card db-span-7" id="cardKpi1">
+        <div class="db-chart-head">
+            <div style="min-width:0;">
+                <div class="db-chart-meta">
+                    <span class="db-kpi-tag">KPI 01</span>
+                    <span class="db-pic-txt">PIC: Nabila</span>
+                </div>
+                <h2 class="db-chart-title">Total Pendapatan Penjualan</h2>
+                <div class="db-chart-sub" id="subKpi1">Omzet per minggu (Rp jt) · klik batang untuk filter</div>
+            </div>
+            <div class="db-card-controls">
+                <div class="db-mini-seg">
+                    <button type="button" class="is-on" onclick="setCardMode('m1','minggu',this)">Mingguan</button>
+                    <button type="button" onclick="setCardMode('m1','bulan',this)">Bulanan</button>
+                </div>
+                <button type="button" class="db-open-tbl-btn" onclick="bukaKpiTableau(1)">
+                    <span>Tableau</span><i class="bi bi-arrow-up-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="db-canvas-box"><canvas id="bentoChart-1"></canvas></div>
+        <div class="db-chart-foot">
+            <span id="footKpi1L">Memuat…</span>
+            <span class="db-badge-soft" id="footKpi1R">-</span>
+        </div>
+    </article>
+
+    <!-- KPI 2: Frekuensi Penjualan Produk -->
+    <article class="db-chart-card db-span-5" id="cardKpi2">
+        <div class="db-chart-head">
+            <div style="min-width:0;">
+                <div class="db-chart-meta">
+                    <span class="db-kpi-tag">KPI 02</span>
+                    <span class="db-pic-txt">PIC: Richie</span>
+                </div>
+                <h2 class="db-chart-title">Frekuensi Penjualan Produk</h2>
+                <div class="db-chart-sub" id="subKpi2">Top 6 menu · klik menu untuk filter</div>
+            </div>
+            <div class="db-card-controls">
+                <div class="db-mini-seg">
+                    <button type="button" class="is-on" onclick="setCardMode('m2','transaksi',this)">Transaksi</button>
+                    <button type="button" onclick="setCardMode('m2','paket',this)">Paket</button>
+                </div>
+                <button type="button" class="db-open-tbl-btn" onclick="bukaKpiTableau(2)">
+                    <span>Tableau</span><i class="bi bi-arrow-up-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="db-canvas-box"><canvas id="bentoChart-2"></canvas></div>
+        <div class="db-chart-foot">
+            <span id="footKpi2L">Memuat…</span>
+            <span class="db-badge-soft" id="footKpi2R">-</span>
+        </div>
+    </article>
+
+    <!-- KPI 3: Tren Penjualan Berdasarkan Waktu -->
+    <article class="db-chart-card db-span-7" id="cardKpi3">
+        <div class="db-chart-head">
+            <div style="min-width:0;">
+                <div class="db-chart-meta">
+                    <span class="db-kpi-tag">KPI 03</span>
+                    <span class="db-pic-txt">PIC: Detra</span>
+                </div>
+                <h2 class="db-chart-title">Tren Penjualan Berdasarkan Waktu</h2>
+                <div class="db-chart-sub" id="subKpi3">Fluktuasi omzet harian</div>
+            </div>
+            <div class="db-card-controls">
+                <div class="db-mini-seg" id="segM3">
+                    <button type="button" data-m="harian" class="is-on" onclick="setCardMode('m3','harian',this)">Harian</button>
+                    <button type="button" data-m="hari" onclick="setCardMode('m3','hari',this)">Pola Hari</button>
+                </div>
+                <button type="button" class="db-open-tbl-btn" onclick="bukaKpiTableau(3)">
+                    <span>Tableau</span><i class="bi bi-arrow-up-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="db-canvas-box"><canvas id="bentoChart-3"></canvas></div>
+        <div class="db-chart-foot">
+            <span id="footKpi3L">Memuat…</span>
+            <span class="db-badge-soft" id="footKpi3R">-</span>
+        </div>
+    </article>
+
+    <!-- KPI 4: Rata-rata Nilai Penjualan (AOV) -->
+    <article class="db-chart-card db-span-5" id="cardKpi4">
+        <div class="db-chart-head">
+            <div style="min-width:0;">
+                <div class="db-chart-meta">
+                    <span class="db-kpi-tag">KPI 04</span>
+                    <span class="db-pic-txt">PIC: Rafi</span>
+                </div>
+                <h2 class="db-chart-title">Rata-rata Nilai Penjualan (AOV)</h2>
+                <div class="db-chart-sub" id="subKpi4">Rata-rata belanja per minggu</div>
+            </div>
+            <div class="db-card-controls">
+                <div class="db-mini-seg">
+                    <button type="button" class="is-on" onclick="setCardMode('m4','minggu',this)">Mingguan</button>
+                    <button type="button" onclick="setCardMode('m4','cabang',this)">Cabang</button>
+                </div>
+                <button type="button" class="db-open-tbl-btn" onclick="bukaKpiTableau(4)">
+                    <span>Tableau</span><i class="bi bi-arrow-up-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="db-canvas-box"><canvas id="bentoChart-4"></canvas></div>
+        <div class="db-chart-foot">
+            <span id="footKpi4L">Memuat…</span>
+            <span class="db-badge-soft" id="footKpi4R">-</span>
+        </div>
+    </article>
+
+    <!-- KPI 5: Performa Penjualan Produk (Kategori) -->
+    <article class="db-chart-card db-span-4" id="cardKpi5">
+        <div class="db-chart-head">
+            <div style="min-width:0;">
+                <div class="db-chart-meta">
+                    <span class="db-kpi-tag">KPI 05</span>
+                    <span class="db-pic-txt">PIC: Fatinah</span>
+                </div>
+                <h2 class="db-chart-title">Performa Penjualan Produk</h2>
+                <div class="db-chart-sub">Porsi omzet per kategori · klik untuk filter</div>
+            </div>
+            <div class="db-card-controls">
+                <button type="button" class="db-open-tbl-btn" onclick="bukaKpiTableau(5)">
+                    <span>Tableau</span><i class="bi bi-arrow-up-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="db-canvas-box is-donut"><canvas id="bentoChart-5"></canvas></div>
+        <div class="db-chart-foot">
+            <span id="footKpi5L">Memuat…</span>
+            <span class="db-badge-soft" id="footKpi5R">-</span>
+        </div>
+    </article>
+
+    <!-- KPI 6: Margin Keuntungan -->
+    <article class="db-chart-card db-span-4" id="cardKpi6">
+        <div class="db-chart-head">
+            <div style="min-width:0;">
+                <div class="db-chart-meta">
+                    <span class="db-kpi-tag">KPI 06</span>
+                    <span class="db-pic-txt">PIC: Eiric</span>
+                </div>
+                <h2 class="db-chart-title">Margin Keuntungan</h2>
+                <div class="db-chart-sub" id="subKpi6">Margin bersih per bulan (%)</div>
+            </div>
+            <div class="db-card-controls">
+                <div class="db-mini-seg">
+                    <button type="button" class="is-on" onclick="setCardMode('m6','bulan',this)">Bulan</button>
+                    <button type="button" onclick="setCardMode('m6','kategori',this)">Kategori</button>
+                </div>
+                <button type="button" class="db-open-tbl-btn" onclick="bukaKpiTableau(6)">
+                    <span>Tableau</span><i class="bi bi-arrow-up-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="db-canvas-box"><canvas id="bentoChart-6"></canvas></div>
+        <div class="db-chart-foot">
+            <span id="footKpi6L">Memuat…</span>
+            <span class="db-badge-soft" id="footKpi6R">-</span>
+        </div>
+    </article>
+
+    <!-- KPI 7: Distribusi Penjualan per Lokasi -->
+    <article class="db-chart-card db-span-4" id="cardKpi7">
+        <div class="db-chart-head">
+            <div style="min-width:0;">
+                <div class="db-chart-meta">
+                    <span class="db-kpi-tag">KPI 07</span>
+                    <span class="db-pic-txt">PIC: Lionel</span>
+                </div>
+                <h2 class="db-chart-title">Distribusi Penjualan Lokasi</h2>
+                <div class="db-chart-sub">Porsi omzet SP vs Batu Aji · klik untuk filter</div>
+            </div>
+            <div class="db-card-controls">
+                <button type="button" class="db-open-tbl-btn" onclick="bukaKpiTableau(7)">
+                    <span>Tableau</span><i class="bi bi-arrow-up-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="db-canvas-box is-donut"><canvas id="bentoChart-7"></canvas></div>
+        <div class="db-chart-foot">
+            <span id="footKpi7L">Memuat…</span>
+            <span class="db-badge-soft" id="footKpi7R">-</span>
+        </div>
+    </article>
+
+</div>

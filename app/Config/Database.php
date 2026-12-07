@@ -27,8 +27,8 @@ class Database extends Config
     public array $default = [
         'DSN'          => '',
         'hostname'     => 'localhost',
-        'username'     => 'SFFS',
-        'password'     => 'SQL.patinuy28',
+        'username'     => 'root',
+        'password'     => '',
         'database'     => 'reseller',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',

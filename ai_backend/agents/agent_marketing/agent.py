@@ -1,15 +1,11 @@
-import contextlib
 import datetime
-import io
 import json
 import os
 import re
-import sys
 import tempfile
 import threading
 import time
-from itertools import combinations
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 import pandas as pd
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
@@ -18,42 +14,57 @@ from langchain_groq import ChatGroq
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
-from ai_backend.config_api import GROQ_API_KEY, GROQ_MODEL, TIMEOUT_DETIK
-from ai_backend.data_loader import cari_file_data, muat_hpp_produk, muat_penjualan_produk
-from ai_backend.prompts import bersihkan_format_jawaban, susun_prompt_agent
-
-# Pastikan import internal modul Rafi di folder core/ terbaca tanpa diubah
-DIR_MARKETING = os.path.dirname(os.path.abspath(__file__))
-DIR_CORE = os.path.join(DIR_MARKETING, "core")
-if DIR_CORE not in sys.path:
-    sys.path.insert(0, DIR_CORE)
-
-import genetic_algorithm as _ga_mod
-import marketing_agent as _mkt_mod
-from bundle_pricing import calculate_bundle_price
-from constraints import (
+from ai_backend.agents.agent_marketing.core.genetic_algorithm import (
     MAX_FAMILY_PRODUCTS,
-    MAX_PRODUCTS_PER_BUNDLE,
-    MAX_SHARED_PRODUCTS,
-    MIN_PRODUCTS_PER_BUNDLE,
     MIN_PROFIT,
     POPULARITY_WEIGHT,
     PROFIT_WEIGHT,
+    TOP_RECOMMENDATIONS,
+    cari_bundling_dengan_filter,
+    run_genetic_algorithm,
 )
-from marketing_rules import (
+from ai_backend.agents.agent_marketing.core.marketing_analytics import (
     DEFAULT_PROMO_CONFIG,
     EVENTS,
+    calculate_bundle_price,
+    conditional_promo,
     detect_events,
     evaluate_transaction,
+    hitung_pasangan_bersama,
+    marketing_analysis,
+    momentum_marketing,
     recommend_event_campaign,
+    rekomendasi_diskon_aman,
+    validasi_konfigurasi_promo,
 )
+from ai_backend.config_api import GROQ_API_KEY, GROQ_MODEL, TIMEOUT_DETIK
+from ai_backend.data_loader import (
+    muat_hpp_produk,
+    muat_konfigurasi_promo_db,
+    muat_penjualan_produk,
+    simpan_konfigurasi_promo_db,
+)
+from ai_backend.prompts import bersihkan_format_jawaban, susun_prompt_agent
 
-CACHE_GA_PATH = os.path.join(tempfile.gettempdir(), "dimsy_ga_bundling_v2_cache.json")
+CACHE_GA_PATH = os.path.join(tempfile.gettempdir(), "dimsy_ga_bundling_v4_mysql_cache.json")
+_PROMO_LOCK = threading.Lock()
 _HASIL_BUNDLING_GA: Optional[list] = None
 _THREAD_GA: Optional[threading.Thread] = None
 _DF_HPP_CACHE: Optional[pd.DataFrame] = None
 _DF_SALES_CACHE: Optional[pd.DataFrame] = None
-_LABEL_BY_ID: dict = {}
+_SALES_RAFI: Optional[pd.DataFrame] = None
+_PRODUCTS_RAFI: Optional[pd.DataFrame] = None
+_LABEL_BY_ID: Dict[str, str] = {}
+
+
+def muat_konfigurasi_promo() -> Dict[str, float]:
+    return validasi_konfigurasi_promo(muat_konfigurasi_promo_db())
+
+
+def simpan_konfigurasi_promo(konfigurasi: dict) -> Dict[str, float]:
+    valid = validasi_konfigurasi_promo(konfigurasi)
+    with _PROMO_LOCK:
+        return simpan_konfigurasi_promo_db(valid)
 
 
 def _buat_label_produk(nama: str, paket: str, isi: int) -> str:
@@ -63,49 +74,9 @@ def _buat_label_produk(nama: str, paket: str, isi: int) -> str:
     return f"{nama} ({paket_str}, {isi} pcs)"
 
 
-def _jalankan_ga_cepat(products_ga: pd.DataFrame) -> list:
-    """
-    Menjalankan Genetic Algorithm versi terbaru Rafi dengan cache memori per kombinasi
-    agar pencarian kombinasi tetap cepat tanpa mengubah file di folder core/.
-    """
-    orig_eval = _ga_mod.evaluate_bundle
-    memo = {}
-
-    def _eval_cached(products, selected_indices):
-        key = tuple(sorted(selected_indices))
-        if key not in memo:
-            memo[key] = orig_eval(products, selected_indices)
-        return memo[key]
-
-    _ga_mod.evaluate_bundle = _eval_cached
-    try:
-        with contextlib.redirect_stdout(io.StringIO()):
-            return _ga_mod.run_genetic_algorithm(products_ga)
-    finally:
-        _ga_mod.evaluate_bundle = orig_eval
-
-
-def _jalankan_ga_background(products_ga: pd.DataFrame, excel_mtime: float):
-    global _HASIL_BUNDLING_GA
-    t0 = time.perf_counter()
-    print("[Agent Marketing] Menghitung kombinasi bundling optimal (v2)...")
-    hasil = _jalankan_ga_cepat(products_ga)
-    _HASIL_BUNDLING_GA = hasil
-    try:
-        with open(CACHE_GA_PATH, "w", encoding="utf-8") as f:
-            json.dump({"mtime": excel_mtime, "hasil": hasil}, f, ensure_ascii=False)
-    except Exception:
-        pass
-    print(f"[Agent Marketing] Bundling siap ({len(hasil)} paket) dalam {time.perf_counter() - t0:.2f} detik.")
-
-
-def _ambil_bundling_ga() -> list:
-    if _HASIL_BUNDLING_GA is None and _THREAD_GA is not None and _THREAD_GA.is_alive():
-        _THREAD_GA.join()
-    return _HASIL_BUNDLING_GA or []
-
-
 def _format_nama_item_ga(item: dict) -> str:
+    if item.get("label_produk"):
+        return " + ".join(item["label_produk"])
     ids = item.get("id_produk") or []
     prods = item.get("produk") or []
     if ids and len(ids) == len(prods):
@@ -113,17 +84,24 @@ def _format_nama_item_ga(item: dict) -> str:
     return " + ".join(prods)
 
 
-def _hitung_pasangan_bersama(df_sales: pd.DataFrame) -> list:
-    valid = df_sales[df_sales["id_transaksi"] != ""]
-    baskets = valid.groupby("id_transaksi")["nama_produk"].apply(lambda x: sorted(set(x)))
-    pair_counts = {}
-    for products in baskets:
-        for pair in combinations(products, 2):
-            pair_counts[pair] = pair_counts.get(pair, 0) + 1
-    return [
-        {"produk_1": pair[0], "produk_2": pair[1], "jumlah_transaksi_bersama": count}
-        for pair, count in sorted(pair_counts.items(), key=lambda x: x[1], reverse=True)[:10]
-    ]
+def _jalankan_ga_background(products_ga: pd.DataFrame, data_sig: str):
+    global _HASIL_BUNDLING_GA
+    t0 = time.perf_counter()
+    print("[Agent Marketing] Menghitung 5 paket bundling Genetic Algorithm...")
+    hasil = run_genetic_algorithm(products_ga, top_n=TOP_RECOMMENDATIONS)
+    _HASIL_BUNDLING_GA = hasil
+    try:
+        with open(CACHE_GA_PATH, "w", encoding="utf-8") as f:
+            json.dump({"sig": data_sig, "hasil": hasil}, f, ensure_ascii=False)
+    except Exception:
+        pass
+    print(f"[Agent Marketing] Bundling GA siap ({len(hasil)} paket) dalam {time.perf_counter() - t0:.2f} detik.")
+
+
+def _ambil_bundling_ga() -> list:
+    if _HASIL_BUNDLING_GA is None and _THREAD_GA is not None and _THREAD_GA.is_alive():
+        _THREAD_GA.join()
+    return _HASIL_BUNDLING_GA or []
 
 
 def _siapkan_tabel_produk_bundling() -> pd.DataFrame:
@@ -137,7 +115,7 @@ def _siapkan_tabel_produk_bundling() -> pd.DataFrame:
     df["hpp"] = pd.to_numeric(df["total_hpp_aktual"], errors="coerce").fillna(0.0)
     df["laba"] = df["harga_jual"] - df["hpp"]
     df["margin_pct"] = df.apply(
-        lambda r: round((r["laba"] / r["harga_jual"]) * 100, 1) if r["harga_jual"] > 0 else 0.0,
+        lambda r: round((r["laba"] / r["harga_jual"]) * 100.0, 1) if r["harga_jual"] > 0 else 0.0,
         axis=1,
     )
     if "terjual_agustus" in df.columns and "terjual_september" in df.columns:
@@ -155,188 +133,164 @@ def _siapkan_tabel_produk_bundling() -> pd.DataFrame:
     return df[(df["harga_jual"] > 0) & (df["hpp"] >= 0)].reset_index(drop=True)
 
 
-def _cari_bundling_dengan_filter(
-    jumlah_produk: int = 0,
-    min_keuntungan: float = MIN_PROFIT,
-    maks_family: int = MAX_FAMILY_PRODUCTS,
-    prioritas: str = "seimbang",
-    top_n: int = 3,
-    hindari_nama_kembar: bool = True,
-) -> list:
-    """
-    Pencarian kombinasi bundling eksak yang mendukung filter dinamis dari Owner
-    (jumlah produk 2/3, tanpa/maks Family Series, batas laba minimal, prioritas popularitas/HPP terendah/laba).
-    """
-    df = _siapkan_tabel_produk_bundling()
-    if maks_family == 0:
-        df = df[df["kategori"] != "Family Series"].reset_index(drop=True)
-
-    n = len(df)
-    if n < 2:
-        return []
-
-    ukuran_list = [jumlah_produk] if jumlah_produk in (2, 3) else [MIN_PRODUCTS_PER_BUNDLE, MAX_PRODUCTS_PER_BUNDLE]
-    max_k = max(ukuran_list)
-
-    ids = df["id_produk"].tolist()
-    names = df["nama_produk"].tolist()
-    labels = df["label_tampil"].tolist()
-    kats = df["kategori"].tolist()
-    prices = df["harga_jual"].tolist()
-    hpps = df["hpp"].tolist()
-    pops = [max(0.0, float(x)) for x in df["total_terjual"].tolist()]
-    profits = [p - h for p, h in zip(prices, hpps)]
-
-    max_profit = sum(sorted([max(0.0, x) for x in profits], reverse=True)[:max_k]) or 1.0
-    max_pop = sum(sorted(pops, reverse=True)[:max_k]) or 1.0
-
-    kandidat = []
-    for k in ukuran_list:
-        if n < k:
-            continue
-        for idxs in combinations(range(n), k):
-            if hindari_nama_kembar and len({names[i] for i in idxs}) < k:
-                continue
-
-            fam_count = sum(1 for i in idxs if kats[i] == "Family Series")
-            if maks_family >= 0 and fam_count > maks_family:
-                continue
-
-            tot_harga = sum(prices[i] for i in idxs)
-            tot_hpp = sum(hpps[i] for i in idxs)
-            tot_laba = tot_harga - tot_hpp
-            if tot_laba < float(min_keuntungan):
-                continue
-
-            tot_pop = sum(pops[i] for i in idxs)
-            p_score = min(max(tot_laba / max_profit, 0.0), 1.0)
-            pop_score = min(max(tot_pop / max_pop, 0.0), 1.0)
-            skor = 100.0 * (PROFIT_WEIGHT * p_score + POPULARITY_WEIGHT * pop_score)
-
-            kandidat.append(
-                {
-                    "id_produk": [ids[i] for i in idxs],
-                    "produk": [names[i] for i in idxs],
-                    "label_produk": [labels[i] for i in idxs],
-                    "kategori": [kats[i] for i in idxs],
-                    "jumlah_produk": k,
-                    "jumlah_family": fam_count,
-                    "total_harga_normal": tot_harga,
-                    "total_hpp": tot_hpp,
-                    "estimasi_laba": tot_laba,
-                    "total_popularitas": tot_pop,
-                    "skor": skor,
-                }
-            )
-
-    if not kandidat:
-        return []
-
-    mode = str(prioritas or "seimbang").lower().strip()
-    if mode in ("popularitas", "populer", "terlaris"):
-        kandidat.sort(key=lambda x: (x["total_popularitas"], x["estimasi_laba"]), reverse=True)
-    elif mode in ("hpp_terendah", "hpp", "termurah", "modal_rendah"):
-        kandidat.sort(key=lambda x: (x["total_hpp"], -x["estimasi_laba"]))
-    elif mode in ("laba_tertinggi", "laba", "profit"):
-        kandidat.sort(key=lambda x: (x["estimasi_laba"], x["total_popularitas"]), reverse=True)
-    else:
-        kandidat.sort(key=lambda x: x["skor"], reverse=True)
-
-    # Pilih kombinasi beragam (maksimal 1 nama produk yang sama antar paket)
-    terpilih = []
-    for cand in kandidat:
-        if len(terpilih) >= top_n:
-            break
-        set_nama = set(cand["produk"])
-        if any(len(set_nama & set(old["produk"])) > MAX_SHARED_PRODUCTS for old in terpilih):
-            continue
-        terpilih.append(cand)
-
-    return terpilih
-
-
 def _siapkan_data_marketing():
-    global _HASIL_BUNDLING_GA, _THREAD_GA, _DF_HPP_CACHE, _DF_SALES_CACHE, _LABEL_BY_ID
+    global _HASIL_BUNDLING_GA, _THREAD_GA, _DF_HPP_CACHE, _DF_SALES_CACHE, _SALES_RAFI, _PRODUCTS_RAFI, _LABEL_BY_ID
 
     df_sales = muat_penjualan_produk()
     df_hpp = muat_hpp_produk()
     _DF_SALES_CACHE = df_sales
     _DF_HPP_CACHE = df_hpp
 
-    # 1. Tabel produk & HPP untuk Genetic Algorithm (kontrak kolom fitness.py v2)
-    df_ga = df_hpp.copy()
-    df_ga["id_produk"] = df_ga["id_produk"].fillna("-").astype(str).str.strip()
-    df_ga["nama_produk"] = df_ga["nama_produk"].fillna("-").astype(str).str.strip()
-    df_ga["kategori"] = df_ga["kategori_produk"].fillna("-").astype(str).str.strip()
-    df_ga["paket"] = df_ga["paket_produk"].fillna("-").astype(str).str.strip()
-    df_ga["isi"] = df_ga["isi_produk"].astype(int)
-    df_ga["harga_jual"] = df_ga["harga_produk"].astype(float)
-    df_ga["hpp"] = df_ga["total_hpp_aktual"].astype(float)
+    df_ga = _siapkan_tabel_produk_bundling()
+    _LABEL_BY_ID = {str(r.id_produk): str(r.label_tampil) for r in df_ga.itertuples()}
 
-    _LABEL_BY_ID = {
-        str(r.id_produk): _buat_label_produk(r.nama_produk, r.paket, int(r.isi))
-        for r in df_ga.itertuples()
-    }
+    products_ga = df_ga[["id_produk", "nama_produk", "kategori", "harga_jual", "hpp", "total_terjual"]].copy()
 
-    if "terjual_agustus" in df_ga.columns and "terjual_september" in df_ga.columns:
-        df_ga["total_terjual"] = (
-            df_ga["terjual_agustus"].fillna(0) + df_ga["terjual_september"].fillna(0)
-        )
-    else:
-        pop_map = df_sales.groupby("id_produk")["jumlah_terjual"].sum()
-        df_ga["total_terjual"] = df_ga["id_produk"].map(pop_map).fillna(0.0)
-
-    products_ga = df_ga[
-        ["id_produk", "nama_produk", "kategori", "harga_jual", "hpp", "total_terjual"]
-    ].copy()
-
-    # 2. Sambungkan fungsi load_marketing_data() di modul baru Rafi langsung ke data Excel utama
     sales_rafi = df_sales[df_sales["id_transaksi"] != ""].copy()
     sales_rafi = sales_rafi.rename(
-        columns={
-            "harga_produk": "harga_jual",
-            "total_penjualan": "total_transaksi_produk",
-        }
+        columns={"harga_produk": "harga_jual", "total_penjualan": "total_transaksi_produk"}
     )
-    products_rafi = df_ga[
+    _SALES_RAFI = sales_rafi
+    _PRODUCTS_RAFI = df_ga[
         ["id_produk", "kategori", "nama_produk", "paket", "isi", "harga_jual", "hpp", "total_terjual"]
     ].copy()
 
-    _mkt_mod.load_marketing_data = lambda: (sales_rafi.copy(), products_rafi.copy())
-
-    # 3. Cek cache GA agar restart server instan
-    excel_mtime = os.path.getmtime(cari_file_data("hpp_produk_aktual"))
+    data_sig = f"{len(df_ga)}|{float(df_ga['harga_jual'].sum()):.1f}|{float(df_ga['hpp'].sum()):.1f}|{float(df_ga['total_terjual'].sum()):.1f}"
     if os.path.exists(CACHE_GA_PATH):
         try:
             with open(CACHE_GA_PATH, "r", encoding="utf-8") as f:
                 cached = json.load(f)
-            if cached.get("mtime") == excel_mtime and isinstance(cached.get("hasil"), list):
+            if cached.get("sig") == data_sig and isinstance(cached.get("hasil"), list) and len(cached["hasil"]) >= 3:
                 _HASIL_BUNDLING_GA = cached["hasil"]
-                print(f"[Agent Marketing] Memuat {len(_HASIL_BUNDLING_GA)} paket bundling (v2) dari cache.")
+                print(f"[Agent Marketing] Memuat {len(_HASIL_BUNDLING_GA)} paket bundling GA dari cache.")
         except Exception:
             pass
 
     if _HASIL_BUNDLING_GA is None:
         _THREAD_GA = threading.Thread(
             target=_jalankan_ga_background,
-            args=(products_ga, excel_mtime),
+            args=(products_ga, data_sig),
             daemon=True,
         )
         _THREAD_GA.start()
 
+    cfg_awal = muat_konfigurasi_promo()
     return {
-        "analysis": _mkt_mod.marketing_analysis(),
-        "conditional_promo": _mkt_mod.conditional_promo(),
-        "product_combinations": _hitung_pasangan_bersama(df_sales),
+        "analysis": marketing_analysis(_SALES_RAFI, _PRODUCTS_RAFI),
+        "conditional_promo": conditional_promo(
+            _SALES_RAFI,
+            _PRODUCTS_RAFI,
+            minimum_transaction=cfg_awal["minimum_transaction"],
+            minimum_margin_percent=cfg_awal["minimum_margin_percent"],
+            maximum_discount_percent=cfg_awal["maximum_discount_percent"],
+        ),
+        "product_combinations": hitung_pasangan_bersama(df_sales, top_n=10),
     }
 
 
 HASIL_MARKETING = _siapkan_data_marketing()
 
 
+def _tanggal_representatif_event(kode_event: str) -> Optional[datetime.date]:
+    year = datetime.date.today().year
+    if kode_event == "weekend":
+        target = datetime.date(year, 12, 31)
+        while target.weekday() < 5:
+            target -= datetime.timedelta(days=1)
+        return target
+    if kode_event == "payday":
+        return datetime.date(year, 12, 25)
+    if kode_event == "double_date":
+        return datetime.date(year, 12, 12)
+    return None
+
+
 # =====================================================================
-# 8 LANGCHAIN TOOLS (Bundling Dinamis, Analisis Aturan/Produk, Diskon, AOV, Pasangan, Event, Kalender, Custom)
+# 12 LANGCHAIN TOOLS (Aturan Promo Owner, Bundling GA, Diskon, AOV, Pasangan, Event, Kalender, Custom)
 # =====================================================================
+@tool
+def tool_lihat_aturan_promo() -> str:
+    """Menampilkan konfigurasi aturan promo yang sedang aktif."""
+    config = muat_konfigurasi_promo()
+    return (
+        "Berikut aturan promo aktif Dapoyumya:\n"
+        f"• Minimum transaksi: Rp{config['minimum_transaction']:,.0f}\n"
+        f"• Minimum margin: {config['minimum_margin_percent']}%\n"
+        f"• Maksimal diskon: {config['maximum_discount_percent']}%"
+    ).replace(",", ".")
+
+
+@tool
+def tool_simulasi_aturan_promo(
+    minimum_transaksi: float,
+    minimum_margin: float,
+    maksimal_diskon: float,
+    diskon_simulasi: Optional[float] = None,
+) -> str:
+    """Menguji aturan promo sementara dengan diskon simulasi fleksibel tanpa mengubah konfigurasi aktif."""
+    try:
+        config = validasi_konfigurasi_promo({
+            "minimum_transaction": minimum_transaksi,
+            "minimum_margin_percent": minimum_margin,
+            "maximum_discount_percent": maksimal_diskon,
+        })
+        diskon_uji = config["maximum_discount_percent"] if diskon_simulasi is None else float(diskon_simulasi)
+
+        hasil = conditional_promo(
+            _SALES_RAFI,
+            _PRODUCTS_RAFI,
+            minimum_transaction=config["minimum_transaction"],
+            minimum_margin_percent=config["minimum_margin_percent"],
+            maximum_discount_percent=config["maximum_discount_percent"],
+            discount_percent=diskon_uji,
+        )
+        return (
+            "Hasil simulasi aturan promo sementara (belum disimpan):\n"
+            f"• Aturan uji: min belanja Rp{config['minimum_transaction']:,.0f}, min margin {config['minimum_margin_percent']}%, maks diskon {config['maximum_discount_percent']}%\n"
+            f"• Diskon yang disimulasikan: {hasil['discount_percent']}%\n"
+            f"• Tahap 1 — Memenuhi minimum belanja: {hasil['jumlah_transaksi_memenuhi_minimum']} dari {hasil['total_transaksi']:,} transaksi\n"
+            f"• Tahap 2 — Lolos seluruh syarat promo (setelah cek margin): {hasil['transactions_eligible_after_margin_check']} transaksi "
+            f"(ditolak karena margin kurang: {hasil['transactions_rejected_after_margin_check']} transaksi)\n"
+            f"• Rata-rata margin transaksi yang lolos: {hasil['average_promo_margin_eligible_percent']}%\n"
+            "Aturan promo aktif tidak berubah."
+        ).replace(",", ".")
+    except (ValueError, TypeError, KeyError) as err:
+        return f"Simulasi promo gagal: {err}"
+
+
+@tool
+def tool_simpan_aturan_promo(minimum_transaksi: float, minimum_margin: float, maksimal_diskon: float) -> str:
+    """Menyimpan aturan promo baru sebagai konfigurasi aktif permanen di MySQL."""
+    try:
+        config = simpan_konfigurasi_promo({
+            "minimum_transaction": minimum_transaksi,
+            "minimum_margin_percent": minimum_margin,
+            "maximum_discount_percent": maksimal_diskon,
+        })
+        return (
+            "Aturan promo berhasil disimpan sebagai aturan aktif:\n"
+            f"• Minimum transaksi: Rp{config['minimum_transaction']:,.0f}\n"
+            f"• Minimum margin: {config['minimum_margin_percent']}%\n"
+            f"• Maksimal diskon: {config['maximum_discount_percent']}%"
+        ).replace(",", ".")
+    except Exception as err:
+        return f"Aturan promo gagal disimpan: {err}"
+
+
+@tool
+def tool_reset_aturan_promo() -> str:
+    """Mengembalikan aturan promo aktif ke konfigurasi default."""
+    try:
+        config = simpan_konfigurasi_promo(DEFAULT_PROMO_CONFIG)
+        return (
+            "Aturan promo berhasil dikembalikan ke pengaturan awal:\n"
+            f"• Minimum transaksi: Rp{config['minimum_transaction']:,.0f}\n"
+            f"• Minimum margin: {config['minimum_margin_percent']}%\n"
+            f"• Maksimal diskon: {config['maximum_discount_percent']}%"
+        ).replace(",", ".")
+    except Exception as err:
+        return f"Reset aturan promo gagal: {err}"
+
 
 @tool
 def tool_rekomendasi_bundling(
@@ -344,38 +298,48 @@ def tool_rekomendasi_bundling(
     min_keuntungan: float = 5000.0,
     maks_family: int = 1,
     prioritas: str = "seimbang",
-    top_n: int = 3,
+    top_n: int = 5,
+    alternatif_lain: bool = False,
 ) -> str:
     """
-    [Fitur 1 - Rekomendasi Paket Bundling Dinamis] Menyusun rekomendasi paket bundling berdasarkan
-    data penjualan dan HPP aktual Agustus–September 2026 dengan filter fleksibel:
-    - jumlah_produk: 0 (otomatis 2-3 produk terbaik), 2 (tepat 2 produk), atau 3 (tepat 3 produk).
-    - min_keuntungan: batas minimal estimasi laba kotor dalam rupiah (default 5000).
-    - maks_family: batas maksimal produk kategori Family Series dalam 1 paket (0 = tanpa Family Series, 1 = maks 1 Family Series).
-    - prioritas: 'seimbang' (70% laba + 30% popularitas), 'popularitas' (penjualan tertinggi),
-      'hpp_terendah' (total HPP paling rendah yang tetap memenuhi batas laba), atau 'laba_tertinggi'.
-    - top_n: jumlah paket yang ditampilkan (default 3).
+    Menyusun rekomendasi paket bundling (default Top 5 GA, atau sesuai filter jumlah produk,
+    batas laba, maks Family Series, dan prioritas).
+    Setel alternatif_lain=True jika Owner meminta opsi bundling LAIN di luar 5 paket utama yang sudah tampil.
     """
     mode = str(prioritas or "seimbang").lower().strip()
     top_n = max(1, min(int(top_n), 5))
     pakai_default_ga = (
-        int(jumlah_produk) == 0
+        not alternatif_lain
+        and int(jumlah_produk) == 0
         and float(min_keuntungan) == float(MIN_PROFIT)
         and int(maks_family) == int(MAX_FAMILY_PRODUCTS)
         and mode == "seimbang"
-        and top_n == 3
+        and top_n == 5
     )
 
     if pakai_default_ga:
         hasil = _ambil_bundling_ga()
+    elif alternatif_lain:
+        # Ambil paket alternatif yang belum muncul di Top 5 GA utama
+        ga_utama = _ambil_bundling_ga()
+        kunci_utama = {tuple(sorted(x.get("produk") or [])) for x in ga_utama}
+        kandidat_alt = cari_bundling_dengan_filter(
+            _siapkan_tabel_produk_bundling(),
+            jumlah_produk=int(jumlah_produk),
+            min_keuntungan=float(min_keuntungan),
+            maks_family=int(maks_family),
+            prioritas=mode,
+            top_n=15,
+        )
+        hasil = [c for c in kandidat_alt if tuple(sorted(c.get("produk") or [])) not in kunci_utama][:top_n]
     else:
-        hasil = _cari_bundling_dengan_filter(
+        hasil = cari_bundling_dengan_filter(
+            _siapkan_tabel_produk_bundling(),
             jumlah_produk=int(jumlah_produk),
             min_keuntungan=float(min_keuntungan),
             maks_family=int(maks_family),
             prioritas=mode,
             top_n=top_n,
-            hindari_nama_kembar=True,
         )
 
     if not hasil:
@@ -385,53 +349,41 @@ def tool_rekomendasi_bundling(
             f"laba minimal: Rp{int(round(min_keuntungan)):,}).".replace(",", ".")
         )
 
-    ket_filter = []
-    if int(jumlah_produk) in (2, 3):
-        ket_filter.append(f"tepat {int(jumlah_produk)} produk")
-    if int(maks_family) == 0:
-        ket_filter.append("tanpa produk Family Series")
-    elif int(maks_family) == 1:
-        ket_filter.append("maksimal 1 produk Family Series")
-    if mode in ("popularitas", "populer", "terlaris"):
-        ket_filter.append("prioritas popularitas penjualan tertinggi")
-    elif mode in ("hpp_terendah", "hpp", "termurah", "modal_rendah"):
-        ket_filter.append("prioritas total HPP paling rendah")
-    elif mode in ("laba_tertinggi", "laba", "profit"):
-        ket_filter.append("prioritas estimasi laba tertinggi")
-    ket_filter.append(f"laba minimal Rp{int(round(min_keuntungan)):,}".replace(",", "."))
-
-    baris = [
-        f"Rekomendasi {len(hasil)} paket bundling Dapoyumya periode Agustus–September 2026 "
-        f"({', '.join(ket_filter)}; harga di bawah adalah harga normal sebelum diskon):\n"
-    ]
+    judul = (
+        f"Berikut {len(hasil)} rekomendasi paket bundling alternatif lainnya di luar 5 paket utama (harga normal sebelum diskon):\n"
+        if alternatif_lain
+        else f"Rekomendasi {len(hasil)} paket bundling Dapoyumya periode Agustus–September 2026 (harga di bawah adalah harga normal sebelum diskon):\n"
+    )
+    baris = [judul]
     for rank, item in enumerate(hasil, start=1):
-        daftar_prod = (
-            " + ".join(item["label_produk"])
-            if "label_produk" in item
-            else _format_nama_item_ga(item)
-        )
+        daftar_prod = _format_nama_item_ga(item)
         harga = int(round(item["total_harga_normal"]))
         hpp = int(round(item["total_hpp"]))
         laba = int(round(item["estimasi_laba"]))
-        margin_pct = round((laba / harga) * 100, 1) if harga > 0 else 0
+        margin_pct = round((laba / harga) * 100.0, 1) if harga > 0 else 0.0
         jml_fam = int(item.get("jumlah_family", 0))
         jml_item = int(item.get("jumlah_produk", len(item.get("produk", []))))
         ket_fam = "tidak ada Family Series" if jml_fam == 0 else f"{jml_fam} produk Family Series"
+        fitness = item.get("fitness")
+        skor = item.get("skor")
+        info_skor = (
+            f"   • Nilai Fitness GA: {float(fitness):.2f}\n"
+            if fitness is not None
+            else (f"   • Skor kombinasi: {float(skor):.2f}\n" if skor is not None else "")
+        )
+        label_nomor = f"Alternatif Bundling {rank}" if alternatif_lain else f"Paket Bundling {rank}"
         baris.append(
-            f"{rank}. Paket Bundling {rank} ({jml_item} produk, {ket_fam}): {daftar_prod}\n"
-            f"   • Harga normal paket: Rp{harga:,}\n"
-            f"   • Total HPP aktual: Rp{hpp:,} | Estimasi laba kotor: Rp{laba:,} (margin sekitar {margin_pct}%)\n"
-            f"   • Total popularitas gabungan: {int(round(item['total_popularitas']))} paket terjual\n"
-            .replace(",", ".")
+            f"{rank}. {label_nomor} ({jml_item} produk, {ket_fam}): {daftar_prod}\n"
+            f"   • Harga normal: Rp{harga:,} | Total HPP: Rp{hpp:,}\n"
+            f"   • Estimasi laba kotor: Rp{laba:,} (margin sekitar {margin_pct}%)\n"
+            f"   • Popularitas gabungan: {int(round(item['total_popularitas']))} paket terjual\n"
+            f"{info_skor}".replace(",", ".")
         )
     return "\n".join(baris).strip()
-
 
 def _cari_varian_untuk_cek_gabung(teks_produk: str) -> list:
     df = _siapkan_tabel_produk_bundling()
     q_low = str(teks_produk or "").lower()
-
-    # Kasus khusus: 1 nama menu dengan 2 paket berbeda (mis. "Dimsum Mentai Reguler Paket A dan Paket B")
     paket_disebut = re.findall(r"paket\s+([a-z0-9]+)", q_low)
     if len(paket_disebut) >= 2:
         base_clean = re.sub(r"paket\s+[a-z0-9]+", " ", q_low)
@@ -446,7 +398,6 @@ def _cari_varian_untuk_cek_gabung(teks_produk: str) -> list:
         if len(terpilih) >= 2:
             return terpilih
 
-    # Kasus umum: 2 nama menu berbeda dipisahkan dan / + / ,
     potongan = [p.strip() for p in re.split(r",|\+|&|\bdan\b|\bdengan\b|\bsama\b", teks_produk, flags=re.IGNORECASE) if p.strip()]
     terpilih = []
     stop = {"apakah", "boleh", "bisa", "digabungkan", "digabung", "gabungkan", "dalam", "satu", "bundling", "jelaskan", "alasannya", "dimsum"}
@@ -462,13 +413,7 @@ def _cari_varian_untuk_cek_gabung(teks_produk: str) -> list:
 
 @tool
 def tool_analisis_produk_dan_aturan_bundling(topik: str = "produk_terbaik", produk_dicari: str = "") -> str:
-    """
-    [Fitur 1B - Analisis Mendalam Bundling & Aturan] Menjawab pertanyaan analitis seputar bundling:
-    - topik='produk_terbaik': daftar produk paling menguntungkan (laba rupiah tertinggi, margin tertinggi, dan terlaris) untuk dijadikan bagian bundling.
-    - topik='bandingkan_bundling': menjelaskan secara detail mengapa Bundling 1 lebih direkomendasikan daripada Bundling 2 dan Bundling 3.
-    - topik='cek_gabung': mengecek apakah 2 produk/varian tertentu (misal 'Dimsum Mentai Reguler Paket A dan Paket B') boleh digabungkan dalam satu bundling beserta alasan aturan & strateginya. Isi parameter produk_dicari.
-    - topik='dampak_harga': menjelaskan bagaimana perubahan harga jual produk memengaruhi perhitungan dan peringkat rekomendasi bundling.
-    """
+    """Menjawab pertanyaan analitis seputar bundling (produk_terbaik, bandingkan_bundling, cek_gabung, dampak_harga)."""
     t = str(topik or "produk_terbaik").lower().strip()
 
     if t == "bandingkan_bundling":
@@ -479,107 +424,52 @@ def tool_analisis_produk_dan_aturan_bundling(topik: str = "produk_terbaik", prod
         n1, n2 = _format_nama_item_ga(b1), _format_nama_item_ga(b2)
         laba1, laba2 = int(round(b1["estimasi_laba"])), int(round(b2["estimasi_laba"]))
         harga1, harga2 = int(round(b1["total_harga_normal"])), int(round(b2["total_harga_normal"]))
-        hpp1, hpp2 = int(round(b1["total_hpp"])), int(round(b2["total_hpp"]))
-        m1 = round((laba1 / harga1) * 100, 1) if harga1 else 0
-        m2 = round((laba2 / harga2) * 100, 1) if harga2 else 0
+        m1 = round((laba1 / harga1) * 100.0, 1) if harga1 else 0.0
+        m2 = round((laba2 / harga2) * 100.0, 1) if harga2 else 0.0
         pop1, pop2 = int(round(b1["total_popularitas"])), int(round(b2["total_popularitas"]))
         skor1, skor2 = round(float(b1.get("fitness", 0)), 2), round(float(b2.get("fitness", 0)), 2)
-
         return (
-            "Perbandingan Bundling 1 vs Bundling 2 (data aktual Agustus–September 2026):\n\n"
-            f"• Bundling 1: {n1}\n"
-            f"  Harga Rp{harga1:,}, HPP Rp{hpp1:,}, Laba kotor Rp{laba1:,} (margin {m1}%), Popularitas {pop1} paket terjual, Skor penilaian {skor1}.\n"
-            f"• Bundling 2: {n2}\n"
-            f"  Harga Rp{harga2:,}, HPP Rp{hpp2:,}, Laba kotor Rp{laba2:,} (margin {m2}%), Popularitas {pop2} paket terjual, Skor penilaian {skor2}.\n\n"
-            "Alasan Bundling 1 lebih direkomendasikan daripada Bundling 2:\n"
-            f"1. Laba kotor lebih besar sekitar Rp{laba1 - laba2:,} (margin {m1}% dibanding {m2}%), di mana faktor keuntungan memiliki bobot penilaian paling besar (70%).\n"
-            f"2. Permintaan pasar lebih kuat, unggul {pop1 - pop2} paket terjual ({pop1} vs {pop2} paket) dengan bobot popularitas 30%.\n"
-            f"3. Karena unggul di sisi keuntungan sekaligus popularitas, skor gabungan Bundling 1 ({skor1}) lebih tinggi dibandingkan Bundling 2 ({skor2})."
+            "Perbandingan Bundling 1 vs Bundling 2 (Agustus–September 2026):\n\n"
+            f"• Bundling 1: {n1} — Harga Rp{harga1:,}, Laba Rp{laba1:,} (margin {m1}%), Terjual {pop1} paket, Skor {skor1}\n"
+            f"• Bundling 2: {n2} — Harga Rp{harga2:,}, Laba Rp{laba2:,} (margin {m2}%), Terjual {pop2} paket, Skor {skor2}\n\n"
+            f"Bundling 1 unggul karena selisih laba kotor Rp{laba1 - laba2:,} (bobot keuntungan 70%) "
+            f"dan selisih permintaan {pop1 - pop2} paket terjual (bobot popularitas 30%)."
         ).replace(",", ".")
 
     if t == "cek_gabung":
         items = _cari_varian_untuk_cek_gabung(produk_dicari)
         if len(items) < 2:
             return (
-                "Iya, bisa kok Owner! Dua varian boleh digabung jadi satu paket selama ukuran/variannya berbeda, "
-                "isi paketnya 2–3 menu, maksimal ada 1 menu Family Series, dan untungnya minimal Rp5.000. "
-                "Cuma kalau rasanya sama persis dan beda ukuran saja, biasanya kurang menarik buat pelanggan dibandingkan gabung varian rasa yang berbeda."
+                "Iya, bisa kok Owner! Dua varian boleh digabung selama ukurannya berbeda, total isi paket 2–3 menu, "
+                "maksimal 1 produk Family Series, dan untung kotornya minimal Rp5.000."
             )
         a, b = items[0], items[1]
-        beda_id = a["id_produk"] != b["id_produk"]
-        sama_nama = a["nama_produk"].lower() == b["nama_produk"].lower()
         fam_count = sum(1 for x in (a, b) if x["kategori"] == "Family Series")
         tot_harga = int(round(a["harga_jual"] + b["harga_jual"]))
         tot_hpp = int(round(a["hpp"] + b["hpp"]))
         tot_laba = tot_harga - tot_hpp
-        margin = round((tot_laba / tot_harga) * 100, 1) if tot_harga else 0
-
-        syarat_ok = beda_id and fam_count <= MAX_FAMILY_PRODUCTS and tot_laba >= MIN_PROFIT
-        pembuka = (
-            f"Iya, bisa banget Owner! {a['label_tampil']} dan {b['label_tampil']} boleh digabungkan dalam satu bundling."
-            if syarat_ok
-            else f"Untuk saat ini, {a['label_tampil']} dan {b['label_tampil']} belum disarankan digabungkan dalam satu bundling."
-        )
-
-        alasan = [
-            f"{pembuka}\n",
-            "Ini alasannya:",
-            f"• Keduanya punya ukuran isi yang berbeda ({a['label_tampil']} dan {b['label_tampil']}), jadi tetap sah sebagai 2 pilihan menu dalam 1 paket.",
-            f"• Jumlah menunya masuk di rentang 2–3 item dan {'tidak melanggar' if fam_count <= MAX_FAMILY_PRODUCTS else 'melebihi'} batas maksimal 1 produk Family Series.",
-            f"• Dari hitungan aktual, harga gabungannya Rp{tot_harga:,} dengan HPP Rp{tot_hpp:,}, sehingga estimasi laba kotornya Rp{tot_laba:,} (margin sekitar {margin}%) — jauh di atas batas untung minimal Rp{int(MIN_PROFIT):,}.",
-        ]
-        if sama_nama:
-            alasan.append(
-                "\nTips buat jualan: Walaupun boleh digabung, karena rasa keduanya sama persis dan cuma beda ukuran, "
-                "pelanggan mungkin tidak merasa dapat variasi rasa. Kalau mau lebih laris, biasanya lebih menarik menggabungkannya dengan varian rasa lain, misalnya Dimsum Goreng Keju atau Original."
-            )
-        return "\n".join(alasan).replace(",", ".")
+        margin = round((tot_laba / tot_harga) * 100.0, 1) if tot_harga else 0.0
+        syarat_ok = a["id_produk"] != b["id_produk"] and fam_count <= MAX_FAMILY_PRODUCTS and tot_laba >= MIN_PROFIT
+        status = "boleh digabungkan" if syarat_ok else "belum disarankan digabungkan"
+        return (
+            f"{a['label_tampil']} dan {b['label_tampil']} {status} dalam satu bundling.\n"
+            f"• Harga gabungan Rp{tot_harga:,}, HPP Rp{tot_hpp:,}, estimasi laba Rp{tot_laba:,} (margin sekitar {margin}%)."
+        ).replace(",", ".")
 
     if t == "dampak_harga":
         return (
-            "Iya, betul sekali Owner! Kalau harga jual produk berubah, rekomendasi paket bundling-nya juga bisa ikut berubah.\n\n"
-            "Kenapa bisa begitu?\n"
-            f"• Penilaian bundling paling banyak melihat besarnya untung kotor (bobot {int(PROFIT_WEIGHT * 100)}%) ditambah seberapa laris menunya (bobot {int(POPULARITY_WEIGHT * 100)}%).\n"
-            "• Kalau harga jual suatu menu naik sementara modal HPP-nya tetap, untungnya jadi lebih tebal sehingga menu itu lebih berpeluang masuk ke 3 paket rekomendasi teratas.\n"
-            f"• Sebaliknya, kalau harga jual diturunkan terlalu jauh, untungnya bisa menyusut (bahkan di bawah batas minimal Rp{int(MIN_PROFIT):,}) sehingga kalah menarik dibandingkan kombinasi menu lain.\n"
-            "• Selain itu, batas diskon aman supaya margin tetap terjaga minimal 25% juga otomatis ikut menyesuaikan harga jual barunya."
-        ).replace(",", ".")
+            "Iya, betul sekali Owner! Perubahan harga jual otomatis memengaruhi peringkat paket bundling "
+            f"karena penilaian paling besar melihat estimasi laba kotor (bobot {int(PROFIT_WEIGHT * 100)}%) "
+            f"ditambah popularitas menu (bobot {int(POPULARITY_WEIGHT * 100)}%), sekaligus mengubah batas diskon aman."
+        )
 
-    # Default: topik == "produk_terbaik"
     df = _siapkan_tabel_produk_bundling()
     top_laba = df.sort_values(["laba", "total_terjual"], ascending=False).head(5)
-    top_margin = df.sort_values(["margin_pct", "total_terjual"], ascending=False).head(5)
-    top_pop = df.sort_values(["total_terjual", "laba"], ascending=False).head(5)
-
-    baris = [
-        "Berdasarkan data penjualan dan HPP aktual Dapoyumya periode Agustus–September 2026, "
-        "berikut produk yang paling menguntungkan untuk dijadikan bagian dari paket bundling:\n",
-        "1. Produk dengan laba kotor rupiah terbesar per paket (pendorong utama keuntungan bundling, bobot 70%):"
-    ]
+    baris = ["Produk dengan laba kotor terbesar per paket untuk bundling (Agustus–September 2026):\n"]
     for i, r in enumerate(top_laba.itertuples(), start=1):
         baris.append(
-            f"   • {i}. {r.label_tampil} ({r.kategori}) — Laba kotor Rp{int(round(r.laba)):,} "
-            f"(Harga Rp{int(round(r.harga_jual)):,}, HPP Rp{int(round(r.hpp)):,}, margin {r.margin_pct}%, terjual {int(round(r.total_terjual))} paket)"
+            f"{i}. {r.label_tampil} ({r.kategori}) — Laba Rp{int(round(r.laba)):,} (margin {r.margin_pct}%, terjual {int(round(r.total_terjual))} paket)"
         )
-
-    baris.append("\n2. Produk dengan persentase margin tertinggi (aman untuk dipadukan dengan promo diskon):")
-    for i, r in enumerate(top_margin.itertuples(), start=1):
-        baris.append(
-            f"   • {i}. {r.label_tampil} ({r.kategori}) — Margin {r.margin_pct}% "
-            f"(Laba kotor Rp{int(round(r.laba)):,}, terjual {int(round(r.total_terjual))} paket)"
-        )
-
-    baris.append("\n3. Produk paling populer untuk menjadi penarik pembeli dalam bundling (bobot 30%):")
-    for i, r in enumerate(top_pop.itertuples(), start=1):
-        baris.append(
-            f"   • {i}. {r.label_tampil} ({r.kategori}) — Terjual {int(round(r.total_terjual))} paket "
-            f"(Laba kotor Rp{int(round(r.laba)):,}, margin {r.margin_pct}%)"
-        )
-
-    baris.append(
-        "\nCatatan: Karena dalam satu paket bundling maksimal hanya boleh berisi 1 produk Family Series, "
-        "kombinasi paling kuat biasanya memadukan 1 produk Family Series berlaba besar dengan 1–2 produk non-Family yang paling laris atau bermargin tinggi."
-    )
     return "\n".join(baris).replace(",", ".")
 
 
@@ -587,329 +477,191 @@ def tool_analisis_produk_dan_aturan_bundling(topik: str = "produk_terbaik", prod
 def tool_simulasi_diskon_bundling(
     nomor_bundling: int = 1,
     diskon_persen: float = 10.0,
-    harga_normal: float = 0.0,
-    total_hpp: float = 0.0,
 ) -> str:
     """
-    [Fitur Simulasi Harga & Diskon Bundling] Menghitung harga akhir promo, potongan rupiah,
-    estimasi laba, margin setelah diskon, serta batas diskon maksimal yang aman untuk paket bundling.
+    Menghitung harga promo, potongan rupiah, laba, margin setelah diskon, serta batas diskon aman
+    untuk Paket Bundling 1 sampai 5. Harga normal dan HPP otomatis diambil dari data sistem,
+    cukup isi nomor_bundling (1-5) dan diskon_persen.
     """
-    nama_paket = f"Paket Bundling {nomor_bundling}"
-    if harga_normal <= 0:
-        hasil_ga = _ambil_bundling_ga()
-        idx = max(0, min(int(nomor_bundling) - 1, len(hasil_ga) - 1)) if hasil_ga else -1
-        if idx < 0:
-            return "Data paket bundling belum tersedia untuk disimulasikan."
-        item = hasil_ga[idx]
-        nama_paket = f"Paket Bundling {idx + 1} ({_format_nama_item_ga(item)})"
-        harga_normal = float(item["total_harga_normal"])
-        total_hpp = float(item["total_hpp"])
+    cfg = muat_konfigurasi_promo()
+    hasil_ga = _ambil_bundling_ga()
+    if not hasil_ga:
+        return "Data paket bundling belum tersedia untuk disimulasikan."
+
+    idx = max(0, min(int(nomor_bundling or 1) - 1, len(hasil_ga) - 1))
+    item = hasil_ga[idx]
+    nama_paket = f"Paket Bundling {idx + 1} ({_format_nama_item_ga(item)})"
+    harga_normal = float(item["total_harga_normal"])
+    total_hpp = float(item["total_hpp"])
 
     try:
         res = calculate_bundle_price(
             normal_price=harga_normal,
             total_hpp=total_hpp,
             discount_percent=diskon_persen,
+            minimum_margin_percent=cfg["minimum_margin_percent"],
+            max_discount_percent=max(30.0, cfg["maximum_discount_percent"]),
         )
     except ValueError as err:
         return str(err)
 
-    status_layak = "Aman & memenuhi batas margin minimal (25%)" if res["eligible"] else res["message"]
     return (
-        f"Hasil simulasi harga promo untuk {nama_paket} dengan diskon {res['discount_percent']}%:\n\n"
-        f"• Harga normal paket: Rp{int(round(res['normal_price'])):,}\n"
-        f"• Potongan diskon ({res['discount_percent']}%): Rp{int(round(res['discount_amount'])):,}\n"
-        f"• Harga promo setelah diskon: Rp{int(round(res['promo_price'])):,}\n"
-        f"• Total HPP aktual: Rp{int(round(res['total_hpp'])):,}\n"
-        f"• Estimasi laba kotor setelah diskon: Rp{int(round(res['estimated_profit'])):,} (margin {res['margin_percent']}%)\n"
-        f"• Batas diskon maksimal agar margin tetap minimal {int(res['minimum_margin_percent'])}%: "
-        f"hingga {res['max_allowed_discount_percent']}%\n"
-        f"• Status kelayakan: {status_layak}"
+        f"Hasil simulasi harga promo {nama_paket} (diskon {res['discount_percent']}%):\n"
+        f"• Harga normal: Rp{int(round(res['normal_price'])):,} | Potongan: Rp{int(round(res['discount_amount'])):,}\n"
+        f"• Harga promo: Rp{int(round(res['promo_price'])):,} | Total HPP: Rp{int(round(res['total_hpp'])):,}\n"
+        f"• Estimasi laba setelah diskon: Rp{int(round(res['estimated_profit'])):,} (margin {res['margin_percent']}%)\n"
+        f"• Batas diskon maksimal (margin minimal {int(res['minimum_margin_percent'])}%): hingga {res['max_allowed_discount_percent']}%\n"
+        f"• Status: {res['message']}"
     ).replace(",", ".")
-
 
 @tool
 def tool_analisis_aov_dan_promo(
-    minimum_transaksi: float = 100000.0,
+    minimum_transaksi: Optional[float] = None,
     diskon_persen: float = 0.0,
     id_produk_hadiah: str = "",
     jumlah_hadiah: int = 1,
 ) -> str:
-    """
-    [Fitur 2] Mengambil ringkasan rata-rata nilai belanja per transaksi (AOV), total transaksi valid,
-    margin laba kotor aktual, serta evaluasi aturan promo bersyarat (conditional promo).
-    """
+    """Mengambil indikator AOV, total transaksi valid, margin kotor, serta evaluasi promo per transaksi individual."""
     summary = HASIL_MARKETING["analysis"]
-    if (
-        minimum_transaksi == 100000.0
-        and diskon_persen == 0.0
-        and not str(id_produk_hadiah or "").strip()
-    ):
-        promo = HASIL_MARKETING["conditional_promo"]
-    else:
-        try:
-            promo = _mkt_mod.conditional_promo(
-                minimum_transaction=minimum_transaksi,
-                gift_product_id=str(id_produk_hadiah or "").strip() or None,
-                gift_quantity=max(1, int(jumlah_hadiah)),
-                discount_percent=diskon_persen,
-            )
-        except ValueError as err:
-            return str(err)
+    cfg = muat_konfigurasi_promo()
+    min_aktif = cfg["minimum_transaction"] if minimum_transaksi is None else float(minimum_transaksi)
 
-    eval_aov = evaluate_transaction(
-        amount=summary["aov"],
-        margin_percent=summary["estimasi_margin_kotor_percent"],
-        config={"minimum_transaction": minimum_transaksi},
-    )
-    status_aov = (
-        "Rata-rata transaksi sudah memenuhi syarat minimum"
-        if eval_aov["eligible"]
-        else f"Rata-rata transaksi belum mencapai minimum belanja Rp{int(round(minimum_transaksi)):,}"
-    )
-
-    baris = [
-        "Berdasarkan data transaksi dan HPP aktual Dapoyumya periode Agustus–September 2026:\n",
-        f"• Total transaksi valid: {summary['total_transaksi']:,} transaksi",
-        f"• Total pendapatan transaksi valid: Rp{int(round(summary['total_pendapatan'])):,}",
-        f"• Rata-rata nilai belanja per transaksi (AOV): Rp{int(round(summary['aov'])):,}",
-        f"• Total estimasi laba kotor: Rp{int(round(summary['estimasi_laba_kotor'])):,} "
-        f"(margin kotor rata-rata {summary['estimasi_margin_kotor_percent']}%)",
-        f"• Evaluasi aturan promo bersyarat (minimal belanja Rp{int(round(minimum_transaksi)):,}, "
-        f"batas diskon maksimal {int(DEFAULT_PROMO_CONFIG['maximum_discount_percent'])}%): {status_aov}",
-        f"• Transaksi historis yang memenuhi syarat minimal belanja: "
-        f"{promo['jumlah_transaksi_memenuhi_minimum']} dari {promo['total_transaksi']} transaksi",
-    ]
-    if promo.get("gift_product_id"):
-        baris.append(
-            f"• Estimasi biaya HPP hadiah gratis ({promo['gift_quantity']} paket {promo['gift_product_id']}): "
-            f"Rp{int(round(promo['estimated_gift_hpp'])):,}"
+    try:
+        promo = conditional_promo(
+            _SALES_RAFI,
+            _PRODUCTS_RAFI,
+            minimum_transaction=min_aktif,
+            gift_product_id=str(id_produk_hadiah or "").strip() or None,
+            gift_quantity=max(1, int(jumlah_hadiah)),
+            discount_percent=float(diskon_persen),
+            minimum_margin_percent=cfg["minimum_margin_percent"],
+            maximum_discount_percent=cfg["maximum_discount_percent"],
         )
-    return "\n".join(baris).replace(",", ".")
+    except (ValueError, TypeError) as err:
+        return str(err)
+
+    return (
+        "Ringkasan AOV & Evaluasi Promo (Agustus–September 2026):\n"
+        f"• Total transaksi valid: {summary['total_transaksi']:,} transaksi | Pendapatan: Rp{int(round(summary['total_pendapatan'])):,}\n"
+        f"• Indikator rata-rata belanja (AOV): Rp{int(round(summary['aov'])):,} | Margin kotor rata-rata: {summary['estimasi_margin_kotor_percent']}%\n"
+        "  (Catatan: AOV digunakan sebagai indikator rata-rata belanja, bukan penentu tunggal kelayakan promo; kelayakan dinilai per transaksi individual.)\n"
+        f"• Aturan promo aktif: min belanja Rp{int(round(min_aktif)):,}, min margin {cfg['minimum_margin_percent']}%, maks diskon {cfg['maximum_discount_percent']}%\n"
+        f"• Diskon yang disimulasikan: {promo['discount_percent']}%\n"
+        f"• Memenuhi minimum belanja: {promo['jumlah_transaksi_memenuhi_minimum']} dari {promo['total_transaksi']:,} transaksi\n"
+        f"• Benar-benar lolos seluruh syarat promo (setelah cek margin): {promo['transactions_eligible_after_margin_check']} transaksi "
+        f"(ditolak cek margin: {promo['transactions_rejected_after_margin_check']} transaksi)"
+    ).replace(",", ".")
 
 
 @tool
 def tool_pasangan_produk_dibeli_bersama(top_n: int = 5) -> str:
-    """
-    [Fitur 3] Menampilkan pasangan produk yang paling sering dibeli bersamaan dalam satu transaksi.
-    """
+    """Menampilkan pasangan produk yang paling sering dibeli bersamaan dalam satu transaksi."""
     kombinasi = HASIL_MARKETING["product_combinations"][: max(1, min(top_n, 10))]
     if not kombinasi:
         return "Belum ada data pasangan produk yang sering dibeli bersama."
-
-    baris = [
-        f"Berdasarkan data transaksi Dapoyumya periode Agustus–September 2026, "
-        f"berikut {len(kombinasi)} pasangan menu yang paling sering dibeli bersamaan:\n"
-    ]
+    baris = [f"Top {len(kombinasi)} pasangan menu paling sering dibeli bersama (Agustus–September 2026):\n"]
     for i, item in enumerate(kombinasi, start=1):
-        baris.append(
-            f"{i}. {item['produk_1']} + {item['produk_2']} (muncul bersama di {item['jumlah_transaksi_bersama']} transaksi)"
-        )
+        baris.append(f"{i}. {item['produk_1']} + {item['produk_2']} ({item['jumlah_transaksi_bersama']} transaksi bersama)")
     return "\n".join(baris)
 
 
 @tool
 def tool_rekomendasi_kampanye_event(event_name: str = "") -> str:
-    """
-    [Fitur 4 - Momentum Marketing / Kampanye Event] Memberikan ide kampanye pemasaran
-    berdasarkan momen kalender: 'weekend', 'payday', 'double_date', atau 'ramadan'.
-    """
+    """Analisis kampanye momentum berdasarkan data historis penjualan, popularitas produk, laba, dan margin."""
     ev = str(event_name or "").lower().strip().replace(" ", "_")
-
-    if not ev or ev in ("all", "semua", "umum", "momentum", "momentum_marketing", "event"):
-        daftar_event = ["weekend", "payday", "double_date", "ramadan"]
-        baris = ["Rekomendasi Ide Kampanye Momentum Pemasaran Dapoyumya:\n"]
-        for idx, kode_ev in enumerate(daftar_event, start=1):
-            info = recommend_event_campaign(kode_ev)
-            baris.append(
-                f"{idx}. {info.get('name', kode_ev)}\n"
-                f"   • Deskripsi momentum: {info.get('description', '-')}\n"
-            )
-        return "\n".join(baris).strip()
-
     if "gajian" in ev or "payday" in ev:
         ev = "payday"
-    elif "kembar" in ev or "double" in ev or "10" in ev or "11" in ev or "12" in ev:
+    elif "kembar" in ev or "double" in ev or ev in ("10", "11", "12"):
         ev = "double_date"
-    elif "ramadan" in ev or "ramadhan" in ev or "puasa" in ev or "lebaran" in ev:
+    elif any(k in ev for k in ("ramadan", "ramadhan", "puasa", "lebaran")):
         ev = "ramadan"
-    elif "akhir_pekan" in ev or "minggu" in ev or "sabtu" in ev or "weekend" in ev:
+    elif any(k in ev for k in ("akhir_pekan", "minggu", "sabtu", "weekend")):
         ev = "weekend"
 
-    if ev not in EVENTS:
-        ev = "weekend"
+    daftar_event = ["weekend", "payday", "double_date", "ramadan"]
+    event_diproses = daftar_event if (not ev or ev in ("all", "semua", "umum", "momentum", "event")) else [ev if ev in EVENTS else "weekend"]
 
-    hasil = recommend_event_campaign(ev)
-    return (
-        f"Rekomendasi kampanye untuk momentum {ev.replace('_', ' ')}:\n"
-        f"• Nama kampanye: {hasil.get('name', '-')}\n"
-        f"• Deskripsi momentum: {hasil.get('description', '-')}"
-    )
+    hasil_akhir = ["Analisis Kampanye Momentum Pemasaran Dapoyumya:"]
+    for kode_ev in event_diproses:
+        info = recommend_event_campaign(kode_ev)
+        hasil_akhir.append(f"\n• {info['name']} — {info['description']}")
+        target_date = _tanggal_representatif_event(kode_ev)
+        if target_date is None:
+            hasil_akhir.append("  Belum tersedia tanggal historis Ramadan pada periode data Agustus–September 2026.")
+            continue
+
+        hasil = momentum_marketing(_SALES_RAFI, _PRODUCTS_RAFI, target_date)
+        analisis = next((x for x in hasil.get("event_analysis", []) if x.get("event_key") == kode_ev), None)
+        if not analisis or analisis.get("historical_transaction_count", 0) == 0:
+            hasil_akhir.append("  Belum ada transaksi historis yang cocok untuk momen ini.")
+            continue
+
+        hasil_akhir.append(
+            f"  Transaksi historis: {analisis['historical_transaction_count']:,} transaksi | "
+            f"Pendapatan historis: Rp{int(round(analisis['historical_revenue'])):,}".replace(",", ".")
+        )
+        top_pop = [p["nama_produk"] for p in (analisis.get("most_popular") or [])[:3]]
+        top_prof = [p["nama_produk"] for p in (analisis.get("highest_profit") or [])[:3]]
+        if top_pop:
+            hasil_akhir.append(f"  Terlaris: {', '.join(top_pop)}")
+        if top_prof:
+            hasil_akhir.append(f"  Laba tertinggi: {', '.join(top_prof)}")
+
+    return "\n".join(hasil_akhir)
 
 
 @tool
 def tool_perkiraan_mingguan_dan_kalender(target_periode: str = "minggu depan") -> str:
-    """
-    [Fitur 5 - Kalender & Estimasi Mingguan] Membaca kalender tanggal hari ini dan 7 hari ke depan,
-    mendeteksi momen promo kalender, serta menghitung perkiraan kebutuhan penjualan mingguan.
-    """
-    hari_ini = datetime.date.today()
-    minggu_depan_mulai = hari_ini + datetime.timedelta(days=1)
-    minggu_depan_akhir = hari_ini + datetime.timedelta(days=7)
-
-    nama_bulan_id = [
-        "", "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-    ]
-    nama_hari_id = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
-
-    momen_terdeteksi = []
-    for offset in range(1, 8):
-        tgl = hari_ini + datetime.timedelta(days=offset)
-        detected = detect_events(tgl)
-        for ev in detected:
-            if ev["event_key"] == "weekend":
-                momen_terdeteksi.append(f"Akhir pekan ({nama_hari_id[tgl.weekday()]}, {tgl.day} {nama_bulan_id[tgl.month]})")
-            elif ev["event_key"] == "payday" and "Momen gajian (Payday)" not in momen_terdeteksi:
-                momen_terdeteksi.append("Momen gajian (Payday)")
-            elif ev["event_key"] == "double_date":
-                momen_terdeteksi.append(f"Tanggal kembar {tgl.day}.{tgl.month}")
-
-    df_hpp = _DF_HPP_CACHE.copy()
-    df_hpp["ags"] = df_hpp["terjual_agustus"].fillna(0)
-    df_hpp["sep"] = df_hpp["terjual_september"].fillna(0)
-
-    total_ags = int(df_hpp["ags"].sum())
-    total_sep = int(df_hpp["sep"].sum())
-    estimasi_total_mingguan = int(round(total_sep / 4.3))
-    pertumbuhan_pct = round(((total_sep - total_ags) / total_ags) * 100, 1) if total_ags > 0 else 0
-
-    top5 = df_hpp.sort_values("sep", ascending=False).head(5)
-
+    """Membaca kalender 7 hari ke depan, mendeteksi momen promo, dan menghitung estimasi penjualan mingguan."""
+    info = _hitung_kalender_mingguan()
     baris = [
-        f"Kalender saat ini: {nama_hari_id[hari_ini.weekday()]}, {hari_ini.day} {nama_bulan_id[hari_ini.month]} {hari_ini.year}.\n"
-        f"Rentang 7 hari ke depan: {minggu_depan_mulai.day} {nama_bulan_id[minggu_depan_mulai.month]} – "
-        f"{minggu_depan_akhir.day} {nama_bulan_id[minggu_depan_akhir.month]} {minggu_depan_akhir.year}.\n",
-        "Momen promo kalender yang jatuh dalam 7 hari ke depan:",
-        f"• {', '.join(momen_terdeteksi) if momen_terdeteksi else 'Hari biasa (weekday reguler)'}\n",
-        "Perkiraan kebutuhan penjualan mingguan (estimasi berdasarkan tren aktual Agustus–September 2026):",
-        f"• Tren bulanan: Agustus {total_ags:,} paket naik ke September {total_sep:,} paket (tumbuh {pertumbuhan_pct}%).".replace(",", "."),
-        f"• Estimasi target penjualan 1 minggu ke depan: sekitar {estimasi_total_mingguan:,} paket total.".replace(",", "."),
-        "\nTop 5 menu yang paling perlu diprioritaskan minggu depan (estimasi per minggu dari tren September 2026):"
+        f"Kalender saat ini: {info['hari_ini_label']}. Rentang 7 hari ke depan: {info['rentang_label']}.\n",
+        f"• Momen promo 7 hari ke depan: {', '.join(info['momen_terdeteksi']) if info['momen_terdeteksi'] else 'Hari biasa (weekday reguler)'}",
+        f"• Estimasi target penjualan 1 minggu ke depan: sekitar {info['estimasi_mingguan']:,} paket (tren Agustus {info['total_ags']:,} -> September {info['total_sep']:,} paket, {info['pertumbuhan_pct']}%).".replace(",", "."),
+        "\nTop 5 menu prioritas minggu depan:",
     ]
-    for i, r in enumerate(top5.itertuples(), start=1):
-        est_minggu = max(1, int(round(r.sep / 4.3)))
-        baris.append(
-            f"{i}. {r.nama_produk} ({int(r.isi_produk)} pcs, {r.kategori_produk}) — "
-            f"perkiraan sekitar {est_minggu} paket/minggu (harga Rp{int(r.harga_produk):,}, margin {round(r.gross_margin_aktual * 100, 1)}%)"
-            .replace(",", ".")
-        )
-
-    baris.append(
-        "\nCatatan: Angka di atas adalah perkiraan berbasis rata-rata historis Agustus–September 2026."
-    )
+    for i, item in enumerate(info["top5"], start=1):
+        baris.append(f"{i}. {item['nama_produk']} ({item['isi_produk']} pcs) — sekitar {item['estimasi_minggu']} paket/minggu")
     return "\n".join(baris)
 
 
 @tool
 def tool_simulasi_kombinasi_bundling_custom(daftar_menu: str) -> str:
-    """
-    [Fitur 6 - Simulasi Kombinasi Usulan Owner] Menghitung harga normal gabungan,
-    total HPP aktual, estimasi laba kotor, margin kotor, dan total penjualan gabungan
-    untuk kombinasi menu yang diusulkan Owner.
-    """
-    df = _DF_HPP_CACHE.copy()
-    df["total_terjual"] = df["terjual_agustus"].fillna(0) + df["terjual_september"].fillna(0)
-    df["nama_bersih"] = df["nama_produk"].fillna("").astype(str).str.strip()
-    df["kat_bersih"] = df["kategori_produk"].fillna("").astype(str).str.strip()
-
+    """Menghitung harga normal, HPP aktual, estimasi laba kotor, dan margin kombinasi menu usulan Owner."""
+    df = _siapkan_tabel_produk_bundling()
     potongan = [p.strip() for p in re.split(r",|\+|&|\bdan\b|\bsama\b", daftar_menu, flags=re.IGNORECASE) if p.strip()]
-    if not potongan:
+    if len(potongan) < 2:
         return "Sebutkan minimal 2 nama menu yang ingin disimulasikan kombinasinya."
 
-    catatan_pencarian = []
     terpilih = []
-
     for q in potongan:
-        q_low = q.lower()
-        kandidat = df.copy()
-
-        kat_filter = None
-        if "reguler" in q_low or "regular" in q_low:
-            kat_filter = "Reguler Series"
-        elif "premium" in q_low:
-            kat_filter = "Premium Series"
-        elif "family" in q_low:
-            kat_filter = "Family Series"
-        elif "goreng" in q_low:
-            kat_filter = "Favorit Goreng"
-
-        kandidat_kat = kandidat[kandidat["kat_bersih"] == kat_filter] if kat_filter else kandidat
-        kata_buang = {"dimsum", "reguler", "regular", "premium", "family", "series", "yang", "juga", "paket"}
-        tokens = [w for w in re.findall(r"[a-z0-9]+", q_low) if w not in kata_buang]
-
-        def _cocok(df_cek):
-            if not tokens:
-                return df_cek
-            mask = df_cek["nama_bersih"].str.lower().apply(lambda nm: all(t in nm for t in tokens))
-            return df_cek[mask]
-
-        hasil_match = _cocok(kandidat_kat)
-        if hasil_match.empty and kat_filter:
-            match_lain = _cocok(df)
-            if not match_lain.empty:
-                kat_tersedia = ", ".join(sorted(match_lain["kat_bersih"].unique()))
-                catatan_pencarian.append(
-                    f"Catatan katalog: '{q}' tidak tersedia di {kat_filter}; varian tersebut adanya di {kat_tersedia}. "
-                    f"Perhitungan di bawah memakai varian terlarisnya yang tersedia."
-                )
-                hasil_match = match_lain
-            else:
-                catatan_pencarian.append(f"Menu '{q}' tidak ditemukan di katalog Dapoyumya.")
-                continue
-
-        if hasil_match.empty:
-            catatan_pencarian.append(f"Menu '{q}' tidak ditemukan di katalog Dapoyumya.")
+        toks = [w for w in re.findall(r"[a-z0-9]+", q.lower()) if w not in {"dimsum", "series", "paket", "yang"}]
+        if not toks:
             continue
-
-        baris_best = hasil_match.sort_values(["total_terjual", "laba_kotor_aktual"], ascending=False).iloc[0]
-        terpilih.append(baris_best)
+        sub = df[df["label_tampil"].str.lower().apply(lambda nm: all(t in nm for t in toks))]
+        if not sub.empty:
+            terpilih.append(sub.sort_values("total_terjual", ascending=False).iloc[0])
 
     if len(terpilih) < 2:
-        return "\n".join(catatan_pencarian) if catatan_pencarian else "Menu yang dicari kurang dari 2 item valid."
+        return "Menu yang cocok kurang dari 2 item valid di katalog Dapoyumya."
 
-    total_harga = sum(float(x["harga_produk"]) for x in terpilih)
-    total_hpp = sum(float(x["total_hpp_aktual"]) for x in terpilih)
-    total_laba = total_harga - total_hpp
-    margin_pct = round((total_laba / total_harga) * 100, 1) if total_harga > 0 else 0
-    total_jual = int(sum(float(x["total_terjual"]) for x in terpilih))
-
-    baris = ["Hasil simulasi kombinasi usulan Owner (data aktual Agustus–September 2026):\n"]
-    if catatan_pencarian:
-        for c in catatan_pencarian:
-            baris.append(f"• {c}")
-        baris.append("")
-
-    baris.append("Rincian item yang dibandingkan:")
-    for i, x in enumerate(terpilih, start=1):
-        baris.append(
-            f"{i}. {x['nama_bersih']} ({int(x['isi_produk'])} pcs, {x['kat_bersih']}) — "
-            f"Harga Rp{int(x['harga_produk']):,}, HPP Rp{int(x['total_hpp_aktual']):,}, "
-            f"Laba Rp{int(x['laba_kotor_aktual']):,} (margin {round(float(x['gross_margin_aktual']) * 100, 1)}%), "
-            f"Terjual {int(x['total_terjual'])} paket".replace(",", ".")
-        )
-
-    baris.append(
-        f"\nTotal gabungan usulan Owner:\n"
-        f"• Harga normal paket: Rp{int(round(total_harga)):,}\n"
-        f"• Total HPP aktual: Rp{int(round(total_hpp)):,}\n"
-        f"• Estimasi laba kotor: Rp{int(round(total_laba)):,} (margin sekitar {margin_pct}%)\n"
-        f"• Popularitas gabungan: {total_jual} paket terjual".replace(",", ".")
-    )
-    return "\n".join(baris)
+    tot_h = sum(float(x["harga_jual"]) for x in terpilih)
+    tot_hpp = sum(float(x["hpp"]) for x in terpilih)
+    tot_laba = tot_h - tot_hpp
+    margin = round((tot_laba / tot_h) * 100.0, 1) if tot_h else 0.0
+    nama_gab = " + ".join(x["label_tampil"] for x in terpilih)
+    return (
+        f"Hasil simulasi kombinasi usulan ({nama_gab}):\n"
+        f"• Harga normal: Rp{int(round(tot_h)):,} | Total HPP: Rp{int(round(tot_hpp)):,}\n"
+        f"• Estimasi laba kotor: Rp{int(round(tot_laba)):,} (margin sekitar {margin}%)"
+    ).replace(",", ".")
 
 
 TOOLS_MARKETING = [
+    tool_lihat_aturan_promo,
+    tool_simulasi_aturan_promo,
+    tool_simpan_aturan_promo,
+    tool_reset_aturan_promo,
     tool_rekomendasi_bundling,
     tool_analisis_produk_dan_aturan_bundling,
     tool_simulasi_diskon_bundling,
@@ -923,29 +675,17 @@ TOOLS_MARKETING = [
 SYSTEM_PROMPT_MARKETING = susun_prompt_agent(
     nama_agent="Strategi Pemasaran, Paket Bundling & Analisis Transaksi",
     peran_agent=(
-        "- Menyusun rekomendasi paket bundling sesuai syarat Owner (2 atau 3 produk, tanpa/maks Family Series, batas laba minimal, prioritas popularitas atau HPP terendah).\n"
-        "- Menjawab pertanyaan analitis seputar bundling: produk paling menguntungkan, perbandingan antar paket bundling, kelayakan penggabungan dua varian (termasuk Paket A dan Paket B), serta dampak perubahan harga jual.\n"
-        "- Menghitung simulasi diskon bundling, analisis AOV & promo bersyarat, pasangan produk dibeli bersama, kampanye momentum event, serta estimasi mingguan."
+        "- Menyusun Top 5 rekomendasi paket bundling GA dan filter khusus sesuai syarat Owner.\n"
+        "- Mengelola aturan promo Owner (lihat, simulasi sementara, simpan permanen, dan reset default).\n"
+        "- Menghitung simulasi diskon bundling, analisis AOV & promo bersyarat, pasangan dibeli bersama, serta kampanye momentum event historis."
     ),
     instruksi_khusus=(
-        "1. SELALU panggil tool yang paling sesuai dengan syarat pertanyaan Owner. JANGAN mengulang 3 bundling default jika Owner meminta syarat khusus.\n"
-        "2. GAYA BAHASA WAJIB HANGAT, SANTAI, DAN NATURAL seperti asisten pribadi yang dekat dengan Owner:\n"
-        "   - Jika Owner bertanya 'apakah boleh/bisa...' atau memastikan sesuatu, awali dengan respons alami seperti 'Iya, bisa banget Owner!', 'Iya, betul sekali!', atau 'Boleh kok, Owner...'.\n"
-        "   - DILARANG menggunakan istilah teknis kaku seperti 'ID produk', 'syarat teknis bundling', 'batas kuantitas', 'kriteria profit minimal', atau 'algoritma'. Ubah ke bahasa bisnis sehari-hari (misal: 'karena beda ukuran paket', 'masih masuk rentang 2–3 menu', 'untungnya juga jauh di atas batas minimal Rp5.000').\n"
-        "   - Jelaskan poin penting secara mengalir dan enak dibaca, hindari nada seperti jawaban ujian.\n"
-        "3. Petakan syarat bundling Owner ke parameter tool_rekomendasi_bundling:\n"
-        "   - '2 produk' -> jumlah_produk=2; '3 produk' -> jumlah_produk=3.\n"
-        "   - 'tanpa Family Series' / 'tidak menggunakan Family Series' -> maks_family=0.\n"
-        "   - 'maksimal 1 Family Series' -> maks_family=1.\n"
-        "   - 'popularitas tinggi' / 'paling laris' -> prioritas='popularitas'.\n"
-        "   - 'HPP paling rendah' / 'HPP terendah' -> prioritas='hpp_terendah'.\n"
-        "   - 'keuntungan minimal RpX' -> min_keuntungan=X.\n"
-        "4. Untuk pertanyaan analitis gunakan tool_analisis_produk_dan_aturan_bundling:\n"
-        "   - 'produk mana yang paling menguntungkan untuk bundling' -> topik='produk_terbaik'.\n"
-        "   - 'mengapa bundling pertama lebih direkomendasikan daripada kedua' -> topik='bandingkan_bundling'.\n"
-        "   - 'apakah X dan Y boleh digabungkan dalam satu bundling' -> topik='cek_gabung', produk_dicari=pertanyaan user.\n"
-        "   - 'jika harga jual berubah apakah rekomendasi bundling bisa berubah' -> topik='dampak_harga'.\n"
-        "5. Untuk simulasi diskon bundling panggil tool_simulasi_diskon_bundling; untuk promo bersyarat/AOV panggil tool_analisis_aov_dan_promo; untuk kampanye event panggil tool_rekomendasi_kampanye_event."
+        "1. SELALU panggil tool sebelum menjawab. Jangan mengarang angka atau aturan promo.\n"
+        "2. Jika Owner bertanya tentang aturan promo aktif -> panggil tool_lihat_aturan_promo; simulasi -> tool_simulasi_aturan_promo (jangan simpan); simpan permanen -> tool_simpan_aturan_promo; reset -> tool_reset_aturan_promo.\n"
+        "3. Jika Owner meminta 5 rekomendasi bundling atau bundling dengan syarat khusus -> panggil tool_rekomendasi_bundling. Jika Owner meminta opsi bundling LAIN di luar 5 paket yang sudah tampil (misal 'selain ini ada lagi ga?' atau 'opsi bundling lainnya'), WAJIB panggil tool_rekomendasi_bundling dengan alternatif_lain=True.\n"
+        "4. Jika Owner menanyakan produk terlaris/laba/margin saat weekend, payday, tanggal kembar, atau Ramadan -> WAJIB panggil tool_rekomendasi_kampanye_event.\n"
+        "5. Jika Owner menanyakan simulasi diskon atau batas diskon untuk Paket Bundling 1–5, WAJIB langsung panggil tool_simulasi_diskon_bundling dengan nomor_bundling dan diskon_persen saja (harga normal dan HPP otomatis diambil dari data sistem). Untuk AOV/promo bersyarat -> panggil tool_analisis_aov_dan_promo.\n"
+        "6. SINKRONISASI TAB & KONTEKS FORM AKTIF: Perhatikan blok [Fokus tab aktif] dan [Konteks hasil form] di awal pesan. Jika Owner menyebut 'paket ini', 'aturan ini', atau 'event ini', WAJIB gunakan paket bundling, angka aturan promo, atau momen event pada [Konteks hasil form] sebagai acuan utama."
     ),
 )
 
@@ -960,20 +700,14 @@ def _bangun_graph_marketing():
     ).bind_tools(TOOLS_MARKETING)
 
     def node_agent(state: MessagesState):
-        pesan_sistem = [SystemMessage(content=SYSTEM_PROMPT_MARKETING)]
-        respons = llm.invoke(pesan_sistem + state["messages"])
+        respons = llm.invoke([SystemMessage(content=SYSTEM_PROMPT_MARKETING)] + state["messages"])
         return {"messages": [respons]}
 
     builder = StateGraph(MessagesState)
     builder.add_node("agent_marketing", node_agent)
     builder.add_node("tools_marketing", ToolNode(TOOLS_MARKETING))
-
     builder.add_edge(START, "agent_marketing")
-    builder.add_conditional_edges(
-        "agent_marketing",
-        tools_condition,
-        {"tools": "tools_marketing", END: END},
-    )
+    builder.add_conditional_edges("agent_marketing", tools_condition, {"tools": "tools_marketing", END: END})
     builder.add_edge("tools_marketing", "agent_marketing")
     return builder.compile()
 
@@ -981,101 +715,40 @@ def _bangun_graph_marketing():
 GRAPH_MARKETING = _bangun_graph_marketing()
 
 
-def _parse_rupiah(teks: str, default_val: float = MIN_PROFIT) -> float:
-    m = re.search(r"(?:rp\.?\s*|minimal\s+)(\d[\d\.]*)", teks.lower())
-    if not m:
-        return default_val
-    angka = m.group(1).replace(".", "")
-    try:
-        return float(angka)
-    except ValueError:
-        return default_val
-
-
 def _fallback_lokal_marketing(pesan: str, p_norm: str) -> str:
-    # 1. Pertanyaan analitis seputar bundling (harga berubah, perbandingan, boleh digabung, produk terbaik)
-    if ("harga" in p_norm and "berubah" in p_norm) or "perubahan harga" in p_norm:
-        return tool_analisis_produk_dan_aturan_bundling.invoke({"topik": "dampak_harga"})
-
-    if any(k in p_norm for k in ["mengapa", "kenapa", "alasan"]) and (
-        ("pertama" in p_norm and "kedua" in p_norm) or ("bundling 1" in p_norm and "bundling 2" in p_norm)
-    ):
-        return tool_analisis_produk_dan_aturan_bundling.invoke({"topik": "bandingkan_bundling"})
-
-    if any(k in p_norm for k in ["boleh digabung", "boleh digabungkan", "bisa digabung", "bisa digabungkan", "paket a dan paket b"]):
-        return tool_analisis_produk_dan_aturan_bundling.invoke({"topik": "cek_gabung", "produk_dicari": pesan})
-
-    if any(k in p_norm for k in ["produk mana", "menu mana", "varian mana"]) and any(k in p_norm for k in ["menguntungkan", "terbaik", "cocok"]) and "bundling" in p_norm:
-        return tool_analisis_produk_dan_aturan_bundling.invoke({"topik": "produk_terbaik"})
-
-    # 2. Kalender & estimasi mingguan
-    if any(k in p_norm for k in ["minggu depan", "perkiraan", "prediksi", "kalender", "jadwal", "prioritas"]):
+    if any(k in p_norm for k in ["aturan promo", "konfigurasi promo"]):
+        return tool_lihat_aturan_promo.invoke({})
+    if any(k in p_norm for k in ["minggu depan", "kalender", "jadwal"]):
         return tool_perkiraan_mingguan_dan_kalender.invoke({})
-
-    # 3. Simulasi diskon bundling
     if "diskon" in p_norm and "bundling" in p_norm:
-        m_diskon = re.search(r"(\d+)\s*%", p_norm)
-        diskon = float(m_diskon.group(1)) if m_diskon else 10.0
-        no_b = 2 if "bundling 2" in p_norm else (3 if "bundling 3" in p_norm else 1)
-        return tool_simulasi_diskon_bundling.invoke({"nomor_bundling": no_b, "diskon_persen": diskon})
-
-    # 4. Rekomendasi bundling & kombinasi dengan parsing syarat dinamis
+        m_d = re.search(r"(\d+)\s*%", p_norm)
+        return tool_simulasi_diskon_bundling.invoke({"nomor_bundling": 1, "diskon_persen": float(m_d.group(1)) if m_d else 10.0})
     if any(k in p_norm for k in ["bundling", "bundle", "paket hemat", "kombinasi"]):
-        jml = 2 if re.search(r"\b(2|dua)\s+produk\b", p_norm) else (3 if re.search(r"\b(3|tiga)\s+produk\b", p_norm) else 0)
-        maks_fam = 0 if any(k in p_norm for k in ["tanpa family", "tidak menggunakan produk family", "tidak menggunakan family", "tanpa produk family", "non family", "bukan family"]) else 1
-        min_laba = _parse_rupiah(p_norm, MIN_PROFIT)
-        prioritas = "seimbang"
-        if any(k in p_norm for k in ["hpp paling rendah", "hpp terendah", "hpp rendah", "modal terendah"]):
-            prioritas = "hpp_terendah"
-        elif any(k in p_norm for k in ["popularitas", "paling laku", "terlaris"]):
-            prioritas = "popularitas"
-        elif "laba tertinggi" in p_norm:
-            prioritas = "laba_tertinggi"
-        return tool_rekomendasi_bundling.invoke(
-            {
-                "jumlah_produk": jml,
-                "min_keuntungan": min_laba,
-                "maks_family": maks_fam,
-                "prioritas": prioritas,
-                "top_n": 3,
-            }
-        )
-
-    # 5. Pasangan dibeli bersama & event
-    if any(k in p_norm for k in ["dibeli bersama", "pasangan", "bareng", "sering dibeli"]):
+        return tool_rekomendasi_bundling.invoke({"top_n": 5})
+    if any(k in p_norm for k in ["dibeli bersama", "pasangan", "bareng"]):
         return tool_pasangan_produk_dibeli_bersama.invoke({"top_n": 5})
-
-    if any(k in p_norm for k in ["momentum", "event", "kampanye", "campaign", "weekend", "akhir pekan", "payday", "gajian", "ramadan", "ramadhan", "double date", "tanggal kembar"]):
-        ev = ""
-        if "payday" in p_norm or "gajian" in p_norm:
-            ev = "payday"
-        elif "ramadan" in p_norm or "ramadhan" in p_norm or "puasa" in p_norm:
-            ev = "ramadan"
-        elif "double" in p_norm or "kembar" in p_norm:
-            ev = "double_date"
-        elif "weekend" in p_norm or "akhir pekan" in p_norm:
-            ev = "weekend"
-        return tool_rekomendasi_kampanye_event.invoke({"event_name": ev})
-
+    if any(k in p_norm for k in ["momentum", "event", "kampanye", "weekend", "akhir pekan", "payday", "gajian", "ramadan", "tanggal kembar"]):
+        return tool_rekomendasi_kampanye_event.invoke({"event_name": p_norm})
     return tool_analisis_aov_dan_promo.invoke({})
 
+def _ringkas_riwayat_marketing(teks: str) -> str:
+    baris = [b.strip() for b in str(teks or "").splitlines() if b.strip() and not b.strip().startswith("|")]
+    return " ".join(baris)[:320]
 
 def proses_agent_marketing(pesan: str, p_norm: str, riwayat: Optional[List[dict]] = None) -> dict:
-    """Entry point Agent Marketing berbasis LangChain + LangGraph."""
+    """Entry point chat Agent Marketing berbasis LangChain + LangGraph."""
     riwayat = riwayat or []
-
     try:
         messages = []
-        # Batasi 2 putaran terakhir & ringkas jawaban lama agar tidak cepat terkena batas TPM Groq
         for item in riwayat[-2:]:
             if item.get("pertanyaan"):
                 messages.append(HumanMessage(content=str(item["pertanyaan"])[:250]))
             if item.get("jawaban"):
-                messages.append(AIMessage(content=str(item["jawaban"])[:450]))
+                messages.append(AIMessage(content=_ringkas_riwayat_marketing(item["jawaban"])))
         messages.append(HumanMessage(content=pesan))
 
-        hasil_graph = GRAPH_MARKETING.invoke({"messages": messages})
-        teks_akhir = hasil_graph["messages"][-1].content.strip()
+        hasil = GRAPH_MARKETING.invoke({"messages": messages})
+        teks_akhir = hasil["messages"][-1].content.strip()
 
         saran_llm = []
         if "===PILIHAN===" in teks_akhir:
@@ -1086,9 +759,284 @@ def proses_agent_marketing(pesan: str, p_norm: str, riwayat: Optional[List[dict]
                 saran_llm = opsi[:3]
         else:
             jawaban_bersih = bersihkan_format_jawaban(teks_akhir)
-
         return {"jawaban": jawaban_bersih, "saran_lanjutan": saran_llm}
-
     except Exception as e:
         print(f"[LangGraph Marketing Fallback] Gagal memanggil LLM Groq ({e})")
         return {"jawaban": bersihkan_format_jawaban(_fallback_lokal_marketing(pesan, p_norm)), "saran_lanjutan": []}
+
+
+# =====================================================================
+# ADAPTOR TERSTRUKTUR — HALAMAN AGENT MARKETING (/api/marketing/*)
+# =====================================================================
+def _format_paket_ui(item: dict, rank: int, cfg: dict) -> Dict[str, Any]:
+    harga = float(item["total_harga_normal"])
+    hpp = float(item["total_hpp"])
+    laba = float(item["estimasi_laba"])
+    margin_pct = round((laba / harga) * 100.0, 1) if harga > 0 else 0.0
+    sim_max = calculate_bundle_price(
+        normal_price=harga,
+        total_hpp=hpp,
+        discount_percent=cfg["maximum_discount_percent"],
+        minimum_margin_percent=cfg["minimum_margin_percent"],
+        max_discount_percent=30.0,
+    )
+    return {
+        "peringkat": rank,
+        "id_produk": item.get("id_produk") or [],
+        "produk": item.get("produk") or [],
+        "label_gabungan": _format_nama_item_ga(item),
+        "kategori": item.get("kategori") or [],
+        "jumlah_produk": int(item.get("jumlah_produk", len(item.get("produk", [])))),
+        "jumlah_family": int(item.get("jumlah_family", 0)),
+        "total_harga_normal": round(harga),
+        "total_hpp": round(hpp),
+        "estimasi_laba": round(laba),
+        "margin_normal_pct": margin_pct,
+        "total_popularitas": int(round(item.get("total_popularitas", 0))),
+        "fitness": round(float(item["fitness"]), 2) if item.get("fitness") is not None else round(float(item.get("skor", 0)), 2),
+        "sumber_skor": "Fitness GA" if item.get("fitness") is not None else "Skor Filter",
+        "max_diskon_aman": sim_max["max_allowed_discount_percent"],
+    }
+
+
+def _hitung_kalender_mingguan() -> Dict[str, Any]:
+    hari_ini = datetime.date.today()
+    mulai = hari_ini + datetime.timedelta(days=1)
+    akhir = hari_ini + datetime.timedelta(days=7)
+    bulan_id = ["", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
+    hari_id = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+
+    momen = []
+    for offset in range(1, 8):
+        tgl = hari_ini + datetime.timedelta(days=offset)
+        for ev in detect_events(tgl):
+            if ev["event_key"] == "weekend":
+                momen.append(f"Akhir pekan ({hari_id[tgl.weekday()]}, {tgl.day} {bulan_id[tgl.month]})")
+            elif ev["event_key"] == "payday" and "Momen gajian (Payday)" not in momen:
+                momen.append("Momen gajian (Payday)")
+            elif ev["event_key"] == "double_date":
+                momen.append(f"Tanggal kembar {tgl.day}.{tgl.month}")
+
+    df = _DF_HPP_CACHE.copy()
+    df["ags"] = pd.to_numeric(df.get("terjual_agustus", 0), errors="coerce").fillna(0)
+    df["sep"] = pd.to_numeric(df.get("terjual_september", 0), errors="coerce").fillna(0)
+    total_ags = int(df["ags"].sum())
+    total_sep = int(df["sep"].sum())
+    est_minggu = int(round(total_sep / 4.3)) if total_sep > 0 else 0
+    tumbuh = round(((total_sep - total_ags) / total_ags) * 100.0, 1) if total_ags > 0 else 0.0
+
+    top5 = []
+    for r in df.sort_values("sep", ascending=False).head(5).itertuples():
+        top5.append({
+            "nama_produk": str(r.nama_produk),
+            "kategori": str(r.kategori_produk),
+            "isi_produk": int(r.isi_produk),
+            "harga_produk": int(round(float(r.harga_produk))),
+            "margin_pct": round(float(r.gross_margin_aktual) * 100.0, 1),
+            "estimasi_minggu": max(1, int(round(float(r.sep) / 4.3))),
+        })
+
+    return {
+        "hari_ini_label": f"{hari_id[hari_ini.weekday()]}, {hari_ini.day} {bulan_id[hari_ini.month]} {hari_ini.year}",
+        "rentang_label": f"{mulai.day} {bulan_id[mulai.month]} – {akhir.day} {bulan_id[akhir.month]} {akhir.year}",
+        "momen_terdeteksi": momen,
+        "total_ags": total_ags,
+        "total_sep": total_sep,
+        "estimasi_mingguan": est_minggu,
+        "pertumbuhan_pct": tumbuh,
+        "top5": top5,
+    }
+
+
+def ambil_overview_marketing() -> Dict[str, Any]:
+    cfg = muat_konfigurasi_promo()
+    summary = HASIL_MARKETING["analysis"]
+    promo = conditional_promo(
+        _SALES_RAFI,
+        _PRODUCTS_RAFI,
+        minimum_transaction=cfg["minimum_transaction"],
+        minimum_margin_percent=cfg["minimum_margin_percent"],
+        maximum_discount_percent=cfg["maximum_discount_percent"],
+        discount_percent=cfg["maximum_discount_percent"],
+    )
+    ga_list = [_format_paket_ui(it, i + 1, cfg) for i, it in enumerate(_ambil_bundling_ga())]
+    safe_disc = rekomendasi_diskon_aman(
+        _SALES_RAFI,
+        _PRODUCTS_RAFI,
+        minimum_margin_percent=cfg["minimum_margin_percent"],
+        maximum_discount_percent=cfg["maximum_discount_percent"],
+    )
+    df_prod = _siapkan_tabel_produk_bundling()
+    produk_list = [
+        {
+            "id_produk": str(r.id_produk),
+            "label": str(r.label_tampil),
+            "kategori": str(r.kategori),
+            "harga_jual": int(round(float(r.harga_jual))),
+            "hpp": int(round(float(r.hpp))),
+        }
+        for r in df_prod.sort_values(["kategori", "nama_produk", "isi"]).itertuples()
+    ]
+
+    return {
+        "status": "ok",
+        "engine": "Genetic Algorithm + Rule-Based Promo",
+        "summary": summary,
+        "promo_config": cfg,
+        "default_promo_config": DEFAULT_PROMO_CONFIG,
+        "conditional_promo": promo,
+        "bundling_ga": ga_list,
+        "pasangan_bersama": HASIL_MARKETING["product_combinations"],
+        "diskon_aman_produk": safe_disc,
+        "produk_list": produk_list,
+    }
+
+
+def proses_bundling_marketing(payload: Dict[str, Any]) -> Dict[str, Any]:
+    cfg = muat_konfigurasi_promo()
+    jumlah_produk = int(payload.get("jumlah_produk") or 0)
+    min_keuntungan = float(payload.get("min_keuntungan") if payload.get("min_keuntungan") not in (None, "") else MIN_PROFIT)
+    maks_family = int(payload.get("maks_family") if payload.get("maks_family") not in (None, "") else MAX_FAMILY_PRODUCTS)
+    prioritas = str(payload.get("prioritas") or "seimbang").lower().strip()
+    top_n = max(1, min(int(payload.get("top_n") or 5), 5))
+
+    pakai_default_ga = (
+        jumlah_produk == 0
+        and abs(min_keuntungan - float(MIN_PROFIT)) < 1e-6
+        and maks_family == int(MAX_FAMILY_PRODUCTS)
+        and prioritas == "seimbang"
+        and top_n == 5
+    )
+
+    if pakai_default_ga:
+        raw = _ambil_bundling_ga()
+        mode_engine = "Genetic Algorithm (Top 5)"
+    else:
+        raw = cari_bundling_dengan_filter(
+            _siapkan_tabel_produk_bundling(),
+            jumlah_produk=jumlah_produk,
+            min_keuntungan=min_keuntungan,
+            maks_family=maks_family,
+            prioritas=prioritas,
+            top_n=top_n,
+        )
+        mode_engine = "Pencarian Kombinasi Berfilter"
+
+    items = [_format_paket_ui(it, i + 1, cfg) for i, it in enumerate(raw)]
+    return {
+        "status": "ok",
+        "engine": mode_engine,
+        "items": items,
+        "promo_config": cfg,
+    }
+
+
+def proses_diskon_bundling_marketing(payload: Dict[str, Any]) -> Dict[str, Any]:
+    cfg = muat_konfigurasi_promo()
+    try:
+        harga_normal = float(payload.get("normal_price") or 0)
+        total_hpp = float(payload.get("total_hpp") or 0)
+        diskon_pct = float(payload.get("discount_percent") or 0)
+        res = calculate_bundle_price(
+            normal_price=harga_normal,
+            total_hpp=total_hpp,
+            discount_percent=diskon_pct,
+            minimum_margin_percent=cfg["minimum_margin_percent"],
+            max_discount_percent=max(30.0, cfg["maximum_discount_percent"]),
+        )
+        melebihi_aturan_owner = diskon_pct > cfg["maximum_discount_percent"]
+        res["owner_max_discount_percent"] = cfg["maximum_discount_percent"]
+        res["melebihi_aturan_owner"] = melebihi_aturan_owner
+        return {"status": "ok", "data": res}
+    except (ValueError, TypeError) as err:
+        return {"status": "error", "message": str(err)}
+
+
+def proses_promo_marketing(payload: Dict[str, Any]) -> Dict[str, Any]:
+    aksi = str(payload.get("action") or "simulate").lower().strip()
+    try:
+        if aksi == "reset":
+            cfg = simpan_konfigurasi_promo(DEFAULT_PROMO_CONFIG)
+            status_pesan = "Aturan promo dikembalikan ke pengaturan awal dan disimpan sebagai aturan aktif."
+            tersimpan = True
+            diskon_val = cfg["maximum_discount_percent"]
+        else:
+            cfg_input = validasi_konfigurasi_promo({
+                "minimum_transaction": payload.get("minimum_transaction", DEFAULT_PROMO_CONFIG["minimum_transaction"]),
+                "minimum_margin_percent": payload.get("minimum_margin_percent", DEFAULT_PROMO_CONFIG["minimum_margin_percent"]),
+                "maximum_discount_percent": payload.get("maximum_discount_percent", DEFAULT_PROMO_CONFIG["maximum_discount_percent"]),
+            })
+            diskon_uji = payload.get("discount_percent")
+            if diskon_uji in (None, ""):
+                diskon_val = cfg_input["maximum_discount_percent"]
+            else:
+                diskon_val = float(diskon_uji)
+
+            if aksi == "save":
+                cfg = simpan_konfigurasi_promo(cfg_input)
+                # Pastikan diskon evaluasi tidak melebihi batas baru saat menyimpan aturan
+                diskon_val = max(0.0, min(diskon_val, cfg["maximum_discount_percent"]))
+                status_pesan = "Aturan promo baru berhasil disimpan sebagai konfigurasi aktif."
+                tersimpan = True
+            else:
+                cfg = cfg_input
+                if diskon_val < 0 or diskon_val > cfg["maximum_discount_percent"]:
+                    raise ValueError(
+                        f"Diskon simulasi ({diskon_val:g}%) harus berada di antara 0% sampai "
+                        f"maksimal diskon ({cfg['maximum_discount_percent']:g}%)."
+                    )
+                status_pesan = "Hasil simulasi sementara — aturan promo aktif belum diubah."
+                tersimpan = False
+
+        gift_id = str(payload.get("gift_product_id") or "").strip() or None
+        gift_qty = max(1, int(payload.get("gift_quantity") or 1)) if gift_id else 0
+
+        hasil = conditional_promo(
+            _SALES_RAFI,
+            _PRODUCTS_RAFI,
+            minimum_transaction=cfg["minimum_transaction"],
+            gift_product_id=gift_id,
+            gift_quantity=gift_qty,
+            discount_percent=diskon_val,
+            minimum_margin_percent=cfg["minimum_margin_percent"],
+            maximum_discount_percent=cfg["maximum_discount_percent"],
+        )
+        safe_disc = rekomendasi_diskon_aman(
+            _SALES_RAFI,
+            _PRODUCTS_RAFI,
+            minimum_margin_percent=cfg["minimum_margin_percent"],
+            maximum_discount_percent=cfg["maximum_discount_percent"],
+        )
+        return {
+            "status": "ok",
+            "action": aksi,
+            "tersimpan": tersimpan,
+            "pesan": status_pesan,
+            "config_digunakan": cfg,
+            "config_aktif": muat_konfigurasi_promo(),
+            "data": hasil,
+            "diskon_aman_produk": safe_disc,
+        }
+    except Exception as err:
+        return {"status": "error", "message": str(err)}
+
+
+def ambil_event_marketing(event_name: Optional[str] = None) -> Dict[str, Any]:
+    kode = str(event_name or "weekend").lower().strip()
+    if kode not in EVENTS:
+        kode = "weekend"
+
+    info = recommend_event_campaign(kode)
+    target_date = _tanggal_representatif_event(kode)
+    analisis = None
+    if target_date is not None:
+        hasil = momentum_marketing(_SALES_RAFI, _PRODUCTS_RAFI, target_date)
+        analisis = next((x for x in hasil.get("event_analysis", []) if x.get("event_key") == kode), None)
+
+    return {
+        "status": "ok",
+        "event": info,
+        "tanggal_referensi": target_date.isoformat() if target_date else None,
+        "analisis": analisis,
+        "kalender_mingguan": _hitung_kalender_mingguan(),
+    }

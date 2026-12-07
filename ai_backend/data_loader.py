@@ -9,6 +9,21 @@ from sqlalchemy import create_engine, text
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
+def _muat_env(path: str) -> None:
+    """Baca login database dari ai_backend/.env (file ini tidak ikut ke GitHub)."""
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        for baris in f:
+            baris = baris.strip()
+            if baris and not baris.startswith("#") and "=" in baris:
+                nama, nilai = baris.split("=", 1)
+                os.environ.setdefault(nama.strip(), nilai.strip().strip('"').strip("'"))
+
+
+_muat_env(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+
+
 # Konfigurasi koneksi MySQL XAMPP
 DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
 DB_PORT = int(os.getenv("DB_PORT", "3306"))
@@ -219,6 +234,7 @@ def muat_penjualan_sales_db() -> Optional[pd.DataFrame]:
     out.attrs["dibuang"] = 0
     return out
 
+
 def muat_bahan_baku() -> pd.DataFrame:
     df = baca_tabel_db("data_bahanbaku").copy()
     for col in ["harga_beli", "qty_beli", "isi", "qty_pakai", "harga_per_satuan_pakai", "total_biaya_bahanbaku"]:
@@ -282,3 +298,101 @@ def muat_stok_kapasitas() -> pd.DataFrame:
     if "nilai_parameter" in df.columns:
         df["nilai_parameter"] = df["nilai_parameter"].map(_angka)
     return df.reset_index(drop=True)
+
+
+import json
+
+# =====================================================================
+# AGENT SENTIMEN — BACA ULASAN PELANGGAN DARI MYSQL TANPA TABEL TAMBAHAN
+# =====================================================================
+def _cari_file_excel_sentimen() -> Optional[str]:
+    if not os.path.exists(DATA_DIR):
+        return None
+    for f in os.listdir(DATA_DIR):
+        fl = f.lower()
+        if fl.endswith((".xlsx", ".xlsm")) and not f.startswith("~$") and ("sentiment" in fl or "ulasan" in fl):
+            return os.path.join(DATA_DIR, f)
+    return None
+
+
+def muat_ulasan_pelanggan() -> pd.DataFrame:
+    """Memuat tabel ulasan_pelanggan dari MySQL 'dimsy' (fallback ke Excel di ai_backend/data/)."""
+    try:
+        df = baca_tabel_db("ulasan_pelanggan").copy()
+    except Exception:
+        excel = _cari_file_excel_sentimen()
+        if not excel:
+            return pd.DataFrame(columns=[
+                "id_ulasan", "tanggal_ulasan", "tempat_pembelian", "nama_pelanggan",
+                "id_produk", "rating", "teks_ulasan", "sentimen_aktual", "aspek_utama",
+            ])
+        df = _baca_sheet_excel(excel, "Ulasan_Pelanggan").copy()
+
+    if "sentimen_aktual" not in df.columns:
+        df["sentimen_aktual"] = df["sentimen"] if "sentimen" in df.columns else None
+    for col in ("id_ulasan", "id_produk", "teks_ulasan"):
+        if col in df.columns:
+            df[col] = df[col].fillna("").astype(str).str.strip()
+    if "rating" in df.columns:
+        df["rating"] = pd.to_numeric(df["rating"], errors="coerce")
+    return df.reset_index(drop=True)
+
+
+def muat_hasil_sentimen() -> pd.DataFrame:
+    """Mengembalikan DataFrame kosong karena ulasan uji tidak disimpan ke database."""
+    return pd.DataFrame(columns=["id_hasil", "id_ulasan", "sentimen_prediksi", "skor_keyakinan", "tanggal_prediksi"])
+
+
+def simpan_ulasan_sentimen_db(
+    teks_ulasan: str,
+    id_produk: str,
+    sentimen_prediksi: str,
+    skor_keyakinan: float,
+    nama_pelanggan: Optional[str] = None,
+    tempat_pembelian: Optional[str] = None,
+    rating: Optional[int] = None,
+) -> dict:
+    """Penyimpanan ulasan uji ke MySQL dinonaktifkan agar jumlah tabel & data asli tetap bersih."""
+    return {"berhasil": False, "pesan": "Mode analisis saja (tidak disimpan ke database)."}
+
+
+# =====================================================================
+# AGENT MARKETING — KONFIGURASI PROMO OWNER (FILE JSON DI ai_backend/data/)
+# =====================================================================
+DEFAULT_PROMO_CONFIG_DB = {
+    "minimum_transaction": 100000.0,
+    "minimum_margin_percent": 25.0,
+    "maximum_discount_percent": 10.0,
+}
+PROMO_CONFIG_FILE = os.path.join(DATA_DIR, "promo_config.json")
+
+
+def muat_konfigurasi_promo_db() -> dict:
+    """Membaca aturan promo aktif dari ai_backend/data/promo_config.json (fallback default)."""
+    cfg = DEFAULT_PROMO_CONFIG_DB.copy()
+    try:
+        if os.path.exists(PROMO_CONFIG_FILE):
+            with open(PROMO_CONFIG_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                cfg.update({
+                    "minimum_transaction": float(data.get("minimum_transaction", cfg["minimum_transaction"])),
+                    "minimum_margin_percent": float(data.get("minimum_margin_percent", cfg["minimum_margin_percent"])),
+                    "maximum_discount_percent": float(data.get("maximum_discount_percent", cfg["maximum_discount_percent"])),
+                })
+    except Exception as e:
+        print(f"[Data Loader - Promo] Gagal baca promo_config.json ({e}), pakai default.")
+    return cfg
+
+
+def simpan_konfigurasi_promo_db(konfigurasi: dict) -> dict:
+    """Menyimpan aturan promo baru ke ai_backend/data/promo_config.json tanpa membuat tabel MySQL."""
+    data = {
+        "minimum_transaction": float(konfigurasi["minimum_transaction"]),
+        "minimum_margin_percent": float(konfigurasi["minimum_margin_percent"]),
+        "maximum_discount_percent": float(konfigurasi["maximum_discount_percent"]),
+    }
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(PROMO_CONFIG_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    return data

@@ -1,19 +1,19 @@
 <?php
-/* KPI 4 · Rata-rata Nilai Penjualan (AOV) · PIC: Rafi
- * Link Tableau ditempel di bagian 'tableau' di bawah. */
+/* KPI 4 · Rata-rata Nilai Penjualan (AOV) · PIC: Rafi */
 return [
     'no' => 4, 'theme' => 'yellow', 'icon' => 'bi-basket',
     'title' => 'Rata-rata Nilai Penjualan (AOV)', 'short' => 'AOV',
     'pic' => 'Rafi', 'chart' => 'Line Chart',
     'desc' => 'Rata-rata nominal belanja per transaksi.',
-    // ================================================================
-    //  >>> TEMPEL LINK TABLEAU DI SINI <<<
-    //  Tempel LINK-nya (bukan embed code) di antara tanda kutip ' '.
-    //  Boleh link dari address bar profil Tableau, atau dari Share > Link.
-    //  Punya lebih dari 1 chart? Tambah baris baru dengan format yang sama.
-    // ================================================================
     'tableau' => [
-        '',
+        [
+            'label'  => 'Tren AOV Mingguan per Lokasi',
+            'name'   => 'TableuDimsy/TrenAverageOrderValueAOVMingguanBerdasarkanLokasi',
+            'filter' => 'publish=yes',
+            'ratio'  => 0.75,
+            'min'    => 520,
+            'max'    => 720,
+        ],
     ],
     // Grafik mini di bagian atas laporan
     'mini' => [
