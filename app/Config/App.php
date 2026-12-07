@@ -31,6 +31,16 @@ class App extends BaseConfig
      */
     public array $allowedHostnames = [];
 
+    public function __construct()
+    {
+        parent::__construct();
+
+        // Dibuka lewat link tunnel: pakai alamat tunnel itu sebagai base URL.
+        if (\App\Filters\KunciTunnel::lewatTunnel()) {
+            $this->baseURL = 'https://' . strtolower($_SERVER['HTTP_HOST']) . '/';
+        }
+    }
+
     /**
      * --------------------------------------------------------------------------
      * Index File

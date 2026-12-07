@@ -39,6 +39,7 @@ class Filters extends BaseFilters
         // Menambahkan alias untuk filter kustom kita
         'auth'          => AuthFilter::class,
         'owner'         => OwnerFilter::class,
+        'kuncitunnel'   => \App\Filters\KunciTunnel::class,
         // --- AKHIR TAMBAHAN ---
     ];
 
@@ -69,6 +70,7 @@ class Filters extends BaseFilters
      */
     public array $globals = [
         'before' => [
+            'kuncitunnel', // minta password kalau dibuka lewat link tunnel
             // 'honeypot',
             // 'csrf',
             // 'invalidchars',

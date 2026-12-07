@@ -34,6 +34,19 @@ Pertama kali bisa makan waktu beberapa menit (memasang library). Berikutnya cuku
 > Jangan klik di dalam jendela itu; kalau terlanjur dan web jadi diam, tekan **Enter** di jendela tersebut.
 > Untuk mematikan, tutup kedua jendela itu.
 
+## Bagikan ke teman lewat link (tanpa instalasi di komputer teman)
+
+Pemilik laptop yang menjalankan Dimsy bisa membuat link yang bisa dibuka siapa saja dari internet:
+
+1. Pasang cloudflared sekali saja: `winget install --id Cloudflare.cloudflared -e`
+2. Isi `DIMSY_PASSWORD` di file `.env` (password untuk teman).
+3. Klik dua kali **`buka-tunnel.bat`**. Link `https://....trycloudflare.com` muncul dan otomatis tersalin.
+4. Bagikan link dan password ke teman.
+
+- Link aktif selama jendela tunnel terbuka dan laptop menyala; tutup jendelanya untuk menutup akses.
+- Link berganti setiap kali `buka-tunnel.bat` dijalankan.
+- Lewat link, halaman meminta password dan detail error/debug tidak ditampilkan. Dari `localhost` tidak perlu password.
+
 ## Groq API key (opsional)
 
 Tanpa kunci, semua agent tetap jalan memakai algoritma lokal.
@@ -73,4 +86,5 @@ ai_backend/               Backend AI (FastAPI) dan agent-agent
 ai_backend/data/          Data Excel/CSV (dipakai kalau MySQL tidak tersedia)
 database/dimsy.sql        Database lengkap untuk diimpor
 jalankan.bat              Siapkan & jalankan semuanya
+buka-tunnel.bat           Buat link internet untuk teman (Cloudflare Tunnel)
 ```

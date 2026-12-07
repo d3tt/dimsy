@@ -7,6 +7,10 @@ use CodeIgniter\Router\RouteCollection;
  */
 
 // ==================== HALAMAN UTAMA & DATA SISTEM ====================
+// Password untuk akses lewat link tunnel (lihat app/Filters/KunciTunnel.php)
+$routes->get('masuk', 'Masuk::index');
+$routes->post('masuk', 'Masuk::cek');
+
 $routes->get('/', 'Dimsy::home');
 $routes->get('chat', 'Dimsy::index');
 $routes->get('dashboard-view', 'Dimsy::dashboardView');
