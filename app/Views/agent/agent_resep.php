@@ -762,10 +762,6 @@ $totalTabelDb = $totalTabelDb ?? 0;
                 <i class="bi bi-sliders"></i>
                 <span>Simulasi Stok</span>
             </button>
-            <button type="button" class="ar-tab-btn" data-go="stok">
-                <i class="bi bi-box-seam"></i>
-                <span>Stok Bahan</span>
-            </button>
         </nav>
 
         <div id="arSummaryPill" class="ar-summary-pill">
@@ -884,23 +880,6 @@ $totalTabelDb = $totalTabelDb ?? 0;
                 </div>
             </section>
 
-            <!-- TAB 4: STOK BAHAN -->
-            <section class="ar-screen" id="s-stok" hidden>
-                <div class="ar-bar-row">
-                    <div class="ar-chips" id="arStokFilterChips">
-                        <button type="button" class="ar-chip" data-sf="" aria-pressed="true">Semua Bahan</button>
-                        <button type="button" class="ar-chip" data-sf="low" aria-pressed="false">Menipis</button>
-                        <button type="button" class="ar-chip" data-sf="ok" aria-pressed="false">Aman</button>
-                    </div>
-                    <div class="ar-search-box">
-                        <i class="bi bi-search ar-search-ico"></i>
-                        <input type="text" id="arStokSearch" class="ar-search-input"
-                               placeholder="Cari bahan baku..." oninput="renderStok()">
-                    </div>
-                </div>
-                <div id="arStok"></div>
-            </section>
-
         </div>
 
         <!-- KOLOM KANAN: CHAT DIMSY TERPISAH PER FUNGSI TAB -->
@@ -948,15 +927,10 @@ $totalTabelDb = $totalTabelDb ?? 0;
                             <h4>Simulasi Stok</h4>
                             <p>Uji kapasitas produksi dari stok manual (via form atau teks bebas) tanpa mengubah stok gudang asli.</p>
                         </div>
-                        <div class="ar-guide-box">
-                            <span class="ar-guide-ico"><i class="bi bi-box-seam"></i></span>
-                            <h4>Stok Bahan</h4>
-                            <p>Pantau seluruh bahan baku dan saring cepat mana yang sudah turun di bawah batas minimum.</p>
-                        </div>
                     </div>
                     <div class="ar-guide-tip">
                         <i class="bi bi-lightbulb-fill"></i>
-                        <span><strong>Tips:</strong> Setiap tab memiliki ruang chat Dimsy sendiri—tab <strong>Menu Hari Ini</strong> &amp; <strong>Stok Bahan</strong> langsung siap ditanya, sedangkan <strong>Produksi</strong> &amp; <strong>Simulasi Stok</strong> terbuka setelah form dijalankan.</span>
+                        <span><strong>Tips:</strong> Setiap tab memiliki ruang chat Dimsy sendiri—tab <strong>Menu Hari Ini</strong> langsung siap ditanya, sedangkan <strong>Produksi</strong> &amp; <strong>Simulasi Stok</strong> terbuka setelah form dijalankan.</span>
                     </div>
                 </div>
 
@@ -978,14 +952,6 @@ $totalTabelDb = $totalTabelDb ?? 0;
                             </div>
                             <button type="button" class="ar-try-btn" onclick="cobaContohResep('simulasi_manual')">Coba &rarr;</button>
                         </div>
-
-                        <div class="ar-example-card">
-                            <div>
-                                <h4>Pantau daftar bahan baku yang menipis</h4>
-                                <div class="ar-ex-path">Stok Bahan &rarr; Filter Menipis</div>
-                            </div>
-                            <button type="button" class="ar-try-btn" onclick="cobaContohResep('stok_menipis')">Coba &rarr;</button>
-                        </div>
                     </div>
 
                     <div class="ar-prompt-sec">
@@ -999,9 +965,6 @@ $totalTabelDb = $totalTabelDb ?? 0;
                             </button>
                             <button type="button" class="ar-prompt-chip" onclick="salinPromptResep(this, 'Stok saya daging ayam 2 kg dan kulit dimsum 150 pcs, bisa buat dimsum berapa?')">
                                 <i class="bi bi-clipboard"></i><span>Simulasi: Ayam 2 kg + Kulit 150 pcs</span>
-                            </button>
-                            <button type="button" class="ar-prompt-chip" onclick="salinPromptResep(this, 'Bahan baku apa saja yang stoknya sedang menipis di bawah batas minimum?')">
-                                <i class="bi bi-clipboard"></i><span>Stok Bahan: Daftar bahan menipis</span>
                             </button>
                         </div>
                     </div>
@@ -1119,15 +1082,6 @@ function cobaContohResep(skenario) {
         runSimulasi();
         return;
     }
-
-    if (skenario === "stok_menipis") {
-        stokFilter = "low";
-        document.querySelectorAll("#arStokFilterChips .ar-chip").forEach((x) => {
-            x.setAttribute("aria-pressed", String(x.dataset.sf === "low"));
-        });
-        $("#arStokSearch").value = "";
-        go("stok");
-    }
 }
 
 function salinPromptResep(btn, teks) {
@@ -1159,10 +1113,9 @@ let timer = null;
 let F = null;
 let REC = null;
 let serie = "";
-let stokFilter = "";
 let groups = new Map();
 
-/* ---------- Inisialisasi 4 Ruang Chat Terpisah Per Fungsi Tab ---------- */
+/* ---------- Inisialisasi 3 Ruang Chat Terpisah Per Fungsi Tab ---------- */
 DimsyAgentChat.initModes({
     agentKey: "recipe",
     defaultMode: "beranda",
@@ -1205,19 +1158,6 @@ DimsyAgentChat.initModes({
                 "Kalau stok daging ayamnya ditambah 1 kg lagi, bisa nambah jadi berapa paket?",
                 "Bahan pelengkap apa saja yang tetap harus disiapkan selain bahan yang aku masukkan tadi?"
             ]
-        },
-        stok: {
-            featureKey: "stok",
-            agentName: "Stok Bahan",
-            subtitle: "Khusus daftar stok bahan baku, bahan menipis & prioritas belanja",
-            lockMessage: "Memuat daftar Stok Bahan baku…",
-            placeholder: "Tanyakan status stok bahan baku…",
-            welcomeMessage: "Halo Owner! Dimsy sudah baca daftar stok bahan baku di sebelah kiri. Mau cek bahan mana yang menipis atau perlu dibelanjakan duluan?",
-            prompts: [
-                "Bahan baku apa saja yang stoknya sedang menipis di bawah batas minimum?",
-                "Bahan apa yang paling mendesak untuk segera dibelanjakan sebelum produksi?",
-                "Berapa stok daging ayam dan kulit dimsum yang tersedia saat ini?"
-            ]
         }
     }
 });
@@ -1239,7 +1179,7 @@ async function api(url, body) {
     }
 }
 
-/* ---------- Navigasi 4 Tab ---------- */
+/* ---------- Navigasi 3 Tab ---------- */
 function go(t) {
     document.querySelectorAll(".ar-screen").forEach((s) => (s.hidden = s.id !== "s-" + t));
     document.querySelectorAll("#arTabs button").forEach((b) => {
@@ -1248,7 +1188,6 @@ function go(t) {
     });
     DimsyAgentChat.switchMode(t);
     if (t === "simulasi" && !simInitDone && products.length) initSimulasiTab();
-    if (t === "stok") renderStok();
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 $("#arTabs").onclick = (e) => {
@@ -1694,9 +1633,10 @@ function renderSimResult(res) {
     }
     const d = res.data;
     const limText = d.limiting.map((l) => `${l.ingredient} (${fmtN(l.available)} ${l.unit})`).join(", ");
+    const inputText = d.matched.map((m) => `${m.ingredient} ${fmtN(m.available)} ${m.unit}`).join(", ");
 
     DimsyAgentChat.unlock(
-        `Simulasi stok manual ${d.label}: maks ${fmtN(d.max_paket)} paket (${fmtN(d.max_pcs)} pcs), bahan pembatas utama: ${limText}.`,
+        `Simulasi stok manual ${d.label}: maks ${fmtN(d.max_paket)} paket (${fmtN(d.max_pcs)} pcs), bahan pembatas utama: ${limText}, bahan input: ${inputText}.`,
         "simulasi"
     );
 
@@ -1765,54 +1705,6 @@ $("#arSimExamples").onclick = (e) => {
 };
 $("#arSimRun").onclick = runSimulasi;
 
-/* ---------- TAB 4: STOK BAHAN ---------- */
-$("#arStokFilterChips").onclick = (e) => {
-    const c = e.target.closest("[data-sf]");
-    if (!c) return;
-    stokFilter = c.dataset.sf;
-    document.querySelectorAll("#arStokFilterChips .ar-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
-    renderStok();
-};
-
-function renderStok() {
-    const q = ($("#arStokSearch").value || "").trim().toLowerCase();
-    const list = [...stock]
-        .filter((s) => {
-            const isLow = s.stock !== null && s.stock < s.minimum;
-            if (stokFilter === "low" && !isLow) return false;
-            if (stokFilter === "ok" && isLow) return false;
-            if (q && !s.name.toLowerCase().includes(q)) return false;
-            return true;
-        })
-        .sort((a, b) => ((b.stock < b.minimum) - (a.stock < a.minimum)) || a.name.localeCompare(b.name));
-
-    if (!list.length) {
-        $("#arStok").innerHTML = `<div class="ar-card ar-empty" style="margin-bottom:0;">Tidak ada bahan baku yang cocok.</div>`;
-        return;
-    }
-
-    $("#arStok").innerHTML = `
-        <div class="ar-card" style="margin-bottom:0;">
-            ${list.map((s) => {
-                const isLow = s.stock !== null && s.stock < s.minimum;
-                const pct = s.minimum > 0 ? Math.min(100, (s.stock / (s.minimum * 2)) * 100) : 100;
-                return `
-                    <div class="ar-row">
-                        <div style="flex:1; min-width:0;">
-                            <span class="ar-row-name">${esc(s.name)}</span>
-                            <span class="ar-row-sub">Stok ${fmtN(s.stock)} ${esc(s.unit)} &bull; minimum ${fmtN(s.minimum)} ${esc(s.unit)}</span>
-                            <div class="ar-bar ${isLow ? "is-low" : ""}"><i style="width:${pct}%"></i></div>
-                        </div>
-                        <div class="ar-row-right">
-                            <span class="ar-pill ${isLow ? "ar-warn" : "ar-ok"}">${isLow ? "Menipis" : "Aman"}</span>
-                        </div>
-                    </div>
-                `;
-            }).join("")}
-        </div>
-    `;
-}
-
 /* ---------- Inisialisasi ---------- */
 (async () => {
     $("#arMenus").innerHTML = `<div class="ar-card" style="grid-column:1/-1;">${dimsyLoading("Memeriksa kapasitas menu hari ini…")}</div>`;
@@ -1841,14 +1733,10 @@ function renderStok() {
     const bisaBuat = overview.filter((m) => m.max_paket > 0).length;
     const lowCount = stock.filter((s) => s.stock !== null && s.stock < s.minimum).length;
 
-    // Buka otomatis chat untuk tab Menu Hari Ini & Stok Bahan karena datanya sudah langsung tampil
+    // Buka otomatis chat untuk tab Menu Hari Ini karena datanya sudah langsung tampil
     DimsyAgentChat.unlock(
         `Menampilkan kapasitas produksi ${overview.length} menu hari ini (${bisaBuat} bisa dibuat, ${lowCount} bahan baku menipis).`,
         "beranda"
-    );
-    DimsyAgentChat.unlock(
-        `Menampilkan ${stock.length} bahan baku produksi (${lowCount} bahan di bawah batas minimum).`,
-        "stok"
     );
 })();
 </script>

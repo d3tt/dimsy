@@ -114,8 +114,10 @@ KAMUS_CHAT_NORM = {
     "ngitung": "hitung", "biji": "pcs", "reg": "reguler", "prem": "premium", "fam": "family",
     "grg": "goreng", "ori": "original", "moza": "mozarella", "bestseller": "best seller",
     "eval": "evaluasi", "dieval": "dievaluasi", "nambah": "tambah", "naikin": "naikkan",
-    "turunin": "turunkan", "bulatin": "bulatkan", "menunya": "menu", "variannya": "varian",
-    "kategorinya": "kategori", "paketnya": "paket", "isinya": "isi", "ukurannya": "ukuran",
+    "turunin": "turunkan", "bulatin": "bulatkan", "buletin": "bulatkan",
+    "dibuletin": "dibulatkan", "dibulatin": "dibulatkan", "bulet": "bulat", "bulat": "bulat",
+    "menunya": "menu", "variannya": "varian", "kategorinya": "kategori",
+    "paketnya": "paket", "isinya": "isi", "ukurannya": "ukuran",
 
     # Tambahan istilah santai Agent Recipe (Resep, Produksi, Simulasi Stok, Stok Bahan)
     "resepnya": "resep", "takarannya": "takaran", "komposisinya": "komposisi",
@@ -199,7 +201,7 @@ def _deteksi_agent_eksplisit(p: str) -> Optional[str]:
         return "recipe"
 
     if any(k in p for k in [
-        "hitung bahan", "kebutuhan bahan", "butuh bahan", "perlu bahan",
+        "hitung bahan", "kebutuhan bahan", "kebutuhan daging", "butuh bahan", "perlu bahan",
         "bahan untuk", "ingin membuat", "mau membuat", "mau bikin", "ingin bikin",
     ]) and any(k in p for k in ["paket", "pcs", "produksi", "dimsum", "gyoza", "ayam", "original", "mentai", "keju", "mozarella"]):
         return "recipe"
@@ -620,7 +622,9 @@ INFO_FEATURE_LOCK = {
             "batas harga", "tangga harga", "posisi", "memposisikan", "mematikan",
             "menarik", "produk", "menu", "varian", "kategori", "series", "premium",
             "reguler", "family", "goreng", "dimsum", "gyoza", "ayam", "mentai",
-            "keju", "mozarella", "original", "spicy", "mix", "rela",
+            "keju", "mozarella", "original", "spicy", "mix", "rela", "dibulatkan",
+            "bulat", "rp", "ribu", "rb", "ubah", "ganti", "jadi", "jadinya", "patok",
+            "logis", "kemahalan", "kemurahan", "operasional",
         ],
         "blokir_fitur_lain": {
             "diagnosis": {
@@ -714,10 +718,26 @@ INFO_FEATURE_LOCK = {
             "mentai", "keju", "mozarella", "original", "resep", "produksi", "aman",
         ],
         "blokir_fitur_lain": {
+            "produksi": {
+                "nama_tab": "Produksi",
+                "kata": [
+                    "takaran", "resep standar", "target produksi", "rencana produksi",
+                    "butuh restok", "minimal tambahan", "bandingkan kebutuhan",
+                    "bahan kemasan untuk target", "membuat 100", "dalam jumlah banyak",
+                    "apa saja bahan dan", "kebutuhan bahan baku untuk membuat",
+                ],
+                "regex": [
+                    r"\b\d+\s*(paket|pcs)\b.*\b(dan|untuk membuat|apakah stok gudang)\b",
+                    r"\b(nambah|tambah)\s+\d+\s*(paket|pcs)\s+lagi\b",
+                ],
+            },
             "simulasi": {
                 "nama_tab": "Simulasi Stok",
-                "kata": ["stok saya", "punya stok", "simulasi stok", "stok manual"],
-                "regex": [r"\b(ayam|daging|kulit|tepung|keju|saus)\s+\d+"],
+                "kata": ["stok saya", "punya stok", "simulasi stok", "stok manual", "bahan yang aku masukkan"],
+                "regex": [
+                    r"\b(ayam|daging|kulit|tepung|keju|saus)\s+\d+(?:[.,]\d+)?\s*(kg|kilogram|kilo|gram|gr|g|liter|ml|l|butir|lembar|pack|botol|bungkus)\b",
+                    r"\bditambah\s+\d+(?:[.,]\d+)?\s*(kg|kilogram|kilo|gram|gr|g|pcs|lembar|butir|ml|liter)\s+lagi\b",
+                ],
             },
         },
     },
@@ -734,10 +754,18 @@ INFO_FEATURE_LOCK = {
             "kemasan", "dimsum", "gyoza", "menu", "bandingkan", "naikkan", "turunkan",
         ],
         "blokir_fitur_lain": {
+            "beranda": {
+                "nama_tab": "Menu Hari Ini",
+                "kata": ["hari ini", "belum bisa diproduksi", "paling siap diproduksi", "paling aman hari ini", "kapasitas produksinya"],
+                "regex": [r"\bberapa paket maksimal\b.*\b(hari ini|dari stok gudang)\b"],
+            },
             "simulasi": {
                 "nama_tab": "Simulasi Stok",
-                "kata": ["stok saya", "punya stok", "simulasi stok", "stok manual"],
-                "regex": [],
+                "kata": ["stok saya", "punya stok", "simulasi stok", "stok manual", "bahan yang aku masukkan"],
+                "regex": [
+                    r"\b(ayam|daging|kulit|tepung|keju|saus)\s+\d+(?:[.,]\d+)?\s*(kg|kilogram|kilo|gram|gr|g|liter|ml|l|butir|lembar|pack|botol|bungkus)\b",
+                    r"\bditambah\s+\d+(?:[.,]\d+)?\s*(kg|kilogram|kilo|gram|gr|g|pcs|lembar|butir|ml|liter)\s+lagi\b",
+                ],
             },
         },
     },
@@ -753,7 +781,24 @@ INFO_FEATURE_LOCK = {
             "mozarella", "minyak", "gram", "kg", "ml", "liter", "pcs", "paket", "dimsum",
             "gyoza", "resep", "menu", "cukup", "kurang",
         ],
-        "blokir_fitur_lain": {},
+        "blokir_fitur_lain": {
+            "beranda": {
+                "nama_tab": "Menu Hari Ini",
+                "kata": ["hari ini", "belum bisa diproduksi", "paling siap diproduksi", "dari stok gudang"],
+                "regex": [r"\bberapa paket maksimal\b"],
+            },
+            "produksi": {
+                "nama_tab": "Produksi",
+                "kata": [
+                    "takaran", "resep standar", "target produksi", "rencana produksi",
+                    "butuh restok", "minimal tambahan", "bandingkan kebutuhan",
+                    "bahan kemasan untuk target", "membuat 100", "dalam jumlah banyak",
+                    "apa saja bahan dan", "kebutuhan bahan baku untuk membuat",
+                    "stok gudang masih cukup",
+                ],
+                "regex": [],
+            },
+        },
     },
     ("recipe", "stok"): {
         "nama": "Stok Bahan",
@@ -1094,6 +1139,36 @@ def _cek_kelayakan_pertanyaan_terkunci(
         "product": ["katalog", "simulasi harga", "varian baru", "margin kotor", "hpp", "harga"],
     }
 
+    if agent_lock == "recipe":
+        blok_resep_luar_konteks = {
+            "foodwaste": [
+                "pemborosan", "tidak terjual", "tingkat kerugian", "risiko tinggi jika tidak terjual",
+                "berapa ruginya", "rugi kalau",
+            ],
+            "marketing": ["diskon", "potongan harga", "promo", "promosi"],
+            "sales": [
+                "terlaris", "paling laris", "paling banyak terjual",
+                "agustus", "september", "perbandingan omzet",
+            ],
+            "sentiment": [
+                "keluhan utama", "pujian positif", "komplain", "respon terbaik",
+                "pelanggan yang kecewa", "pelanggan yang menulis", "pelayanan",
+            ],
+            "product": [
+                "performa", "diminati", "dievaluasi", "belum terjual",
+                "margin-nya", "margin ", "laba kotor", "paling menarik untuk paket",
+                "ukuran isi berapa",
+            ],
+            "inventory": [
+                "kritis", "waspada", "sisa stok", "terdampak", "terpengaruh", "di gudang",
+                "segera dibeli", "direstok", "menipis", "mendekati batas minimum",
+                "memengaruhi", "box packaging", "tidak bisa dijual", "saat ramai",
+            ],
+        }
+        for ag_lain, daftar_kata in blok_resep_luar_konteks.items():
+            if any(k in p_norm for k in daftar_kata) or (ag_lain == "product" and re.search(r"\b0\s*paket\b", p_norm)):
+                return False, ag_lain, None
+
     for ag_lain, daftar_kata in kata_eksklusif_lain.items():
         if ag_lain != agent_lock and any(k in p_norm for k in daftar_kata):
             # Di Agent Sentiment boleh menyebut cabang Stand SP/Batu Aji
@@ -1103,6 +1178,18 @@ def _cek_kelayakan_pertanyaan_terkunci(
             # Di Agent Inventory boleh menyebut cabang Stand SP/Batu Aji untuk alokasi produksi
             if agent_lock == "inventory" and ag_lain == "sales" and any(k in p_norm for k in ["batu aji", "stand sp"]):
                 if not any(k in p_norm for k in ["omzet", "omset", "prediksi penjualan", "riwayat penjualan"]):
+                    continue
+            # Di Agent Recipe boleh menyebut stok gudang, restock, atau bahan habis dalam konteks produksi/resep
+            if agent_lock == "recipe" and ag_lain == "inventory":
+                blok_inv = [
+                    "alokasi", "pembagian stand", "dampak bahan", "varian terdampak",
+                    "menu terdampak", "terdampak", "terpengaruh", "stand sp", "batu aji",
+                    "kritis", "waspada", "sisa stok", "menipis", "mendekati batas minimum",
+                    "ringkasan seluruh bahan", "paling aman di gudang", "segera dibeli",
+                    "mendesak untuk direstok", "box packaging", "tidak bisa dijual",
+                    "memengaruhi", "di gudang saat ini", "saat ramai",
+                ]
+                if not any(k in p_norm for k in blok_inv):
                     continue
             # Di Sentiment, Marketing, & Food Waste boleh bahas aspek harga (dan khusus Food Waste boleh bahas HPP)
             if agent_lock in ("sentiment", "marketing", "foodwaste") and ag_lain == "product":
@@ -1122,8 +1209,18 @@ def _cek_kelayakan_pertanyaan_terkunci(
             if kena_kata or kena_regex:
                 return False, None, aturan["nama_tab"]
 
+        if agent_lock == "recipe" and deteksi is not None and deteksi not in ("recipe", "inventory"):
+            return False, deteksi, None
+
         cocok_feat = any(k in p_norm for k in feat_info.get("kata_kunci", []))
         if cocok_feat:
+            return True, None, None
+        if (
+            agent_lock == "product"
+            and feature_lock == "simulate"
+            and ada_konteks_form
+            and re.search(r"\b\d{2,3}(?:\s*\d{3}|\s*(?:rb|ribu|k))\b", p_norm)
+        ):
             return True, None, None
         if (ada_konteks_form or riwayat) and len(p_norm.split()) <= 18 and any(k in p_norm for k in KATA_LANJUTAN_KONTEKS):
             return True, None, None

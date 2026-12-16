@@ -1,3 +1,4 @@
+import math
 import re
 from typing import List, Optional
 
@@ -39,6 +40,14 @@ PENJELASAN_STATUS = {
 }
 
 
+def _fmt_rp(val: float) -> str:
+    return f"Rp{int(round(val)):,}".replace(",", ".")
+
+
+def _fmt_pct(val: float) -> str:
+    return f"{float(val):.1f}".replace(".", ",")
+
+
 def _buat_tabel_keuangan_dan_keterangan(daftar_produk: List[dict], kol_vol: str = "total_terjual") -> str:
     """Menyusun tabel Markdown keuangan lengkap + penjelasan istilah dan arti status."""
     baris = [
@@ -48,10 +57,10 @@ def _buat_tabel_keuangan_dan_keterangan(daftar_produk: List[dict], kol_vol: str 
     status_muncul = []
 
     for x in daftar_produk:
-        harga_fmt = f"Rp{x['harga']:,}".replace(",", ".")
-        hpp_fmt = f"Rp{x['hpp']:,}".replace(",", ".")
+        harga_fmt = _fmt_rp(x["harga"])
+        hpp_fmt = _fmt_rp(x["hpp"])
         laba_kotor = x["harga"] - x["hpp"]
-        laba_fmt = f"Rp{laba_kotor:,}".replace(",", ".")
+        laba_fmt = _fmt_rp(laba_kotor)
         margin_fmt = str(x["margin_pct"]).replace(".", ",")
         status = x["kelas"]
         if status not in status_muncul:
@@ -93,10 +102,90 @@ def _ringkasan_margin_per_kategori() -> str:
         avg_m = sum(i["margin_pct"] for i in items) / max(1, len(items))
         tot_v = sum(i["total_terjual"] for i in items)
         tot_o = sum(i["total_omzet"] for i in items)
-        omz_fmt = f"Rp{tot_o:,}".replace(",", ".")
-        avg_fmt = f"{avg_m:.1f}".replace(".", ",")
-        baris.append(f"| {kat} | {len(items)} varian | {tot_v} paket | {omz_fmt} | {avg_fmt}% |")
+        baris.append(f"| {kat} | {len(items)} varian | {tot_v} paket | {_fmt_rp(tot_o)} | {_fmt_pct(avg_m)}% |")
     return "\n".join(baris)
+
+
+def _evaluasi_kewajaran_harga(
+    nama_produk: str,
+    kategori: str,
+    isi_baru: int,
+    harga_uji: int,
+    hpp_paket: int,
+    target_margin_pct: float,
+    harga_rek: int,
+) -> dict:
+    """Mengevaluasi kelayakan margin & kewajaran harga/pcs terhadap varian eksisting katalog."""
+    laba_uji = harga_uji - hpp_paket
+    margin_uji = round((laba_uji / max(1, harga_uji)) * 100, 1)
+    harga_pcs_uji = int(round(harga_uji / max(1, isi_baru)))
+
+    sub = DF_PRODUK[DF_PRODUK["nama_produk"].str.lower().str.contains(nama_produk.lower(), na=False)]
+    if kategori:
+        sub_kat = sub[sub["kategori_produk"].str.lower().str.contains(kategori.lower(), na=False)]
+        if not sub_kat.empty:
+            sub = sub_kat
+
+    catatan = []
+    status_wajar = "Wajar & Aman"
+    ref_isi_max = int(sub["isi_produk"].max()) if not sub.empty else 0
+    ref_pcs_min = int(round(float(sub["harga_produk_per_pcs"].min()))) if not sub.empty else 0
+    ref_pcs_max = int(round(float(sub["harga_produk_per_pcs"].max()))) if not sub.empty else 0
+
+    if harga_uji <= hpp_paket:
+        status_wajar = "Tidak Disarankan (Rugi)"
+        catatan.append(
+            f"Harga {_fmt_rp(harga_uji)} tidak menutup HPP ({_fmt_rp(hpp_paket)}), "
+            f"sehingga setiap paket justru merugi {_fmt_rp(abs(laba_uji))}."
+        )
+    else:
+        if margin_uji < target_margin_pct:
+            status_wajar = "Perlu Hati-hati (Margin di Bawah Target)"
+            catatan.append(
+                f"Margin kotor turun menjadi {_fmt_pct(margin_uji)}% (di bawah target minimal {target_margin_pct:.0f}%)."
+            )
+
+        if ref_pcs_min > 0 and isi_baru > ref_isi_max and harga_pcs_uji > ref_pcs_min:
+            batas_setara = int(math.floor((ref_pcs_min * isi_baru) / 1000.0) * 1000)
+            status_wajar = "Perlu Dipertimbangkan (Lebih Mahal per Pcs dari Paket Kecil)"
+            catatan.append(
+                f"Secara margin memang {_fmt_pct(margin_uji)}%, tetapi di harga {_fmt_rp(harga_uji)} jatuhnya {_fmt_rp(harga_pcs_uji)}/pcs — "
+                f"ini justru lebih mahal dibanding harga satuan varian eksisting (mulai {_fmt_rp(ref_pcs_min)}/pcs untuk isi {ref_isi_max} pcs). "
+                f"Pembeli paket besar biasanya berharap harga per pcs lebih hemat; kalau lebih mahal, mereka cenderung memilih beli beberapa paket kecil saja. "
+                f"Agar tetap logis dan tidak melampaui harga eceran paket kecil, batas atas yang wajar sekitar {_fmt_rp(batas_setara)}."
+            )
+        elif harga_uji > int(round(harga_rek * 1.12)):
+            status_wajar = "Perlu Dipertimbangkan (Jauh di Atas Tangga Katalog)"
+            catatan.append(
+                f"Harga {_fmt_rp(harga_uji)} lebih tinggi {_fmt_rp(harga_uji - harga_rek)} dari rekomendasi katalog ({_fmt_rp(harga_rek)}), "
+                f"sehingga berisiko terasa mahal bagi pelanggan kecuali ada nilai tambah khusus (misalnya kemasan hampers atau bonus saus)."
+            )
+        elif abs(harga_uji - harga_rek) <= 2000 and margin_uji >= target_margin_pct:
+            status_wajar = "Wajar & Praktis"
+            selisih = harga_uji - harga_rek
+            arah = f"naik {_fmt_rp(selisih)}" if selisih >= 0 else f"turun {_fmt_rp(abs(selisih))}"
+            info_eks = (
+                f" (varian eksisting berada di kisaran {_fmt_rp(ref_pcs_min)}–{_fmt_rp(ref_pcs_max)}/pcs)"
+                if ref_pcs_min > 0 and ref_pcs_min != ref_pcs_max
+                else (f" (varian eksisting {_fmt_rp(ref_pcs_min)}/pcs)" if ref_pcs_min > 0 else "")
+            )
+            catatan.append(
+                f"Selisihnya tipis ({arah} dari rekomendasi {_fmt_rp(harga_rek)}) sehingga pembulatan ke {_fmt_rp(harga_uji)} "
+                f"({_fmt_rp(harga_pcs_uji)}/pcs) tergolong praktis dan tetap menjaga margin aman di {_fmt_pct(margin_uji)}%{info_eks}."
+            )
+        elif margin_uji >= target_margin_pct:
+            catatan.append(
+                f"Harga {_fmt_rp(harga_uji)} ({_fmt_rp(harga_pcs_uji)}/pcs) masih berada dalam kisaran wajar tangga harga katalog "
+                f"dengan margin kotor {_fmt_pct(margin_uji)}%."
+            )
+
+    return {
+        "laba_uji": laba_uji,
+        "margin_uji": margin_uji,
+        "harga_pcs_uji": harga_pcs_uji,
+        "status_wajar": status_wajar,
+        "catatan": catatan,
+    }
 
 
 @tool
@@ -127,10 +216,8 @@ def tool_jelajahi_katalog_menu(
     ]
     for v in hasil:
         pkt = f" Paket {v['paket']}" if v["paket"] not in ("-", "nan", "") else ""
-        harga_fmt = f"Rp{v['harga']:,}".replace(",", ".")
-        harga_pcs_fmt = f"Rp{v['harga_per_pcs']:,}".replace(",", ".")
         baris.append(
-            f"| {v['nama_produk']}{pkt} | {v['kategori']} | {v['isi']} {v['satuan']} | {harga_fmt} | {harga_pcs_fmt} |"
+            f"| {v['nama_produk']}{pkt} | {v['kategori']} | {v['isi']} {v['satuan']} | {_fmt_rp(v['harga'])} | {_fmt_rp(v['harga_per_pcs'])} |"
         )
     return "\n".join(baris).strip()
 
@@ -279,12 +366,15 @@ def tool_estimasi_harga_varian_baru(
     kategori: Optional[str] = None,
     target_margin: float = 50.0,
     sertakan_margin: bool = True,
+    harga_usulan: Optional[int] = None,
+    target_laba_kotor: Optional[int] = None,
 ) -> str:
     """
     [Fitur 3 - New Variant Price & Margin Simulation] Menghitung rekomendasi harga jual,
     estimasi HPP aktual, proyeksi margin kotor (%), dan perkiraan keuntungan kotor (Rp)
-    per paket maupun per pcs ketika Owner ingin menambahkan ukuran isi baru pada varian menu.
-    target_margin dalam persen (misal 50.0 untuk 50%, 55.0 untuk 55%).
+    untuk ukuran isi baru, serta mengevaluasi harga jual usulan Owner (harga_usulan)
+    atau target laba kotor per paket (target_laba_kotor) terhadap kewajaran tangga harga katalog.
+    target_margin dalam persen (misal 45.0 untuk 45%, 50.0 untuk 50%, 55.0 untuk 55%).
     """
     tm_pct = max(15.0, min(80.0, float(target_margin or 50.0)))
     e = estimasi_harga_varian_baru(
@@ -302,14 +392,71 @@ def tool_estimasi_harga_varian_baru(
     laba_pcs_val = e.get("estimasi_laba_kotor_per_pcs", int(round(laba_pkt_val / max(1, e["isi_baru"]))))
     pemicu_harga = e.get("pemicu_harga", "")
 
-    harga_rek = f"Rp{e['harga_rekomendasi']:,}".replace(",", ".")
-    harga_pcs = f"Rp{e['harga_per_pcs']:,}".replace(",", ".")
-    harga_min = f"Rp{e['harga_min_margin']:,}".replace(",", ".")
-    harga_kat = f"Rp{e['harga_konsisten_katalog']:,}".replace(",", ".")
-    hpp_pkt = f"Rp{hpp_paket_val:,}".replace(",", ".")
-    hpp_pcs = f"Rp{hpp_pcs_val:,}".replace(",", ".")
-    laba_pkt = f"Rp{laba_pkt_val:,}".replace(",", ".")
-    laba_pcs = f"Rp{laba_pcs_val:,}".replace(",", ".")
+    # Mode A: Evaluasi harga usulan / pembulatan custom dari Owner
+    if harga_usulan is not None and int(harga_usulan) > 0:
+        h_uji = int(harga_usulan)
+        ev = _evaluasi_kewajaran_harga(
+            nama_produk=e["nama_produk"],
+            kategori=e["kategori"],
+            isi_baru=e["isi_baru"],
+            harga_uji=h_uji,
+            hpp_paket=hpp_paket_val,
+            target_margin_pct=tm_pct,
+            harga_rek=e["harga_rekomendasi"],
+        )
+        baris = [
+            f"Evaluasi harga usulan {_fmt_rp(h_uji)} untuk {e['nama_produk']} isi {e['isi_baru']} pcs ({e['kategori']}):\n",
+            f"• Harga jual usulan: {_fmt_rp(h_uji)} ({_fmt_rp(ev['harga_pcs_uji'])}/pcs) — rekomendasi sistem: {_fmt_rp(e['harga_rekomendasi'])}",
+            f"• Estimasi HPP aktual: sekitar {_fmt_rp(hpp_paket_val)}/paket ({_fmt_rp(hpp_pcs_val)}/pcs)",
+            f"• Laba kotor per paket: sekitar {_fmt_rp(ev['laba_uji'])} (sebelum biaya operasional seperti listrik, sewa, dan gaji)",
+            f"• Margin kotor: sekitar {_fmt_pct(ev['margin_uji'])}% (target minimal {tm_pct:.0f}%)",
+            f"• Penilaian kewajaran: {ev['status_wajar']}",
+        ]
+        for c in ev["catatan"]:
+            baris.append(f"• Pertimbangan: {c}")
+        return "\n".join(baris)
+
+    # Mode B: Evaluasi target laba kotor tertentu dari Owner
+    if target_laba_kotor is not None and int(target_laba_kotor) > 0:
+        t_laba = int(target_laba_kotor)
+        harga_mentah = hpp_paket_val + t_laba
+        h_bawah = int(math.floor(harga_mentah / 1000.0) * 1000)
+        h_atas = int(math.ceil(harga_mentah / 1000.0) * 1000)
+        ev_atas = _evaluasi_kewajaran_harga(
+            nama_produk=e["nama_produk"],
+            kategori=e["kategori"],
+            isi_baru=e["isi_baru"],
+            harga_uji=h_atas,
+            hpp_paket=hpp_paket_val,
+            target_margin_pct=tm_pct,
+            harga_rek=e["harga_rekomendasi"],
+        )
+        laba_bawah = h_bawah - hpp_paket_val
+        mrg_bawah = round((laba_bawah / max(1, h_bawah)) * 100, 1)
+
+        baris = [
+            f"Untuk mencapai laba kotor sekitar {_fmt_rp(t_laba)}/paket pada {e['nama_produk']} isi {e['isi_baru']} pcs ({e['kategori']}), "
+            f"harga mentahnya {_fmt_rp(harga_mentah)} (HPP {_fmt_rp(hpp_paket_val)} + target laba {_fmt_rp(t_laba)}).\n",
+            "| Opsi Harga Bulat | Harga / Pcs | Laba Kotor / Paket | Margin Kotor |",
+            "| --- | --- | --- | --- |",
+            f"| {_fmt_rp(h_bawah)} | {_fmt_rp(h_bawah / e['isi_baru'])} | {_fmt_rp(laba_bawah)} | {_fmt_pct(mrg_bawah)}% |",
+            f"| {_fmt_rp(h_atas)} | {_fmt_rp(ev_atas['harga_pcs_uji'])} | {_fmt_rp(ev_atas['laba_uji'])} | {_fmt_pct(ev_atas['margin_uji'])}% |",
+            f"\n• Penilaian kewajaran: {ev_atas['status_wajar']}",
+        ]
+        for c in ev_atas["catatan"]:
+            baris.append(f"• Pertimbangan: {c}")
+        baris.append("• Catatan: angka di atas adalah laba kotor sebelum biaya operasional lainnya (listrik, gas, sewa, dan gaji).")
+        return "\n".join(baris)
+
+    # Mode Standar: Simulasi ukuran baru
+    harga_rek = _fmt_rp(e["harga_rekomendasi"])
+    harga_pcs = _fmt_rp(e["harga_per_pcs"])
+    harga_min = _fmt_rp(e["harga_min_margin"])
+    harga_kat = _fmt_rp(e["harga_konsisten_katalog"])
+    hpp_pkt = _fmt_rp(hpp_paket_val)
+    hpp_pcs = _fmt_rp(hpp_pcs_val)
+    laba_pkt = _fmt_rp(laba_pkt_val)
+    laba_pcs = _fmt_rp(laba_pcs_val)
     margin_fmt = str(e["estimasi_margin_pct"]).replace(".", ",")
 
     dasar = f"mengacu pada {e['sumber_referensi']}. {e['aturan_diterapkan']}"
@@ -346,8 +493,10 @@ SYSTEM_PROMPT_PRODUK = susun_prompt_agent(
         "3. DILARANG KERAS menyebut istilah teknis seperti 'DFS', 'Expert System', 'IF-THEN', 'SKU', 'fix_data_produk', 'hpp_produk_aktual', atau 'rekap_penjualan'.\n"
         "4. Di tab Diagnosis Performa: fokuskan jawaban pada tingkat performa menu (tinggi/diminati, sedang/normal, rendah/kurang diminati), alasan penyebabnya (volume terjual, tren Agustus–September, dan kesehatan margin kotor terhadap batas 50%), serta langkah evaluasi. JANGAN membahas omzet cabang dan JANGAN menawarkan simulasi harga di akhir jawaban saat berada di tab Diagnosis Performa.\n"
         "5. Jika Owner HANYA menanyakan produk paling diminati, terlaris, atau daftar top menu TANPA menanyakan harga, HPP, atau margin: panggil tool_diagnosa_performa_produk dengan sertakan_margin=False. Selalu tulis satuan 'paket' secara lengkap pada setiap angka bulanan (contoh: 'Agustus: 52 paket, September: 89 paket') dan tutup dengan tawaran: 'Kalau mau lihat rincian harga, HPP, dan margin kotor dari menu di atas, ketik mau saja ya.'\n"
-        "6. SINKRONISASI WAJIB DENGAN TAB & KONTEKS FORM AKTIF: Perhatikan blok [Fokus tab aktif] dan [Konteks hasil form] di awal pesan. Jika Owner menyebut 'menu ini', 'hasil simulasi ini', 'harganya sudah ideal?', 'kalau dibulatkan turun Rp1.000?', atau 'kalau diskon 10% masih aman?', WAJIB jadikan nama menu, ukuran isi, HPP, harga jual, dan margin pada [Konteks hasil form] sebagai acuan utama. DILARANG menjawab melebar ke tab lain atau mengganti menu secara sepihak.\n"
-        "7. SARAN LANJUTAN HARUS SATU TAB: Pada 3 saran setelah ===PILIHAN===, tulis pertanyaan yang 100% sesuai [Fokus tab aktif] saja (jangan menawarkan simulasi ukuran baru saat di tab Diagnosis Performa, dan jangan menawarkan daftar menu terlaris saat di tab Simulasi Harga)."
+        "6. SINKRONISASI WAJIB DENGAN TAB & KONTEKS FORM AKTIF: Perhatikan blok [Fokus tab aktif] dan [Konteks hasil form] di awal pesan. Jika Owner menyebut 'menu ini', 'hasil simulasi ini', 'harganya sudah ideal?', 'kalau dibulatkan turun Rp1.000?', atau 'kalau diskon 10% masih aman?', WAJIB jadikan nama menu, ukuran isi, HPP, harga jual, target margin, dan margin pada [Konteks hasil form] sebagai acuan utama. DILARANG menjawab melebar ke tab lain atau mengganti menu secara sepihak.\n"
+        "7. SARAN LANJUTAN HARUS SATU TAB: Pada 3 saran setelah ===PILIHAN===, tulis pertanyaan yang 100% sesuai [Fokus tab aktif] saja (jangan menawarkan simulasi ukuran baru saat di tab Diagnosis Performa, dan jangan menawarkan daftar menu terlaris saat di tab Simulasi Harga).\n"
+        "8. BEDA LABA KOTOR VS LABA BERSIH (WAJIB JUJUR): DILARANG KERAS menyamakan laba bersih dengan laba kotor. Jika Owner menanyakan 'laba bersih' atau 'untung bersih', jelaskan terus terang bahwa Dimsy belum bisa menghitung angka pasti laba bersih karena biaya operasional (listrik, gas, sewa stand, gaji karyawan, dll.) belum masuk ke simulasi per paket. Sampaikan angka laba kotor yang tersedia (Harga Jual dikurangi HPP bahan baku dan kemasan) dan tegaskan bahwa laba bersih aktualnya akan lebih kecil dari angka tersebut.\n"
+        "9. EVALUASI KRITIS USULAN HARGA / TARGET LABA OWNER: Jika Owner mengusulkan harga jual sendiri (misal 'dibuletin jadi 130.000' atau 'mau di harga 225.000') atau target untung tertentu (misal 'mau untung 120.000'), WAJIB panggil tool_estimasi_harga_varian_baru dengan mengisi parameter harga_usulan atau target_laba_kotor (serta target_margin sesuai konteks form). JANGAN menerima mentah-mentah: sampaikan hitungannya sekaligus pertimbangan kewajarannya — apakah margin aman, apakah harga per pcs-nya justru lebih mahal dibanding paket kecil eksisting sehingga kurang logis bagi pembeli, dan berikan batas harga kompromi yang wajar."
     ),
 )
 
@@ -549,9 +698,13 @@ def _ekstrak_konteks_terakhir(riwayat: List[dict]) -> dict:
         if kat:
             konteks["kategori"] = kat
 
-        isi_q = [int(x) for x in re.findall(r"\bisi\s*(\d+)\b", q) if 0 < int(x) <= 500]
+        isi_q = [
+            int(x)
+            for x in (re.findall(r"\bisi\s*(\d+)\b", q) + re.findall(r"\b(\d+)\s*pcs\b", q))
+            if 0 < int(x) <= 500
+        ]
         if isi_q:
-            konteks["daftar_isi"] = isi_q
+            konteks["daftar_isi"] = list(dict.fromkeys(isi_q))
 
     return konteks
 
@@ -610,15 +763,13 @@ def _tangani_konfirmasi_mau(p_norm: str, riwayat: List[dict]) -> Optional[str]:
         ]
         for i, r in enumerate(top3_prem.itertuples(), start=1):
             tot = int(r.terjual_agustus or 0) + int(r.terjual_september or 0)
-            harga_fmt = f"Rp{int(r.harga_produk):,}".replace(",", ".")
-            baris.append(f"{i}. {r.nama_produk} ({int(r.isi_produk)} pcs) — terjual {tot} paket ({harga_fmt})")
+            baris.append(f"{i}. {r.nama_produk} ({int(r.isi_produk)} pcs) — terjual {tot} paket ({_fmt_rp(r.harga_produk)})")
 
         baris.append("\nRincian Mentai di Reguler Series:")
         for i, r in enumerate(top3_reg.itertuples(), start=1):
             pkt = f"Paket {r.paket_produk} " if str(r.paket_produk).strip() not in ("-", "nan", "") else ""
             tot = int(r.terjual_agustus or 0) + int(r.terjual_september or 0)
-            harga_fmt = f"Rp{int(r.harga_produk):,}".replace(",", ".")
-            baris.append(f"{i}. {r.nama_produk} {pkt}({int(r.isi_produk)} pcs) — terjual {tot} paket ({harga_fmt})")
+            baris.append(f"{i}. {r.nama_produk} {pkt}({int(r.isi_produk)} pcs) — terjual {tot} paket ({_fmt_rp(r.harga_produk)})")
 
         return "\n".join(baris)
 
@@ -634,11 +785,14 @@ def _fallback_lokal(p_norm: str, riwayat: Optional[List[dict]] = None) -> str:
 
     konteks_lalu = _ekstrak_konteks_terakhir(riwayat)
 
-    daftar_isi = [int(x) for x in re.findall(r"\bisi\s*(\d+)\b", p_norm)]
+    daftar_isi = [
+        int(x)
+        for x in (re.findall(r"\bisi\s*(\d+)\b", p_norm) + re.findall(r"\b(\d+)\s*pcs\b", p_norm))
+    ]
     daftar_isi = list(dict.fromkeys(x for x in daftar_isi if 0 < x <= 500))
 
     ada_kata_harga = any(k in p_norm for k in [
-        "harga", "jual", "simulasi", "estimasi", "berapa", "tambah", "baru", "jadi", "akan ada", "kalau"
+        "harga", "jual", "simulasi", "estimasi", "berapa", "tambah", "baru", "jadi", "akan ada", "kalau", "dibuat"
     ])
     ada_nama_atau_kat = (_deteksi_nama_produk(p_norm) is not None) or (_deteksi_kategori(p_norm) is not None)
 
@@ -791,6 +945,32 @@ def _ringkas_riwayat_produk(teks: str) -> str:
     return " ".join(baris)[:340]
 
 
+def _ekstrak_tanya_asli_produk(pesan: str) -> str:
+    if "Pertanyaan Owner:" in pesan:
+        return pesan.split("Pertanyaan Owner:", 1)[1].strip()
+    return pesan.strip()
+
+
+def _parse_rupiah_teks(teks: str, hindari: Optional[int] = None) -> Optional[int]:
+    """Mengambil nominal Rupiah dari kalimat; jika ada lebih dari satu (misal 'jangan 214.000, mau 225.000'), ambil yang dituju."""
+    kandidat = []
+    for m in re.finditer(r"(?:rp\.?\s*)?(\d{1,3}(?:\.\d{3})+|\d{4,7}|\d{1,3}\s*(?:rb|ribu|k))\b", teks.lower()):
+        raw = m.group(1).strip()
+        if any(u in raw for u in ("rb", "ribu", "k")):
+            val = int(re.sub(r"\D", "", raw)) * 1000
+        else:
+            val = int(raw.replace(".", ""))
+        if val >= 1000:
+            kandidat.append(val)
+    if not kandidat:
+        return None
+    if hindari is not None:
+        lain = [v for v in kandidat if v != hindari]
+        if lain:
+            return lain[-1]
+    return kandidat[-1]
+
+
 def _ekstrak_konteks_form_produk(pesan: str) -> dict:
     """Membaca nama produk, kategori, isi, harga, HPP, dan margin dari [Konteks hasil form] untuk fallback."""
     t_low = str(pesan or "").lower()
@@ -802,17 +982,24 @@ def _ekstrak_konteks_form_produk(pesan: str) -> dict:
         "harga": None,
         "hpp": None,
         "margin": None,
+        "target_margin": 50.0,
     }
     m_isi = re.search(r"\bisi\s*(\d+)\s*pcs\b", t_low)
     if m_isi:
         info["isi"] = int(m_isi.group(1))
+    m_tm = re.search(r"target\s+margin\s*([\d,.]+)\s*%", t_low)
+    if m_tm:
+        try:
+            info["target_margin"] = float(m_tm.group(1).replace(",", "."))
+        except ValueError:
+            pass
     m_hrg = re.search(r"(?:rekomendasi\s+harga|harga)\s*rp\.?\s*([\d.]+)", t_low)
     if m_hrg:
         info["harga"] = int(m_hrg.group(1).replace(".", ""))
     m_hpp = re.search(r"hpp\s*rp\.?\s*([\d.]+)", t_low)
     if m_hpp:
         info["hpp"] = int(m_hpp.group(1).replace(".", ""))
-    m_mrg = re.search(r"margin\s*([\d,.]+)\s*%", t_low)
+    m_mrg = re.search(r"(?<!target\s)margin(?:\s+kotor)?\s*([\d,.]+)\s*%", t_low)
     if m_mrg:
         try:
             info["margin"] = float(m_mrg.group(1).replace(",", "."))
@@ -825,13 +1012,40 @@ def _fallback_produk_sinkron(pesan: str, p_norm: str, riwayat: Optional[List[dic
     ctx = _ekstrak_konteks_form_produk(pesan)
     riwayat = riwayat or []
 
-    # 1. Hitungan cepat langsung pada hasil simulasi aktif (target margin / diskon / pembulatan / naik-turun harga)
+    # 1. Hitungan cepat langsung pada hasil simulasi aktif
     if ctx["fokus"] == "simulate" and ctx["harga"] and ctx["hpp"]:
         hrg = ctx["harga"]
         hpp = ctx["hpp"]
         nm = ctx["nama_produk"] or "menu simulasi ini"
         isi = ctx["isi"] or 8
+        tm = ctx["target_margin"]
+        tanya_asli = _ekstrak_tanya_asli_produk(pesan)
 
+        # 1a. Laba bersih (jawab jujur, jangan samakan dengan laba kotor)
+        if any(k in p_norm for k in ["laba bersih", "untung bersih", "keuntungan bersih", "margin bersih"]):
+            laba_kotor = hrg - hpp
+            return (
+                f"Untuk laba bersih pastinya Dimsy belum bisa hitung, Owner, karena biaya operasional seperti listrik, gas, "
+                f"sewa stand, dan gaji karyawan belum dimasukkan ke simulasi per paket ini.\n\n"
+                f"Angka yang tersedia saat ini untuk {nm} isi {isi} pcs adalah laba kotor sekitar {_fmt_rp(laba_kotor)}/paket "
+                f"(dari harga jual {_fmt_rp(hrg)} dikurangi HPP bahan baku & kemasan {_fmt_rp(hpp)}). "
+                f"Jadi laba bersih aktualnya nanti akan lebih kecil dari {_fmt_rp(laba_kotor)} setelah dipotong biaya operasional tersebut."
+            )
+
+        # 1b. Ganti ukuran isi baru (tangkap "dibuat 8 pcs", "dinaikkan ke 10 pcs", "isi 12 pcs")
+        m_isi_baru = (
+            re.search(r"\b(?:dibuat|jadi|ke|isi)\s+(\d{1,3})\s*pcs\b", p_norm)
+            or re.search(r"\b(\d{1,3})\s*pcs\b", p_norm)
+        )
+        if m_isi_baru and any(k in p_norm for k in ["dibuat", "dinaikkan", "diturunkan", "tambah", "buat", "kalau", "estimasi", "simulasi"]):
+            return tool_estimasi_harga_varian_baru.invoke({
+                "nama_produk": nm,
+                "isi_baru": int(m_isi_baru.group(1)),
+                "kategori": ctx["kategori"],
+                "target_margin": tm,
+            })
+
+        # 1c. Ubah target margin (misal "target margin 55%")
         m_target = re.search(r"(?:target\s*margin|margin\s*(?:minimal|di|ke))\s*(\d{2})\s*%?", p_norm)
         if m_target:
             return tool_estimasi_harga_varian_baru.invoke({
@@ -841,6 +1055,7 @@ def _fallback_produk_sinkron(pesan: str, p_norm: str, riwayat: Optional[List[dic
                 "target_margin": float(m_target.group(1)),
             })
 
+        # 1d. Simulasi diskon persentase (misal "diskon 10%")
         m_diskon = re.search(r"(?:diskon|promo)\s*(\d{1,2})\s*%?", p_norm)
         if m_diskon:
             disc = int(m_diskon.group(1))
@@ -848,16 +1063,35 @@ def _fallback_produk_sinkron(pesan: str, p_norm: str, riwayat: Optional[List[dic
             laba_promo = hrg_promo - hpp
             mrg_promo = round((laba_promo / max(1, hrg_promo)) * 100, 1)
             status = (
-                "masih aman di atas batas sehat 50%"
-                if mrg_promo >= 50
-                else "turun di bawah target sehat 50%, jadi sebaiknya batasi periode promo atau perkecil diskonnya"
+                f"masih aman di atas target {tm:.0f}%"
+                if mrg_promo >= tm
+                else f"turun di bawah target {tm:.0f}%, jadi sebaiknya batasi periode promo atau perkecil diskonnya"
             )
             return (
-                f"Kalau {nm} isi {isi} pcs (harga normal Rp{hrg:,}) diberi diskon {disc}%, "
-                f"harga promonya jadi Rp{hrg_promo:,} dengan laba kotor sekitar Rp{laba_promo:,}/paket "
-                f"dan margin kotor sekitar {str(mrg_promo).replace('.', ',')}% — {status}."
-            ).replace(",", ".")
+                f"Kalau {nm} isi {isi} pcs (harga normal {_fmt_rp(hrg)}) diberi diskon {disc}%, "
+                f"harga promonya jadi {_fmt_rp(hrg_promo)} dengan laba kotor sekitar {_fmt_rp(laba_promo)}/paket "
+                f"dan margin kotor sekitar {_fmt_pct(mrg_promo)}% — {status}."
+            )
 
+        # 1e. Target laba kotor tertentu (misal "mau untung 120.000")
+        if any(k in p_norm for k in ["untung", "laba", "keuntungan", "cuan"]) and not any(k in p_norm for k in ["naikkan", "turunkan", "bulatkan", "diskon"]):
+            val_laba = _parse_rupiah_teks(tanya_asli)
+            if val_laba and val_laba >= 1000:
+                return tool_estimasi_harga_varian_baru.invoke({
+                    "nama_produk": nm,
+                    "isi_baru": isi,
+                    "kategori": ctx["kategori"],
+                    "target_margin": tm,
+                    "target_laba_kotor": val_laba,
+                })
+            laba_kotor = hrg - hpp
+            mrg_now = round((laba_kotor / max(1, hrg)) * 100, 1)
+            return (
+                f"Untuk {nm} isi {isi} pcs di harga {_fmt_rp(hrg)}, laba kotornya sekitar {_fmt_rp(laba_kotor)}/paket "
+                f"(margin kotor {_fmt_pct(mrg_now)}%, dihitung dari harga jual dikurangi HPP {_fmt_rp(hpp)} sebelum biaya operasional lainnya)."
+            )
+
+        # 1f. Penyesuaian selisih relatif (misal "bulatkan ke bawah Rp1.000", "naikkan Rp2.000")
         m_ubah = re.search(
             r"(turun|turunkan|bulatkan\s*ke\s*bawah|bulatkan\s*turun|kurangi|naik|naikkan|tambah)\s*(?:sebesar\s*)?(?:rp\.?\s*)?([\d.]+)",
             p_norm,
@@ -868,12 +1102,25 @@ def _fallback_produk_sinkron(pesan: str, p_norm: str, riwayat: Optional[List[dic
             if nom < 100:
                 nom *= 1000
             hrg_baru = max(1000, hrg - nom) if any(k in arah for k in ["turun", "bawah", "kurangi"]) else (hrg + nom)
-            laba_baru = hrg_baru - hpp
-            mrg_baru = round((laba_baru / max(1, hrg_baru)) * 100, 1)
-            return (
-                f"Jika harga {nm} isi {isi} pcs disesuaikan ke Rp{hrg_baru:,}, "
-                f"laba kotornya menjadi sekitar Rp{laba_baru:,}/paket dengan margin kotor sekitar {str(mrg_baru).replace('.', ',')}%."
-            ).replace(",", ".")
+            return tool_estimasi_harga_varian_baru.invoke({
+                "nama_produk": nm,
+                "isi_baru": isi,
+                "kategori": ctx["kategori"],
+                "target_margin": tm,
+                "harga_usulan": hrg_baru,
+            })
+
+        # 1g. Usulan harga absolut / pembulatan (misal "dibuletin jadi 130.000", "jangan 214.000, mau 225.000")
+        if any(k in p_norm for k in ["dibulatkan", "bulatkan", "bulat", "jadi", "harga", "patok"]):
+            val_hrg = _parse_rupiah_teks(tanya_asli, hindari=hrg)
+            if val_hrg and val_hrg >= 5000:
+                return tool_estimasi_harga_varian_baru.invoke({
+                    "nama_produk": nm,
+                    "isi_baru": isi,
+                    "kategori": ctx["kategori"],
+                    "target_margin": tm,
+                    "harga_usulan": val_hrg,
+                })
 
     # 2. Perbandingan margin antar kategori / margin tertinggi / laba tertinggi di Diagnosis
     if ctx["fokus"] == "diagnosis":

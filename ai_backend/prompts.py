@@ -297,18 +297,7 @@ BANK_SARAN_PER_AGENT: Dict[str, List[str]] = {
         "Stok saya daging ayam 2 kg dan kulit dimsum 150 pcs, bisa buat dimsum berapa?",
         "Stok saya daging ayam 500 gram dan kulit dimsum 80 pcs, bisa bikin berapa paket?",
         "Bahan pelengkap apa saja yang tetap harus disiapkan selain bahan yang aku masukkan tadi?",
-        "Bagaimana cara memaksimalkan sisa bahan yang masih banyak di hasil simulasi ini?",
         "Kalau pakai stok manual tadi untuk Dimsum Mentai Original isi 4 pcs, bisa jadi berapa paket?",
-    ],
-    "recipe_stok": [
-        "Bahan baku apa saja yang stoknya sedang menipis di bawah batas minimum?",
-        "Bahan baku mana yang stoknya paling aman saat ini?",
-        "Bahan apa yang paling mendesak untuk segera dibelanjakan sebelum produksi?",
-        "Berapa stok daging ayam dan kulit dimsum yang tersedia saat ini?",
-        "Berapa stok saus mentai dan keju yang tersisa saat ini?",
-        "Bahan kemasan apa saja yang stoknya mulai mendekati batas minimum?",
-        "Ada berapa total bahan baku yang tercatat untuk produksi resep Dapoyumya?",
-        "Kalau bahan yang menipis tidak segera ditambah, menu apa yang paling terpengaruh?",
     ],
     "sentiment": [
         "Bagaimana ringkasan sentimen ulasan pelanggan Dapoyumya saat ini?",

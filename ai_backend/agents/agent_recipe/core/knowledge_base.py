@@ -368,7 +368,7 @@ def _tokens(s: str) -> list[str]:
 def has_product_hint(kb: KnowledgeBase, p: Parsed) -> bool:
     if p.product_id:
         return True
-    vocab = {t for r in kb.recipes.values() for t in _tokens(r.name)} | _SERIES_WORDS
+    vocab = {t for r in kb.recipes.values() for t in _tokens(r.name) if not t.isdigit()} | _SERIES_WORDS
     return bool(set(_tokens(p.product_text)) & (vocab - {"dimsum"}))
 
 
@@ -379,7 +379,7 @@ def resolve_product(kb: KnowledgeBase, p: Parsed) -> dict:
         return {"status": "error", "code": "PRODUCT_NOT_FOUND", "message": f"ID {p.product_id} tidak ditemukan di katalog."}
 
     recs = list(kb.recipes.values())
-    name_tok = {r.product_id: [t for t in _tokens(r.name) if t != "dimsum"] or _tokens(r.name) for r in recs}
+    name_tok = {r.product_id: [t for t in _tokens(r.name) if t != "dimsum" and not t.isdigit()] or _tokens(r.name) for r in recs}
     vocab = {t for v in name_tok.values() for t in v} | _SERIES_WORDS
     q = {t for t in _tokens(p.product_text) if t in vocab}
     if not q:
@@ -475,15 +475,23 @@ def konversi_satuan_stok(nilai: Decimal, satuan_input: str, satuan_resep: str) -
 def parse_stok_manual_user(teks: str, kb: KnowledgeBase) -> Dict[str, tuple]:
     """Ekstrak stok manual dari teks bebas user menjadi {id_bahan: (nama, qty_resep, unit_resep)}."""
     low = teks.lower()
+    low = re.sub(r"\([^)]*\)", " ", low)
+    low = re.sub(r"\b1/2\s*kg\b", " ", low)
+    low = re.sub(r"\s+", " ", low).strip()
     low = low.replace("daging ayam", "daging paha giling").replace("ayam giling", "daging paha giling")
     if "ayam" in low and "daging" not in low:
         low = re.sub(r"\bayam\b", "daging paha giling", low)
 
-    pat = r"([a-z\s]{2,35}?)\s+(\d+(?:[.,]\d+)?)\s*(kilogram|kilo|kg|gram|gr|g|liter|ml|l|pcs|buah|butir|pack|botol|bungkus|lembar|pasang|ikat|papan)\b"
+    pat = r"([a-z\s]{2,45}?)\s+(\d+(?:[.,]\d+)?)\s*(kilogram|kilo|kg|gram|gr|g|liter|ml|l|pcs|buah|butir|pack|botol|bungkus|lembar|pasang|ikat|papan)\b"
     hasil: Dict[str, tuple] = {}
 
     for m in re.finditer(pat, low):
-        kandidat_nama = re.sub(r"\b(stok|saya|punya|ada|kalau|jika|dengan|dan|sebanyak)\b", " ", m.group(1)).strip()
+        kandidat_nama = re.sub(
+            r"\b(stok|saya|punya|ada|kalau|jika|dengan|dan|sebanyak|ditambah|tambah|nambah|kurangi|dikurangi|lagi|menjadi|jadi)\b",
+            " ",
+            m.group(1),
+        ).strip()
+        kandidat_nama = re.sub(r"\b(kulit|daging|ayam|dimsum|tepung|keju|saus|minyak)nya\b", r"\1", kandidat_nama)
         if not kandidat_nama:
             continue
         jumlah = to_decimal(m.group(2))
